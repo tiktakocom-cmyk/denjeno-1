@@ -33,7 +33,9 @@
 - `assets/js/site.js` — اسکریپت مشترک: منوی کشویی «مشاوره رایگان»، فیلتر نمونه‌کارها، فیلتر/جست‌وجوی مجله، فرم‌های تماس
 - `assets/fonts/` — فونت‌های محلی woff2
 - `images/` — تصاویر محلی webp (لوگو، پروژه‌های واقعی کارگاه و پروژه‌ها)
-- `favicon.svg`، `robots.txt`، `sitemap.xml` (۱۹ آدرس)، `.nojekyll`
+- `favicon.svg` — آیکن برداری سایت (برگرفته از لوگوی طرح: «D» مشکی + نقطه طلایی روی کاشی کرم)
+- `favicon.ico` (۱۶/۳۲/۴۸)، `favicon-32x32.png`، `apple-touch-icon.png`
+- `robots.txt`، `sitemap.xml` (۱۹ آدرس)، `.nojekyll`
 
 ## اجرا
 
