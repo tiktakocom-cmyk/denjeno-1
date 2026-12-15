@@ -129,10 +129,12 @@
         var restClassLowest = ['bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant'];
 
         for (var j = 0; j < tabs.length; j++) {
+          tabs[j].setAttribute('aria-pressed', 'false');
           tabs[j].classList.remove('bg-light-primary', 'text-light-on-primary');
           tabs[j].classList.add.apply(tabs[j].classList, restClass);
           if (tabs[j] !== this) tabs[j].classList.add('bg-light-surface-container-lowest');
         }
+        this.setAttribute('aria-pressed', 'true');
         this.classList.add('bg-light-primary', 'text-light-on-primary');
         this.classList.remove.apply(this.classList, restClass.concat(restClassLowest));
 
@@ -194,9 +196,11 @@
       activeFilter = filter;
       for (var j = 0; j < tabs.length; j++) {
         if (tabs[j].getAttribute('data-filter') === filter) {
+          tabs[j].setAttribute('aria-pressed', 'true');
           tabs[j].classList.add('bg-light-primary', 'text-light-on-primary');
           tabs[j].classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
         } else {
+          tabs[j].setAttribute('aria-pressed', 'false');
           tabs[j].classList.remove('bg-light-primary', 'text-light-on-primary');
           tabs[j].classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
         }
