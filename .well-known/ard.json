@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:denjeno.com:documentation:llms-txt",
+      "displayName": "راهنمای رسمی دنج نو برای عامل‌های هوش مصنوعی",
+      "type": "text/markdown",
+      "url": "https://www.denjeno.com/llms.txt",
+      "description": "اطلاعات رسمی و ساختاریافته درباره خدمات، پروژه‌ها، راه‌های تماس و محتوای وب‌سایت دنج نو.",
+      "representativeQueries": [
+        "خدمات و حوزه‌های تخصصی دنج نو چیست؟",
+        "اطلاعات تماس و محدوده خدمات دنج نو کجاست؟",
+        "راهنماهای تخصصی دنج نو درباره کابینت و دکوراسیون داخلی کدام‌اند؟"
+      ]
+    }
+  ]
+}
