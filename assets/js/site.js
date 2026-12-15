@@ -174,4 +174,61 @@
       });
     });
   })();
+
+  /* ---------- انتخاب خودکار نوع پروژه از کارت‌های مسیر همکاری ---------- */
+  (function () {
+    var planButtons = document.querySelectorAll('[data-plan]');
+    var projectSelect = document.getElementById('home-project');
+    if (!planButtons.length || !projectSelect) return;
+
+    for (var i = 0; i < planButtons.length; i++) {
+      planButtons[i].addEventListener('click', function () {
+        var plan = this.getAttribute('data-plan');
+        if (plan === 'همکاری طراحان') {
+          projectSelect.value = 'architect';
+        } else if (plan === 'طراحی و اجرا') {
+          projectSelect.value = 'kitchen';
+        }
+      });
+    }
+  })();
+
+  /* ---------- برآوردگر آنلاین متراژ و هزینه کابینت ---------- */
+  (function () {
+    var estMat = document.getElementById('est-material');
+    var estMeters = document.getElementById('est-meters');
+    var estTier = document.getElementById('est-tier');
+    var estMetersVal = document.getElementById('est-meters-val');
+    var estResult = document.getElementById('est-result');
+    var estWaLink = document.getElementById('est-wa-link');
+    if (!estMat || !estMeters || !estTier || !estResult) return;
+
+    function updateEstimator() {
+      var rate = Number(estMat.value || 15);
+      var m = Number(estMeters.value || 8);
+      var mult = Number(estTier.value || 1);
+      var low = Math.round(rate * m * mult);
+      var high = Math.round(low * 1.18);
+
+      if (estMetersVal) estMetersVal.textContent = toFa(m) + ' متر';
+      estResult.textContent = toFa(low) + ' تا ' + toFa(high) + ' میلیون تومان';
+
+      if (estWaLink && estMat.selectedIndex >= 0 && estTier.selectedIndex >= 0) {
+        var matLabel = estMat.options[estMat.selectedIndex].text;
+        var tierLabel = estTier.options[estTier.selectedIndex].text;
+        var msg = 'سلام، از برآوردگر سایت دنج نو پیام می‌دهم:\n' +
+          'متریال: ' + matLabel + '\n' +
+          'متراژ تقریبی: ' + m + ' متر\n' +
+          'سطح یراق و صفحه: ' + tierLabel + '\n' +
+          'بازه برآورد: ' + low + ' تا ' + high + ' میلیون تومان';
+        estWaLink.href = 'https://wa.me/989224011362?text=' + encodeURIComponent(msg);
+      }
+    }
+
+    [estMat, estMeters, estTier].forEach(function (el) {
+      el.addEventListener('input', updateEstimator);
+      el.addEventListener('change', updateEstimator);
+    });
+    updateEstimator();
+  })();
 })();
