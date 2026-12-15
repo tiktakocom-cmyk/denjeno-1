@@ -13,26 +13,104 @@
     var btn = document.getElementById('consult-dropdown-btn');
     var menu = document.getElementById('consult-dropdown-menu');
     var wrap = document.getElementById('consult-dropdown');
-    if (!btn || !menu || !wrap) return;
+    var closeBtn = document.getElementById('consult-dropdown-close');
+    if (!btn || !menu || !wrap || wrap.getAttribute('data-consult-init') === '1') return;
+    wrap.setAttribute('data-consult-init', '1');
 
-    function closeMenu() {
-      menu.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', 'false');
+    var openScrollY = 0;
+
+    function isOpen() {
+      return btn.getAttribute('aria-expanded') === 'true' || !menu.hasAttribute('hidden');
     }
+
+    function isInsideWrap(e) {
+      if (e && typeof e.composedPath === 'function') {
+        var path = e.composedPath();
+        if (path && path.indexOf(wrap) !== -1) return true;
+      }
+      var target = e && e.target;
+      return !!(target && wrap.contains(target));
+    }
+
+    function closeMenu(returnFocus) {
+      menu.setAttribute('hidden', '');
+      menu.hidden = true;
+      menu.classList.add('hidden');
+      menu.style.display = 'none';
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus && typeof btn.focus === 'function') btn.focus();
+    }
+
+    function openMenu() {
+      var openDetails = document.querySelectorAll('header details[open]');
+      for (var d = 0; d < openDetails.length; d++) {
+        openDetails[d].removeAttribute('open');
+      }
+      menu.removeAttribute('hidden');
+      menu.hidden = false;
+      menu.classList.remove('hidden');
+      menu.style.display = 'flex';
+      btn.setAttribute('aria-expanded', 'true');
+      openScrollY = window.scrollY || window.pageYOffset || 0;
+    }
+
+    // همگام‌سازی اولیه وضعیت بسته
+    closeMenu(false);
+
     btn.addEventListener('click', function (e) {
+      e.preventDefault();
       e.stopPropagation();
-      if (menu.hasAttribute('hidden')) {
-        menu.removeAttribute('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        closeMenu();
+      if (isOpen()) closeMenu(false);
+      else openMenu();
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu(true);
+      });
+    }
+
+    menu.addEventListener('click', function (e) {
+      var target = e.target;
+      if (target && typeof target.closest === 'function' && target.closest('a[href]')) {
+        window.setTimeout(function () { closeMenu(false); }, 0);
       }
     });
-    document.addEventListener('click', function (e) {
-      if (!wrap.contains(e.target)) closeMenu();
-    });
+
+    function handleOutside(e) {
+      if (!isOpen()) return;
+      if (!isInsideWrap(e)) closeMenu(false);
+    }
+
+    // استفاده از فاز capture + pointerdown/touchstart برای عملکرد قطعی در iOS Safari و عناصر دارای stopPropagation
+    document.addEventListener('pointerdown', handleOutside, true);
+    document.addEventListener('touchstart', handleOutside, { capture: true, passive: true });
+    document.addEventListener('click', handleOutside, true);
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
+      if ((e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) && isOpen()) {
+        closeMenu(true);
+      }
+    });
+
+    document.addEventListener('focusin', function (e) {
+      if (isOpen() && !isInsideWrap(e)) closeMenu(false);
+    });
+
+    window.addEventListener('scroll', function () {
+      if (!isOpen()) return;
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (Math.abs(y - openScrollY) > 24) closeMenu(false);
+    }, { passive: true });
+
+    window.addEventListener('resize', function () { if (isOpen()) closeMenu(false); });
+    window.addEventListener('hashchange', function () { closeMenu(false); });
+    window.addEventListener('pageshow', function () { closeMenu(false); });
+    window.addEventListener('blur', function () { if (isOpen()) closeMenu(false); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) closeMenu(false);
     });
   })();
 
