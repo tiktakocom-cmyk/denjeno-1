@@ -1,20 +1,43 @@
 # دنجِ نو · DENJENO
 
-وب‌سایت استاتیک فارسی و راست‌به‌چپ «دنجِ نو» — طراحی و اجرای کابینت آشپزخانه، کمد دیواری و دکوراسیون داخلی در تهران و کرج.
+وب‌سایت استاتیک فارسی و راست‌به‌چپ «دنجِ نو» — طراحی و اجرای کابینت آشپزخانه، کمد دیواری، کلوزت روم، دیوار تلویزیون و بازسازی خانه در تهران و کرج.
 
-این نسخه از آخرین خروجی گوگل درایو (`workspace-01a26bf3…zip`) بارگذاری شده و شامل صفحه‌های زیر است:
+این نسخه بر پایه طرح ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Lalezar، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
 
-- `index.html` — صفحهٔ اصلی (خانه)
-- `projects.html` — نمونه‌کارها و پروژه‌ها
-- `about.html` — دربارهٔ ما
-- `journal.html` — مجله
-- `post/*.html` — ۶ مقالهٔ مجله
-- `images/` — تصاویر محلی (webp)
-- `favicon.svg`، `robots.txt`، `sitemap.xml`
+## صفحه‌ها
+
+- `index.html` — صفحه اصلی
+- `services/index.html` — خدمات ما
+- `portfolio/index.html` — نمونه‌کارها
+- `magazine/index.html` — مجله (با فیلتر موضوعی و جست‌وجو)
+- `about/index.html` — درباره ما
+- مقالات مجله (۱۴ صفحه):
+  - `magazine/closet-room-vs-wardrobe/`
+  - `magazine/membrane-vs-highgloss-cabinet/`
+  - `magazine/modern-iranian-kitchen/`
+  - `magazine/small-kitchen-design/`
+  - `magazine/cabinet-materials-guide/`
+  - `magazine/cabinet-contract-tips/`
+  - `magazine/air-fryer-cabinetry/`
+  - `magazine/round-tablecloth-shape/`
+  - `magazine/kitchen-colour-trends/`
+  - `magazine/concealed-ac-joinery/`
+  - `magazine/kitchen-worktop-height/`
+  - `magazine/colour-matching/`
+  - `magazine/wall-cabinet-height/`
+  - `magazine/ducted-vs-recirculating-hood/`
+
+## ساختار پوشه‌ها
+
+- `assets/css/site.css` — استایل بیلدشده Tailwind (شامل تنظیمات طرح، فونت‌ها و استایل آیکن‌ها)
+- `assets/js/site.js` — اسکریپت مشترک: منوی کشویی «مشاوره رایگان»، فیلتر نمونه‌کارها، فیلتر/جست‌وجوی مجله، فرم‌های تماس
+- `assets/fonts/` — فونت‌های محلی woff2
+- `images/` — تصاویر محلی webp (لوگو، پروژه‌های واقعی کارگاه و پروژه‌ها)
+- `favicon.svg`، `robots.txt`، `sitemap.xml` (۱۹ آدرس)، `.nojekyll`
 
 ## اجرا
 
-این یک سایت استاتیک است؛ کافی است فایل‌ها را با هر وب‌سرور ساده سرو کنید:
+سایت استاتیک است؛ کافی است فایل‌ها را با هر وب‌سرور ساده سرو کنید:
 
 ```sh
 npx serve .
@@ -24,10 +47,12 @@ python3 -m http.server 8080
 
 ## استقرار روی GitHub Pages
 
-در مخزن GitHub، از مسیر **Settings → Pages** گزینهٔ «Deploy from a branch» را انتخاب کنید و شاخهٔ `main` و پوشهٔ `/ (root)` را برگزینید. فایل `.nojekyll` از قبل اضافه شده است تا فایل‌ها بدون پردازش Jekyll منتشر شوند.
+در مخزن GitHub، از مسیر **Settings → Pages** گزینه «Deploy from a branch» را انتخاب کنید، شاخه `main` و پوشه `/ (root)` را برگزینید. فایل `.nojekyll` از قبل اضافه شده است تا فایل‌ها بدون پردازش Jekyll منتشر شوند. تمام لینک‌های داخلی نسبی هستند تا سایت هم روی `https://www.denjeno.com/` و هم روی آدرس Pages (`https://tiktakocom-cmyk.github.io/denjeno-1/`) کار کند.
 
 ## تماس رسمی
 
 - تلفن ثابت: `021-47006700`
 - واتساپ: `09224011362`
+- ایمیل: `dengno@gmail.com`
+- تلگرام: `t.me/dengno`
 - وب‌سایت: `https://www.denjeno.com/`
