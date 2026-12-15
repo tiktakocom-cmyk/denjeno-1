@@ -29,12 +29,13 @@
 
 ## ساختار پوشه‌ها
 
-- `assets/css/site.css` — استایل بیلدشده Tailwind (شامل تنظیمات طرح، فونت‌ها و استایل آیکن‌ها)
+- `tailwind.config.js` — توکن‌های رنگی پالت سبز جنگلی و طلایی مات
+- `assets/css/site.css` — استایل بیلدشده Tailwind (همگام با توکن‌های رنگی، فونت‌ها و استایل آیکن‌ها)
 - `assets/js/site.js` — اسکریپت مشترک: منوی کشویی «مشاوره رایگان»، فیلتر نمونه‌کارها، فیلتر/جست‌وجوی مجله، فرم‌های تماس
 - `assets/fonts/` — فونت‌های محلی woff2
 - `images/` — تصاویر محلی webp (لوگو، پروژه‌های واقعی کارگاه و پروژه‌ها)
-- `favicon.svg` — آیکن برداری سایت (برگرفته از لوگوی طرح: «D» مشکی + نقطه طلایی روی کاشی کرم)
-- `favicon.ico` (۱۶/۳۲/۴۸)، `favicon-32x32.png`، `apple-touch-icon.png`
+- `favicon-green.svg` — آیکن برداری سایت با نشان سبز جنگلی و نقطه طلایی روی زمینه عاجی
+- `favicon-green.ico` (۱۶/۳۲/۴۸)، `favicon-32x32-green.png`، `apple-touch-icon-green.png`
 - `robots.txt`، `sitemap.xml` (۱۹ آدرس)، `.nojekyll`
 
 ## اجرا
