@@ -17,3 +17,36 @@ a.inline-link-dark .material-symbols-outlined,a.inline-link .material-symbols-ou
 .card-link-cue{display:inline-flex;align-items:center;gap:.25rem;color:#904d00;font-weight:600;transition:color .18s ease,transform .18s ease}
 .card-link-wrap:hover .card-link-cue{color:#663600;transform:translateX(-3px)}
 @media (prefers-reduced-motion:reduce){.card-link-wrap:hover,.card-link-wrap:hover .card-link-cue{transform:none}}
+/* Testimonials, pricing tiers & online cabinet estimator */
+.testimonial-card{position:relative;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.testimonial-card:hover{border-color:#a18457;box-shadow:0 12px 26px -14px rgba(40,59,50,.18);transform:translateY(-2px)}
+.testimonial-card::before{content:"\201D";position:absolute;top:.75rem;left:1.25rem;font-family:Georgia,serif;font-size:3.5rem;line-height:1;color:rgba(161,132,87,.22);pointer-events:none;user-select:none}
+.testimonial-stars{display:inline-flex;align-items:center;gap:2px;color:#c87a19}
+.testimonial-stars svg{width:18px;height:18px;fill:currentColor}
+.testimonial-avatar{width:44px;height:44px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0}
+.av-a{background-color:#e4ece7;color:#283b32}
+.av-b{background-color:#f6e7d4;color:#7d4200}
+.av-c{background-color:#ece7dd;color:#1f2421}
+.plan-card{position:relative;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.plan-card:hover{border-color:#a18457;box-shadow:0 14px 28px -16px rgba(40,59,50,.18);transform:translateY(-2px)}
+.plan-card-featured{border-width:2px;border-color:#283b32;box-shadow:0 20px 40px -20px rgba(40,59,50,.28)}
+.plan-card-featured:hover{border-color:#283b32;box-shadow:0 24px 44px -18px rgba(40,59,50,.34)}
+.plan-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .75rem;border-radius:9999px;background-color:#283b32;color:#fff;font-size:12px;line-height:16px;font-weight:600}
+.plan-icon{width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background-color:#f2eee6;color:#283b32;flex-shrink:0}
+.plan-icon-featured{background-color:#283b32;color:#fff}
+.plan-price-wrap{background-color:#faf7f2;border:1px solid #ece7dd;border-radius:10px;padding:.875rem 1rem}
+.plan-price-wrap-featured{background-color:#f4f7f5;border-color:rgba(40,59,50,.18)}
+.plan-price-num{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:800;line-height:1.35;color:#1f2421;font-variant-numeric:tabular-nums}
+.plan-price-num-featured{color:#283b32}
+.plan-check{width:20px;height:20px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;background-color:rgba(40,59,50,.1);color:#283b32;flex-shrink:0;margin-top:2px}
+.plan-check-featured{background-color:rgba(144,77,0,.12);color:#904d00}
+.plan-check svg{width:12px;height:12px}
+.plan-btn-outline{border:1px solid #283b32;color:#283b32;background-color:transparent;transition:background-color .18s ease,color .18s ease}
+.plan-btn-outline:hover,.plan-btn-outline:focus-visible{background-color:#283b32;color:#fff}
+.plan-btn-featured{background-color:#904d00;color:#fff;transition:background-color .18s ease}
+.plan-btn-featured:hover,.plan-btn-featured:focus-visible{background-color:#6e3a00}
+.estimator-panel{background:linear-gradient(135deg,#283b32 0%,#1d2c25 100%);color:#fff}
+.estimator-result{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;color:#fff}
+.estimator-range{width:100%;height:8px;accent-color:#904d00;cursor:pointer}
+.estimator-divider{padding-top:3rem;border-top:1px solid #d6cbb8}
+@media (prefers-reduced-motion:reduce){.testimonial-card:hover,.plan-card:hover{transform:none}}
