@@ -55,6 +55,6 @@ python3 -m http.server 8080
 
 - تلفن ثابت: `021-47006700`
 - واتساپ: `09224011362`
-- ایمیل: `dengno@gmail.com`
+- ایمیل: `denjno@gmail.com`
 - تلگرام: `t.me/+989224011362`
 - وب‌سایت: `https://www.denjeno.com/`
