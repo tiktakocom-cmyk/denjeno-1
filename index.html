@@ -135,19 +135,23 @@
           }
         ],
         "department": {
-          "@type": "LocalBusiness",
-          "@id": "https://www.denjeno.com/#workshop-location",
+          "@type": "Organization",
+          "@id": "https://www.denjeno.com/#workshop",
           "name": "کارگاه اختصاصی دنج نو",
           "telephone": "+98-21-47006700",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "محدوده کن",
-            "addressLocality": "تهران",
-            "addressRegion": "تهران",
-            "addressCountry": "IR"
-          },
           "parentOrganization": {
             "@id": "https://www.denjeno.com/#organization"
+          },
+          "location": {
+            "@type": "Place",
+            "@id": "https://www.denjeno.com/#workshop-place",
+            "name": "کارگاه اختصاصی دنج نو در محدوده کن تهران",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "تهران",
+              "addressRegion": "تهران",
+              "addressCountry": "IR"
+            }
           }
         }
       },
