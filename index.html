@@ -433,17 +433,17 @@
               </h2>
             </div>
 
-            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="فیلتر نمونه کارها">
-              <button type="button" data-filter="all" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="فیلتر نمونه کارها">
+              <button type="button" data-filter="all" aria-pressed="true" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
                 همه پروژه‌ها
               </button>
-              <button type="button" data-filter="residential" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="residential" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
                 مسکونی و آشپزخانه
               </button>
-              <button type="button" data-filter="commercial" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="commercial" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
                 تجاری و کلینیک
               </button>
-              <button type="button" data-filter="renovation" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="renovation" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
                 بازسازی و ویلا
               </button>
             </div>
@@ -686,7 +686,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             <article class="testimonial-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md h-full">
-              <div class="testimonial-stars" aria-label="امتیاز ۵ از ۵">
+              <div class="testimonial-stars" role="img" aria-label="امتیاز ۵ از ۵">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
@@ -706,7 +706,7 @@
             </article>
 
             <article class="testimonial-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md h-full">
-              <div class="testimonial-stars" aria-label="امتیاز ۵ از ۵">
+              <div class="testimonial-stars" role="img" aria-label="امتیاز ۵ از ۵">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
@@ -726,7 +726,7 @@
             </article>
 
             <article class="testimonial-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md h-full">
-              <div class="testimonial-stars" aria-label="امتیاز ۵ از ۵">
+              <div class="testimonial-stars" role="img" aria-label="امتیاز ۵ از ۵">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87 6.1 20.98l1.13-6.58L2.45 9.74l6.6-.96L12 2.8z"></path></svg>
@@ -1241,5 +1241,5 @@
 
   </div>
 
-  <script src="assets/js/site.js?v=3" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
 </body></html>
