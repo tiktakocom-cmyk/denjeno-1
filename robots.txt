@@ -1,4 +1,140 @@
+# robots.txt — DENJENO (https://www.denjeno.com/)
+# All public pages are open to search engines and AI crawlers.
+# Internal repository Markdown notes are excluded from crawling.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+# Search engines & AI search / retrieval crawlers
+User-agent: Googlebot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Bingbot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Applebot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Claude-User
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: DuckAssistBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: MistralAI-User
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+# AI training & indexing crawlers (open, matching site policy)
+User-agent: GPTBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: anthropic-ai
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Amazonbot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: CCBot
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: cohere-ai
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
+Allow: /
+
+User-agent: Bytespider
+Disallow: /HANDOFF.md
+Disallow: /INTERNAL_LINKING_PLAN.md
+Disallow: /README.md
 Allow: /
 
 Sitemap: https://www.denjeno.com/sitemap.xml
