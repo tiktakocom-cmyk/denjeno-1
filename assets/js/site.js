@@ -8,6 +8,30 @@
     return String(num).replace(/\d/g, function (d) { return persianDigits[Number(d)]; });
   }
 
+  /* ---------- تثبیت مقصد لینک‌های لنگری پس از بارگذاری ---------- */
+  (function () {
+    function alignHashTarget() {
+      if (!window.location.hash) return;
+      var id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (e) {
+        id = window.location.hash.slice(1);
+      }
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+
+    window.addEventListener('hashchange', alignHashTarget);
+    window.addEventListener('load', function () {
+      window.requestAnimationFrame(alignHashTarget);
+      window.setTimeout(alignHashTarget, 150);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(alignHashTarget);
+    }
+  })();
+
   /* ---------- منوی کشویی مشاوره رایگان ---------- */
   (function () {
     var btn = document.getElementById('consult-dropdown-btn');
