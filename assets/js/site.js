@@ -237,6 +237,9 @@
         setActiveTab('all');
       });
     }
+
+    // Keep the initial count and card visibility in sync on first page load.
+    applyFilters();
   })();
 
   /* ---------- فرم‌های تماس (نمایش پیام موفقیت) ---------- */
