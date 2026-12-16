@@ -11,9 +11,10 @@
 ## کار در انتظار
 
 - کاربر نمونهٔ واترمارک را تأیید کرد و خواست آن را روی چند تصویر منتخب برای بررسی مجوز و نمونه‌گیری آماده کنیم، نه روی کل سایت.
-- سه نمونهٔ جدا ساخته شد: `watermark-sample-light.jpg`، `watermark-sample-dark.jpg` و `watermark-sample-busy.jpg` در `reports/site-audit/`. هر سه از لوگوی ارسالی کاربر، کوچک و بدون قاب در پایین سمت راست استفاده می‌کنند. فایل‌های اصلی دست‌نخورده‌اند و هیچ تغییری در تصاویر زندهٔ سایت اعمال نشده است.
+- سه نمونهٔ روشن، تیره و شلوغ در `reports/site-audit/` ساخته شده‌اند. سپس کاربر لوگوی تازه‌ای فرستاد و خواست نسخهٔ شفاف و کوچک آن آزمایش شود. نمونهٔ تازه `watermark-sample-new-logo.jpg` است، بدون قاب و با کدری حدود ۴۸ درصد در پایین سمت راست.
+- نقشهٔ فایل‌های نمونه و منابع اصلی در `reports/site-audit/watermark-source-map.csv` ثبت می‌شود. نسخه‌های اصلی داخل `images/` دست‌نخورده‌اند و هیچ واترمارکی به تصاویر زندهٔ سایت اعمال نشده است.
 - بررسی اولیهٔ وضعیت حقوق و اطلاعات تصویر در `reports/site-audit/watermark-review.md` ثبت شد. مدرک انتشار/رضایت مشتری در فایل‌های مخزن پیدا نشد؛ این به معنی نبودن مجوز نیست. اجرای سراسری باید تا تأیید مالکیت و اجازهٔ انتشار هر تصویر متوقف بماند.
-- نسخهٔ SVG نمونهٔ اول در `reports/site-audit/watermark-sample.svg` و لوگوی شفاف‌شده در `reports/site-audit/watermark-logo-transparent.png` است.
+- نسخهٔ SVG و لوگوی شفاف نمونهٔ تازه به‌ترتیب در `reports/site-audit/watermark-sample-new-logo.svg` و `reports/site-audit/watermark-logo-transparent-new.png` هستند.
 - فایل‌های `tmp-attached-1.png`، `tmp-attached-2.png`، `tmp-attached-3.png` و `tmp-reference.html` در وضعیت untracked هستند. آن‌ها را بدون درخواست کاربر وارد commit یا PR نکن.
 - گزارش‌ها نیز در وضعیت کاری ذخیره شده‌اند. برای انتشار یا commit آن‌ها، درخواست کاربر را ملاک قرار بده.
 
