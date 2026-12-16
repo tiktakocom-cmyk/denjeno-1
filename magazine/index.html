@@ -436,172 +436,59 @@
 
     <main id="top" class="flex-1">
 
-      <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
+      <section class="py-10 md:py-section border-b border-light-outline-variant bg-light-surface">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
-              <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">menu_book</span>
-              <span class="font-label text-label-sm text-light-on-surface">مجله دنج نو • راهنمای طراحی و اجرا</span>
-            </div>
-
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              الهام بگیرید، آگاهانه انتخاب کنید.
-            </h1>
-
-            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              راهنماهای انتخاب متریال، ایده‌های طراحی آشپزخانه و نکات اجرایی کارگاه دنج نو؛ نوشته‌شده بر اساس تجربه پروژه‌های واقعی در تهران و کرج.
-            </p>
-
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-lg text-light-secondary">مجله دنج نو • طراحی، متریال و اجرا</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">مجله تخصصی طراحی، متریال و نجاری معماری</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">راهنماهای کاربردی و تجربه‌های اجرایی برای انتخاب آگاهانه؛ از کابینت و متریال تا آشپزخانه و کمد سفارشی.</p>
             <form id="journal-search-form" class="flex flex-col gap-gutter-xs max-w-xl">
               <div class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline rounded-full p-1.5">
                 <span class="material-symbols-outlined text-light-on-surface-variant text-title-md mr-gutter-sm shrink-0" aria-hidden="true">search</span>
                 <input id="journal-search-input" type="search" placeholder="جست‌وجوی مقاله، متریال یا موضوع..." aria-label="جست‌وجوی مقاله" class="w-full bg-transparent border-0 text-light-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full px-gutter-sm py-1.5">
-                <button type="submit" class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shrink-0 transition-colors duration-state-change cursor-pointer">
-                  جست‌وجو
-                </button>
+                <button type="submit" class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shrink-0 transition-colors duration-state-change cursor-pointer">جست‌وجو</button>
               </div>
-              <span class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm">
-                مثال: ممبران، هایگلاس، آشپزخانه کوچک، قرارداد کابینت، کلوزت روم
-              </span>
             </form>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-secondary">هشتگ‌های داغ</span>
-                <h2 class="font-title text-title-lg text-light-on-surface">
-                  دنبال چه چیزی هستید؟
-                </h2>
-              </div>
-
-              <div class="flex flex-wrap gap-gutter-sm">
-                <button type="button" data-topic="guidance" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  # راهنمای انتخاب
-                </button>
-                <button type="button" data-topic="kitchen" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  # طراحی آشپزخانه
-                </button>
-                <button type="button" data-topic="pricing" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  # متریال و قیمت
-                </button>
-                <button type="button" data-topic="closet" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  # کمد و کلوزت
-                </button>
-                <button type="button" data-topic="lifestyle" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  # سبک زندگی
-                </button>
-              </div>
+            <div class="flex flex-wrap gap-gutter-sm" aria-label="موضوعات مجله">
+              <button type="button" data-topic="guidance" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">راهنمای انتخاب</button>
+              <button type="button" data-topic="kitchen" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">آشپزخانه</button>
+              <button type="button" data-topic="pricing" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">متریال و قیمت</button>
+              <button type="button" data-topic="closet" class="topic-chip px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">کمد و کلوزت</button>
             </div>
           </div>
+          <article class="card-link-wrap lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+            <a href="top-cabinet-makers-iran/" class="relative block aspect-[16/9] overflow-hidden" aria-label="خواندن: ۱۵ مجموعه و برند مطرح کابینت سفارشی در ایران">
+              <img src="../images/home-kitchen-neoclassic.webp" alt="نمونه اجرای کابینت نئوکلاسیک؛ مقالهٔ معرفی مجموعه‌های کابینت ایران" width="1000" height="563" fetchpriority="high" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface">راهنمای ویژه</span>
+            </a>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-secondary">بازار کابینت ایران • ۱۵ دقیقه مطالعه</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance"><a href="top-cabinet-makers-iran/" class="hover:text-light-primary transition-colors">۱۵ مجموعه و برند مطرح کابینت سفارشی در ایران</a></h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">فهرست الفبایی و بی‌طرفانه، همراه با معیارهای مقایسه و چک‌لیست بازدید و قرارداد.</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface-container-low">
+      <section class="py-12 md:py-section bg-light-primary text-light-on-primary border-b border-light-outline">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-secondary">منتخب سردبیر</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">راهنماهایی برای تصمیم‌های مهم خانه</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">از قرارداد و متریال تا چیدمان آشپزخانه و کمد، مطالبی را انتخاب کرده‌ایم که به تصمیم‌های واقعی پروژه کمک می‌کنند.</p>
+            <span class="font-label text-label-lg text-light-secondary-container">راهنماهای منتخب</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">سه راهنمای کلیدی برای تصمیم‌گیری هوشمندانه</h2>
           </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article class="card-link-wrap lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 h-full">
-              <div class="p-gutter-xl flex flex-col justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-sm">
-                  <div class="flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary">
-                    <span>راهنمای قرارداد</span><span aria-hidden="true">•</span><span>۶ دقیقه مطالعه</span>
-                  </div>
-                  <h3 class="font-headline text-headline-md text-light-on-surface text-balance">
-                    <a href="cabinet-contract-tips/" class="card-stretched-link hover:text-light-primary transition-colors duration-state-change">پیش از امضای قرارداد کابینت، این ۷ نکته را بررسی کنید</a>
-                  </h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">چک‌لیست پیش‌فاکتور، مشخصات متریال و یراق، زمان تحویل و ضمانت را پیش از شروع ساخت مرور کنید.</p>
-                </div>
-                <span aria-hidden="true" class="card-link-cue font-label text-label-lg self-start"><span>خواندن مقاله</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></span>
-              </div>
-              <div class="min-h-64">
-                <img src="../images/workshop-production.webp" alt="بررسی نقشه اجرایی و کیفیت ساخت کابینت در کارگاه دنج نو" class="w-full h-full object-cover">
-              </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="card-link-wrap bg-light-surface-container-lowest text-light-on-surface rounded-xl overflow-hidden flex flex-col">
+              <a href="kitchen-colour-trends/" class="block aspect-[16/9] overflow-hidden" aria-label="خواندن: جدیدترین رنگ کابینت ۱۴۰۵ و ۱۴۰۶"><img src="../images/kitchen-wood-worktop.webp" alt="نمونه پالت رنگ گرم کابینت" loading="lazy" class="w-full h-full object-cover"></a>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">رنگ و متریال</span><h3 class="font-title text-title-md"><a href="kitchen-colour-trends/" class="hover:text-light-primary">جدیدترین رنگ کابینت ۱۴۰۵ و ۱۴۰۶؛ ۷ پالت جایگزین طوسی سرد</a></h3><p class="font-body text-body-md text-light-on-surface-variant">با نمونه پالت‌های کاربردی، رنگ مناسب فضای خود را انتخاب کنید.</p></div>
             </article>
-
-            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <article class="card-link-wrap bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
-                <img src="../images/closet.webp" alt="نمونه جزئیات متریال کابینت و یراق‌آلات" class="w-full h-40 object-cover">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
-                  <span class="font-label text-label-sm text-light-secondary">متریال • ۶ دقیقه</span>
-                  <h3 class="font-title text-title-md text-light-on-surface"><a href="cabinet-materials-guide/" class="card-stretched-link hover:text-light-primary">راهنمای انتخاب متریال کابینت</a></h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant">ورق، روکش، رنگ و یراق را آگاهانه مقایسه کنید.</p>
-                </div>
-              </article>
-              <article class="card-link-wrap bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
-                <img src="../images/kitchen-taghipour-island.webp" alt="آشپزخانه روشن با جزیره و چیدمان کاربردی" class="w-full h-40 object-cover">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
-                  <span class="font-label text-label-sm text-light-secondary">طراحی آشپزخانه • ۵ دقیقه</span>
-                  <h3 class="font-title text-title-md text-light-on-surface"><a href="small-kitchen-design/" class="card-stretched-link hover:text-light-primary">آشپزخانه کوچک را چطور دلبازتر کنیم؟</a></h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant">چیدمان، رنگ و نور را متناسب با فضای واقعی انتخاب کنید.</p>
-                </div>
-              </article>
-              <article class="card-link-wrap bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
-                <img src="../images/home-kitchen-neoclassic.webp" alt="کابینت نئوکلاسیک پروژه یوسف‌آباد" class="w-full h-40 object-cover">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
-                  <span class="font-label text-label-sm text-light-secondary">راهنمای انتخاب • ۶ دقیقه</span>
-                  <h3 class="font-title text-title-md text-light-on-surface"><a href="membrane-vs-highgloss-cabinet/" class="card-stretched-link hover:text-light-primary">ممبران یا هایگلاس؟</a></h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant">دوام، نگهداری و ظاهر دو سبک را مقایسه کنید.</p>
-                </div>
-              </article>
-              <article class="card-link-wrap bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
-                <img src="../images/wardrobe.webp" alt="کمد دیواری و کلوزت روم سفارشی" class="w-full h-40 object-cover">
-                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
-                  <span class="font-label text-label-sm text-light-secondary">کمد و کلوزت • ۵ دقیقه</span>
-                  <h3 class="font-title text-title-md text-light-on-surface"><a href="closet-room-vs-wardrobe/" class="card-stretched-link hover:text-light-primary">کمد دیواری یا کلوزت روم؟</a></h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant">راهکاری متناسب با فضا و سبک زندگی‌تان پیدا کنید.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
-        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-lg text-light-secondary">ویدئوهای پروژه</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">تازه‌ترین ویدئوها</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant">تور پروژه و جزئیات اجرا را از نزدیک ببینید.</p>
-            </div>
-            <a href="../portfolio/#iran-gallery" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors">
-              <span>آرشیو ویدئوهای پروژه</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-            </a>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <figure class="lg:col-span-8 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-sm flex flex-col gap-gutter-sm">
-              <video controls preload="none" poster="../images/video-poster-1.webp" class="w-full aspect-[16/9] object-cover rounded-lg bg-light-inverse-surface">
-                <source src="../videos/iran-gallery-tour.mp4" type="video/mp4">
-                مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
-              </video>
-              <figcaption class="px-gutter-xs flex flex-col gap-1">
-                <span class="font-title text-title-md text-light-on-surface">تور فضای تکمیل‌شدهٔ ایران گالری</span>
-                <span class="font-label text-label-sm text-light-on-surface-variant">مرکز خرید اطلس مال نیاوران • اجرای نهایی</span>
-              </figcaption>
-            </figure>
-            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-              <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-sm flex flex-col gap-gutter-sm flex-1">
-                <video controls preload="none" poster="../images/video-poster-2.webp" class="w-full aspect-[16/9] object-cover rounded-lg bg-light-inverse-surface">
-                  <source src="../videos/iran-gallery-showcase-details.mp4" type="video/mp4">
-                  مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
-                </video>
-                <figcaption class="px-gutter-xs flex flex-col gap-1">
-                  <span class="font-title text-title-md text-light-on-surface">نورپردازی و جزئیات ویترین</span>
-                  <span class="font-label text-label-sm text-light-on-surface-variant">نگاه نزدیک به دیتیل اجرا</span>
-                </figcaption>
-              </figure>
-              <a href="../portfolio/#iran-gallery" class="bg-light-primary text-light-on-primary rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-primary-container transition-colors">
-                <span class="font-label text-label-lg">دیدن تصاویر و داستان کامل پروژه</span>
-                <span class="material-symbols-outlined shrink-0" aria-hidden="true">arrow_back</span>
-              </a>
-            </div>
+            <article class="card-link-wrap bg-light-surface-container-lowest text-light-on-surface rounded-xl overflow-hidden flex flex-col">
+              <a href="cabinet-contract-tips/" class="block aspect-[16/9] overflow-hidden" aria-label="خواندن: نکات قرارداد کابینت"><img src="../images/workshop-production.webp" alt="ساخت و کنترل کیفیت کابینت در کارگاه دنج نو" loading="lazy" class="w-full h-full object-cover"></a>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">قرارداد و اجرا</span><h3 class="font-title text-title-md"><a href="cabinet-contract-tips/" class="hover:text-light-primary">۷ نکته طلایی قبل از بستن قرارداد کابینت</a></h3><p class="font-body text-body-md text-light-on-surface-variant">پیش‌فاکتور، مشخصات متریال، زمان تحویل و ضمانت را بررسی کنید.</p></div>
+            </article>
+            <article class="card-link-wrap bg-light-surface-container-lowest text-light-on-surface rounded-xl overflow-hidden flex flex-col">
+              <a href="closet-room-vs-wardrobe/" class="block aspect-[16/9] overflow-hidden" aria-label="خواندن: کمد دیواری یا کلوزت روم"><img src="../images/wardrobe.webp" alt="کمد دیواری سفارشی و فضای نگهداری لباس" loading="lazy" class="w-full h-full object-cover"></a>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">کمد و کلوزت</span><h3 class="font-title text-title-md"><a href="closet-room-vs-wardrobe/" class="hover:text-light-primary">کمد دیواری تمام‌قد یا کلوزت روم؟</a></h3><p class="font-body text-body-md text-light-on-surface-variant">انتخابی متناسب با فضا، نیاز و سبک زندگی.</p></div>
+            </article>
           </div>
         </div>
       </section>
