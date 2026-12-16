@@ -177,6 +177,38 @@
     }
   })();
 
+  /* ---------- منوی دسته‌بندی موبایل مجله ---------- */
+  (function () {
+    var menu = document.getElementById('magazine-mobile-menu');
+    if (!menu) return;
+    var closeBtn = document.getElementById('magazine-mobile-menu-close');
+    var summary = menu.querySelector('summary');
+
+    function closeMenu(returnFocus) {
+      menu.open = false;
+      if (returnFocus && summary) summary.focus();
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { closeMenu(true); });
+    }
+
+    menu.addEventListener('toggle', function () {
+      if (menu.open && closeBtn) closeBtn.focus();
+    });
+
+    menu.addEventListener('click', function (event) {
+      var action = event.target && event.target.closest ? event.target.closest('a[href], button.topic-chip') : null;
+      if (action) window.setTimeout(function () { closeMenu(false); }, 0);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if ((event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) && menu.open) {
+        closeMenu(true);
+      }
+    });
+  })();
+
   /* ---------- فیلتر، برچسب موضوعی و جست‌وجوی مجله ---------- */
   (function () {
     var tabs = document.querySelectorAll('.journal-tab');

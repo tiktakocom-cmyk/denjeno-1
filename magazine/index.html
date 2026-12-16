@@ -393,19 +393,53 @@
             </div>
           </div>
         </div>
-        <details class="relative md:hidden">
-          <summary class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:border-light-primary cursor-pointer list-none" aria-label="منوی موبایل">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
-            <span class="font-label text-label-lg">منو</span>
+        <details id="magazine-mobile-menu" class="md:hidden">
+          <summary class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:border-light-primary cursor-pointer list-none" aria-label="باز کردن دسته‌بندی‌های مجله">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            <span class="font-label text-label-lg">دسته‌ها</span>
           </summary>
-          <nav aria-label="منوی موبایل" class="absolute left-0 top-full mt-2 w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-sm z-40 flex flex-col gap-1">
-            <a href="../" class="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">صفحه اصلی</a>
-            <a href="../services/" class="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">خدمات ما</a>
-            <a href="../magazine/" aria-current="page" class="font-label text-label-lg text-light-primary font-semibold px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">مجله</a>
-            <a href="../portfolio/" class="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">نمونه‌کارها</a>
-            <a href="../about/" class="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">درباره ما</a>
-            <a href="tel:+982147006700" class="font-label text-label-lg text-light-primary px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low" dir="ltr">021-47006700</a>
-          </nav>
+          <div id="magazine-mobile-drawer" role="dialog" aria-modal="true" aria-label="دسته‌بندی‌های مجله دنج نو" style="position:fixed;inset:0;z-index:50;overflow-y:auto;background:#fff;">
+            <div style="min-height:100vh;display:flex;flex-direction:column;">
+              <div class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                <a href="../" class="inline-flex items-center gap-gutter-sm">
+                  <img src="../images/denjeno-logo-green-gold.webp" alt="" class="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest p-1">
+                  <span class="font-display text-title-lg">مجلهٔ دنج نو</span>
+                </a>
+                <button type="button" id="magazine-mobile-menu-close" class="inline-flex items-center justify-center w-10 h-10 rounded-full" style="background:rgba(255,255,255,.14)" aria-label="بستن منو">
+                  <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <nav aria-label="دسته‌بندی موضوعی مجله" class="flex flex-col px-gutter-md">
+                <button type="button" data-topic="kitchen" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">طراحی و اجرای آشپزخانه</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">countertops</span>
+                </button>
+                <button type="button" data-topic="pricing" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">متریال، رنگ و قیمت</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">palette</span>
+                </button>
+                <button type="button" data-topic="guidance" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">راهنمای انتخاب و قرارداد</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">fact_check</span>
+                </button>
+                <button type="button" data-topic="closet" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">کمد دیواری و کلوزت روم</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">door_sliding</span>
+                </button>
+                <button type="button" data-topic="lifestyle" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">سبک زندگی و چیدمان</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">chair_alt</span>
+                </button>
+                <a href="../portfolio/" class="flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">نمونه‌کارهای اجراشده</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">photo_library</span>
+                </a>
+                <a href="../services/" class="flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
+                  <span class="font-body text-body-lg">خدمات دنج نو</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">design_services</span>
+                </a>
+              </nav>
+              <div class="px-gutter-md py-gutter-md mt-auto" style="position:sticky;bottom:0;background:#fff;">
+                <a href="../#contact" class="inline-flex w-full items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-xl bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit_document</span>
+                  <span>مشاوره و برآورد پروژه</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </details>
       </div>
     </header>
