@@ -4,3 +4,4 @@ date,watermarked_copy,original_image,logo_source,notes,status
 2026-12-15,reports/site-audit/watermark-sample-dark.jpg,images/tv-wall-neoclassic-detail.webp,reports/site-audit/watermark-logo-transparent.png,Dark scene sample; original untouched,preview only
 2026-12-15,reports/site-audit/watermark-sample-busy.jpg,images/mehrshahr-kitchen-full.webp,reports/site-audit/watermark-logo-transparent.png,Busy scene sample; original untouched,preview only
 2026-12-15,reports/site-audit/watermark-sample-new-logo.jpg,images/home-kitchen-neoclassic.webp,reports/site-audit/watermark-logo-reference-new.png,New user supplied logo with background removed and 48 percent opacity; original untouched,preview only
+2026-12-15,reports/site-audit/watermark-sample-new-logo-clearer.jpg,images/home-kitchen-neoclassic.webp,reports/site-audit/watermark-logo-reference-new.png,New user supplied logo with background removed and about 75 percent opacity; original untouched,preview only
