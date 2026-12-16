@@ -181,7 +181,6 @@
   (function () {
     var tabs = document.querySelectorAll('.journal-tab');
     var cards = document.querySelectorAll('.journal-card');
-    var categoryGroups = document.querySelectorAll('.journal-category-group');
     var topicChips = document.querySelectorAll('.topic-chip');
     if (!tabs.length || !cards.length) return;
 
@@ -208,16 +207,6 @@
         } else {
           cards[i].setAttribute('hidden', '');
         }
-      }
-
-      for (var g = 0; g < categoryGroups.length; g++) {
-        var groupCards = categoryGroups[g].querySelectorAll('.journal-card');
-        var groupVisible = 0;
-        for (var c = 0; c < groupCards.length; c++) {
-          if (!groupCards[c].hasAttribute('hidden')) groupVisible++;
-        }
-        if (groupVisible) categoryGroups[g].removeAttribute('hidden');
-        else categoryGroups[g].setAttribute('hidden', '');
       }
 
       if (countEl) countEl.textContent = toFa(visible) + ' مقاله';
