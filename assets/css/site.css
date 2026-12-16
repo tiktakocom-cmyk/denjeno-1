@@ -53,6 +53,9 @@ a.inline-link-dark .material-symbols-outlined,a.inline-link .material-symbols-ou
 .estimator-divider{padding-top:3rem;border-top:1px solid #ded4c3}
 @media (prefers-reduced-motion:reduce){.testimonial-card:hover,.plan-card:hover{transform:none}}
 
+/* Desktop magazine layout utilities: keep the category rail at the RTL inline-start. */
+@media (min-width:1024px){.lg\\:col-span-9{grid-column:span 9/span 9}}
+
 /* Palette utilities used by the forest-green and matte-gold theme refresh. */
 .hover\:bg-light-primary-container:hover{--tw-bg-opacity:1;background-color:rgb(20 40 32/var(--tw-bg-opacity,1))}
 .hover\:text-light-on-secondary-container:hover{--tw-text-opacity:1;color:rgb(30 42 35/var(--tw-text-opacity,1))}
