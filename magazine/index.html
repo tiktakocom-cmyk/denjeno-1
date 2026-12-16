@@ -410,26 +410,16 @@
                 </button>
               </div>
               <nav aria-label="دسته‌بندی موضوعی مجله" class="flex flex-col px-gutter-md">
-                <button type="button" data-topic="kitchen" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">طراحی و اجرای آشپزخانه</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">countertops</span>
-                </button>
-                <button type="button" data-topic="pricing" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">متریال، رنگ و قیمت</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">palette</span>
-                </button>
-                <button type="button" data-topic="guidance" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">راهنمای انتخاب و قرارداد</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">fact_check</span>
-                </button>
-                <button type="button" data-topic="closet" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">کمد دیواری و کلوزت روم</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">door_sliding</span>
-                </button>
-                <button type="button" data-topic="lifestyle" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">سبک زندگی و چیدمان</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">chair_alt</span>
-                </button>
+                <button type="button" data-topic="kitchen" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">countertops</span><span class="font-body text-body-lg">طراحی و اجرای آشپزخانه</span></button>
+                <button type="button" data-topic="pricing" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">palette</span><span class="font-body text-body-lg">متریال، رنگ و قیمت</span></button>
+                <button type="button" data-topic="guidance" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">fact_check</span><span class="font-body text-body-lg">راهنمای انتخاب و قرارداد</span></button>
+                <button type="button" data-topic="closet" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">door_sliding</span><span class="font-body text-body-lg">کمد دیواری و کلوزت روم</span></button>
+                <button type="button" data-topic="lifestyle" class="topic-chip flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">chair_alt</span><span class="font-body text-body-lg">سبک زندگی و چیدمان</span></button>
                 <a href="../portfolio/" class="flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">نمونه‌کارهای اجراشده</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">photo_library</span>
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">photo_library</span><span class="font-body text-body-lg">نمونه‌کارهای اجراشده</span>
                 </a>
                 <a href="../services/" class="flex items-center justify-between gap-gutter-md py-gutter-lg px-gutter-sm border-b border-light-outline-variant text-light-on-surface">
-                  <span class="font-body text-body-lg">خدمات دنج نو</span><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">design_services</span>
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">design_services</span><span class="font-body text-body-lg">خدمات دنج نو</span>
                 </a>
               </nav>
               <div class="px-gutter-md py-gutter-md mt-auto" style="position:sticky;bottom:0;background:#fff;">
@@ -634,7 +624,7 @@
             </span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="فیلتر دسته‌بندی مقالات">
+          <div class="flex flex-wrap items-center gap-gutter-sm lg:hidden" role="group" aria-label="فیلتر دسته‌بندی مقالات">
             <button type="button" data-filter="all" aria-pressed="true" class="journal-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
               همه
             </button>
@@ -655,7 +645,30 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <aside aria-label="دسته‌بندی مقالات" class="hidden lg:flex lg:col-span-3 lg:order-1 lg:sticky lg:top-24 flex-col gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface px-gutter-sm py-gutter-xs">دسته‌بندی‌ها</h3>
+              <button type="button" data-filter="all" aria-pressed="true" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg text-right">
+                <span class="material-symbols-outlined" aria-hidden="true">apps</span><span>همهٔ مقاله‌ها</span>
+              </button>
+              <button type="button" data-filter="kitchen" aria-pressed="false" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg text-right">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">countertops</span><span>آشپزخانه</span>
+              </button>
+              <button type="button" data-filter="pricing" aria-pressed="false" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg text-right">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">palette</span><span>متریال و قیمت</span>
+              </button>
+              <button type="button" data-filter="guidance" aria-pressed="false" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg text-right">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">fact_check</span><span>راهنمای انتخاب</span>
+              </button>
+              <button type="button" data-filter="closet" aria-pressed="false" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg text-right">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">door_sliding</span><span>کمد و کلوزت</span>
+              </button>
+              <button type="button" data-filter="lifestyle" aria-pressed="false" class="journal-tab flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-md rounded-lg bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg text-right">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">chair_alt</span><span>سبک زندگی</span>
+              </button>
+            </aside>
+            <div class="lg:col-span-9 lg:order-2 flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
 
             <article data-category="guidance" data-search="۱۵ مجموعه برند کابینت سفارشی ایران کارگاه تولیدکننده ورق قرارداد مقایسه" class="card-link-wrap journal-card bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
               <div class="relative">
@@ -1003,6 +1016,8 @@
             <button type="button" id="journal-reset-btn" class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
               نمایش همه مقاله‌ها
             </button>
+          </div>
+            </div>
           </div>
         </div>
       </section>
