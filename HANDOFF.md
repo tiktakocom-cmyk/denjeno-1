@@ -1,7 +1,35 @@
-# Handoff — denjeno-1
-- Branch: arena/59a0fcbb-denjeno-1 (only writable). PRs #1–#20 merged (last: PR #20 portraits Reza Sadeghi & Ehsan Khajehamiri).
-- Site: 19-page static Stitch design, local Tailwind build, images/ webp.
-- Recent fixes: about "کارنامه اجرایی" cards → میکامال کیش (mikamal-kish.webp), رضا صادقی (reza-sadeghi-portrait.webp), خواجه‌امیری (ehsan-khajehamiri-portrait.webp). Remaining wrong: "چهل‌واحدی نفت" card uses taha-stage-1.webp (wrong, needs real photo).
-- AI-detection audit: suspect images left: closet.webp (0.67, services + magazine), workspace.webp (0.37, unused), pasdaran-collage-before (0.29, real collage), wardrobe.webp (0.24), folding-bed-closed (0.20, 3 pages). Detector: /tmp/lingshu model (may vanish on new session).
-- Tests: node /tmp/work/test_site.js (may vanish on new session).
-- Never commit google_drive/ folder.
+# تحویل وضعیت مخزن دنج نو
+
+## وضعیت فعلی
+
+- شاخهٔ کاری: `arena/3a9b7db9-denjeno-1`، وضعیت فعال.
+- مبنا: `57d7c0946de3e0b9cb0f37607edb123b74ab61ec` از main.
+- PR #71 افزودن نشان و لینک Google News به پاورقی‌ها را ادغام کرد.
+- PR #72 سیاست جاری حقوق تصاویر را برای استفاده‌های جدید به «همهٔ حقوق محفوظ» تغییر داد. متن سایت روشن می‌کند که مجوزهای معتبر پیشین مطابق شرایط خود باقی می‌مانند.
+- گزارش ممیزی سایت در `reports/site-audit/` ساخته شده است. شامل داشبورد، گزارش DSS، دادهٔ JSON و نسخه‌های متنی است. گزارش بر مبنای فایل‌های HTML مخزن است، نه آزمون زنده یا دادهٔ Search Console و Analytics.
+- PR #73 باز است و شامل نمونه‌های واترمارک و گزارش‌هاست.
+
+## واترمارک عکس‌های سایت
+
+- کاربر نسخهٔ لوگوی شفاف‌تر با کدری حدود ۷۵ درصد را تأیید کرد و سپس خواست همهٔ عکس‌های سایت در همان مسیر WebP واترمارک و منتشر شوند.
+- در شاخهٔ کاری ۶۷ فایل عکس WebP در `images/` واترمارک شده‌اند. لوگوهای دنج نو، favicons و SVG نشان Google News عمداً مستثنا هستند.
+- فایل‌های HTML و مسیرهای صفحات تغییر نکرده‌اند. تصاویر واترمارک‌شده هنوز live نیستند.
+- نسخهٔ اصلی هر تصویر در Git revision `3627c40da971e7d06db3a1deff19055b30b80db1` حفظ شده است. manifest مسیر، hash اصلی و hash خروجی را در `reports/site-audit/watermark-rollout-map.csv` ثبت می‌کند.
+- اسکریپت `scripts/restore-original-images.py` ابتدا dry run می‌کند. برای بازگردانی اصل‌ها باید صریحاً `--apply` داده شود.
+- گزارش QC و توضیح دارایی‌های مستثنا در `reports/site-audit/watermark-review.md` است.
+- پس از بررسی فرمت و hash همهٔ خروجی‌ها، PR #73 را ادغام کن تا انتشار GitHub Pages انجام شود. تا پیش از ادغام، سایت زنده بدون تغییر می‌ماند.
+
+## گزارش‌ها و نمونه‌ها
+
+- سه نمونهٔ اولیهٔ روشن، تیره و شلوغ در `reports/site-audit/` موجودند.
+- نمونهٔ لوگوی تأییدشده با کدری ۷۵ درصد: `reports/site-audit/watermark-sample-new-logo-clearer.jpg`.
+- کپی‌های نهایی واترمارک‌دار در `reports/site-audit/watermarked-copies/` برای سه تصویر نمونه هستند.
+- نقشهٔ این کپی‌ها در `reports/site-audit/watermark-source-map.csv` و نقشهٔ rollout همهٔ عکس‌ها در `reports/site-audit/watermark-rollout-map.csv` است.
+
+## دستورالعمل نگارش و تصمیم‌یار
+
+قواعد کامل در `AGENTS.md` ثبت شده‌اند. پایان هر پاسخ باید بخش کوتاه «پیشنهاد تصمیم» داشته باشد و در آن یک پرامپت بعدی آماده و قابل کپی بیاید. خروجی‌ها طبیعی و انسانی باشند. از خط تیرهٔ بلند و میان‌جمله‌ای استفاده نشود.
+
+## فایل‌های موقت
+
+- فایل‌های `tmp-attached-1.png`، `tmp-attached-2.png`، `tmp-attached-3.png` و `tmp-reference.html` در وضعیت untracked هستند. آن‌ها را وارد commit یا PR نکن.

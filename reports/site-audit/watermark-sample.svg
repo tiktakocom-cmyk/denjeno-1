@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Watermark sample for DENJENO</title>
+  <desc id="desc">Small watermark from the user-provided DENJENO wordmark, with its background removed, placed at the lower right. The source photo remains unchanged.</desc>
+  <image href="../../images/home-kitchen-neoclassic.webp" x="0" y="0" width="1000" height="563" preserveAspectRatio="xMidYMid slice"/>
+  <image href="watermark-logo-transparent.png" x="786" y="459" width="192" height="86" preserveAspectRatio="xMidYMid meet"/>
+</svg>
