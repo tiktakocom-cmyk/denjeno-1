@@ -1,7 +1,26 @@
-# Handoff — denjeno-1
-- Branch: arena/59a0fcbb-denjeno-1 (only writable). PRs #1–#20 merged (last: PR #20 portraits Reza Sadeghi & Ehsan Khajehamiri).
-- Site: 19-page static Stitch design, local Tailwind build, images/ webp.
-- Recent fixes: about "کارنامه اجرایی" cards → میکامال کیش (mikamal-kish.webp), رضا صادقی (reza-sadeghi-portrait.webp), خواجه‌امیری (ehsan-khajehamiri-portrait.webp). Remaining wrong: "چهل‌واحدی نفت" card uses taha-stage-1.webp (wrong, needs real photo).
-- AI-detection audit: suspect images left: closet.webp (0.67, services + magazine), workspace.webp (0.37, unused), pasdaran-collage-before (0.29, real collage), wardrobe.webp (0.24), folding-bed-closed (0.20, 3 pages). Detector: /tmp/lingshu model (may vanish on new session).
-- Tests: node /tmp/work/test_site.js (may vanish on new session).
-- Never commit google_drive/ folder.
+# تحویل وضعیت مخزن دنج نو
+
+## وضعیت فعلی
+
+- شاخهٔ کاری: `arena/3a9b7db9-denjeno-1`، وضعیت فعال.
+- مبنا: `57d7c0946de3e0b9cb0f37607edb123b74ab61ec` از main.
+- PR #71 افزودن نشان و لینک Google News به پاورقی‌ها را ادغام کرد.
+- PR #72 سیاست جاری حقوق تصاویر را برای استفاده‌های جدید به «همهٔ حقوق محفوظ» تغییر داد. متن سایت روشن می‌کند که مجوزهای معتبر پیشین مطابق شرایط خود باقی می‌مانند.
+- گزارش ممیزی سایت در `reports/site-audit/` ساخته شده است. شامل داشبورد، گزارش DSS، دادهٔ JSON و نسخه‌های متنی است. گزارش بر مبنای فایل‌های HTML مخزن است، نه آزمون زنده یا دادهٔ Search Console و Analytics.
+
+## کار در انتظار
+
+- نمونهٔ واترمارک در `reports/site-audit/watermark-sample.jpg` ساخته شد. از عکس اصلی `images/home-kitchen-neoclassic.webp` فقط برای نمونه استفاده شده و فایل اصلی دست‌نخورده است. طرح شامل نشان دنج نو و عنوان عمومی پروژه است، بدون نام مشتری یا مکان. نمونه هنوز روی سایت اعمال نشده و باید از کاربر تأیید بصری بگیرد. پس از تأیید، پیش از اجرای گسترده، تصاویر و اجازهٔ انتشار هرکدام را دسته‌بندی و بررسی کن.
+- فایل SVG قابل ویرایش نمونه در `reports/site-audit/watermark-sample.svg` است.
+- فایل‌های `tmp-attached-1.png`، `tmp-attached-2.png`، `tmp-attached-3.png` و `tmp-reference.html` در وضعیت untracked هستند. آن‌ها را بدون درخواست کاربر وارد commit یا PR نکن.
+- گزارش‌ها نیز در وضعیت کاری ذخیره شده‌اند. برای انتشار یا commit آن‌ها، درخواست کاربر را ملاک قرار بده.
+
+## دستورالعمل دستیار تصمیم‌یار، نگارش و واترمارک
+
+قواعد کامل در `AGENTS.md` ثبت شده‌اند. در پایان هر پاسخ باید یک بخش کوتاه «پیشنهاد تصمیم» با گام اجرایی و دلیل متناسب ارائه شود. مهم‌ترین موارد دیگر:
+
+- خروجی‌ها طبیعی و انسانی باشند. از خط تیرهٔ بلند و میان‌جمله‌ای استفاده نشود. از ویرگول، دونقطه، پرانتز یا جملهٔ جدا کمک بگیر.
+- پیش از واترمارک، مالکیت، اجازهٔ انتشار و حفظ حریم خصوصی بررسی شود.
+- نسخهٔ اصلی تصویر دست‌نخورده بماند و واترمارک فقط روی خروجی نمایشی اعمال شود.
+- ابتدا نمونه ساخته و بازبینی شود. اجرای گسترده فقط بعد از تأیید کاربر انجام شود.
+- واترمارک جایگزین alt، کپشن، مجوز یا اجازهٔ انتشار نیست.
