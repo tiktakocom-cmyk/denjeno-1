@@ -34,9 +34,10 @@
 - `assets/js/site.js` — اسکریپت مشترک: منوی کشویی «مشاوره رایگان»، فیلتر نمونه‌کارها، فیلتر/جست‌وجوی مجله، فرم‌های تماس
 - `assets/fonts/` — فونت‌های محلی woff2؛ Estedad با مجوز SIL OFL 1.1 برای تیترها
 - `images/` — تصاویر محلی webp (لوگو، پروژه‌های واقعی کارگاه و پروژه‌ها)
+- `image-licenses/` — مجوز تصاویر سایت با شرایط Creative Commons CC BY 4.0
 - `favicon-green.svg` — آیکن برداری سایت با نشان سبز جنگلی و نقطه طلایی روی زمینه عاجی
 - `favicon-green.ico` (۱۶/۳۲/۴۸)، `favicon-32x32-green.png`، `apple-touch-icon-green.png`
-- `robots.txt`، `sitemap.xml` (۱۹ آدرس)، `.nojekyll`
+- `robots.txt`، `sitemap.xml` (۲۰ آدرس)، `.nojekyll`
 
 ## اجرا
 
