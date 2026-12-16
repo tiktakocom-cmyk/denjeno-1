@@ -2,7 +2,7 @@
 
 وب‌سایت استاتیک فارسی و راست‌به‌چپ «دنجِ نو» — طراحی و اجرای کابینت آشپزخانه، کمد دیواری، کلوزت روم، دیوار تلویزیون و بازسازی خانه در تهران و کرج.
 
-این نسخه بر پایه طرح ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Lalezar، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
+این نسخه بر پایه طرح ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Estedad، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
 
 ## صفحه‌ها
 
@@ -32,7 +32,7 @@
 - `tailwind.config.js` — توکن‌های رنگی پالت سبز جنگلی و طلایی مات
 - `assets/css/site.css` — استایل بیلدشده Tailwind (همگام با توکن‌های رنگی، فونت‌ها و استایل آیکن‌ها)
 - `assets/js/site.js` — اسکریپت مشترک: منوی کشویی «مشاوره رایگان»، فیلتر نمونه‌کارها، فیلتر/جست‌وجوی مجله، فرم‌های تماس
-- `assets/fonts/` — فونت‌های محلی woff2
+- `assets/fonts/` — فونت‌های محلی woff2؛ Estedad با مجوز SIL OFL 1.1 برای تیترها
 - `images/` — تصاویر محلی webp (لوگو، پروژه‌های واقعی کارگاه و پروژه‌ها)
 - `favicon-green.svg` — آیکن برداری سایت با نشان سبز جنگلی و نقطه طلایی روی زمینه عاجی
 - `favicon-green.ico` (۱۶/۳۲/۴۸)، `favicon-32x32-green.png`، `apple-touch-icon-green.png`
