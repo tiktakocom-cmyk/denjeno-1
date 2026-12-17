@@ -224,7 +224,7 @@
   3. `L211` → `../../magazine/membrane-vs-highgloss-cabinet/` (*مقایسه فنی هایگلاس و ممبران*)
   4. `L216` → `../../magazine/colour-matching/` (*ساخت رنگ سفارشی پلی‌اورتان با کد رال*)
   5. `L221` → `../../magazine/modern-iranian-kitchen/` (*ترکیب روکش چوب در آشپزخانه مدرن ایرانی*)
-  6. `L232` → `../../about/#workshop` (*دستگاه لبه‌چسبان ۱۶ ایستگاه در کارگاه کن*)
+  6. `L232` → `../../about/#workshop` (*دستگاه لبه‌چسبان ۸ ایستگاه در کارگاه کن*)
   7. `L258` → `../../magazine/kitchen-worktop-height/` (*تأثیر ضخامت سنگ صفحه روی ارتفاع کابینت*)
 - **کارت‌های مرتبط (L329):** `[membrane-vs-highgloss-cabinet, colour-matching, cabinet-contract-tips]` *(تعویض ۱ کارت)*
 
