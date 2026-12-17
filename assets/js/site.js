@@ -8,6 +8,27 @@
     return String(num).replace(/\d/g, function (d) { return persianDigits[Number(d)]; });
   }
 
+  /* تبدیل ارقام فارسی و عربی به لاتین، برای شماره تلفن و مقایسه متنی */
+  function toLatinDigits(value) {
+    return String(value == null ? '' : value)
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); })
+      .replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+  }
+
+  /* نرمال‌سازی متن فارسی برای جست‌وجو: یکسان‌سازی ی و ک، حذف نیم‌فاصله، اعراب و
+     کاراکترهای کنترلی، تبدیل ارقام به لاتین و فشرده‌سازی فاصله‌ها */
+  function normalizeFa(value) {
+    return toLatinDigits(value)
+      .replace(/[\u064A\u0649]/g, '\u06CC')
+      .replace(/\u0643/g, '\u06A9')
+      .replace(/[\u0629\u06C0]/g, '\u0647')
+      .replace(/[\u064B-\u0652\u0670]/g, '')
+      .replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
   /* ---------- تثبیت مقصد لینک‌های لنگری پس از بارگذاری ---------- */
   (function () {
     function alignHashTarget() {
@@ -223,13 +244,19 @@
     var searchInput = document.getElementById('journal-search-input');
     var activeFilter = 'all';
 
+    /* متن هر کارت یک بار نرمال می‌شود تا در هر تایپ دوباره پردازش نشود */
+    var cardText = [];
+    for (var c = 0; c < cards.length; c++) {
+      cardText[c] = normalizeFa((cards[c].getAttribute('data-search') || '') + ' ' + cards[c].textContent);
+    }
+
     function applyFilters() {
-      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var q = searchInput ? normalizeFa(searchInput.value) : '';
       var visible = 0;
 
       for (var i = 0; i < cards.length; i++) {
         var cat = cards[i].getAttribute('data-category');
-        var text = ((cards[i].getAttribute('data-search') || '') + ' ' + cards[i].textContent).toLowerCase();
+        var text = cardText[i];
         var matchesCat = activeFilter === 'all' || cat === activeFilter;
         var matchesQuery = !q || text.indexOf(q) !== -1;
 
@@ -298,20 +325,146 @@
     applyFilters();
   })();
 
-  /* ---------- فرم‌های تماس (نمایش پیام موفقیت) ---------- */
+  /* ---------- فرم‌های تماس (Web3Forms با جایگزین واتساپ) ---------- */
   (function () {
     var forms = [
-      ['contact-form', 'contact-form-status'],
-      ['home-contact-form', 'home-contact-status']
+      { form: 'home-contact-form', status: 'home-contact-status', fallback: 'home-contact-fallback', wa: 'home-contact-wa' },
+      { form: 'contact-form', status: 'contact-form-status', fallback: 'contact-fallback', wa: 'contact-wa' }
     ];
-    forms.forEach(function (pair) {
-      var form = document.getElementById(pair[0]);
-      var status = document.getElementById(pair[1]);
+    var WA_NUMBER = '989224011362';
+
+    forms.forEach(function (cfg) {
+      var form = document.getElementById(cfg.form);
+      var status = document.getElementById(cfg.status);
       if (!form || !status) return;
+
+      var fallback = document.getElementById(cfg.fallback);
+      var waLink = document.getElementById(cfg.wa);
+      var icon = status.querySelector('.material-symbols-outlined');
+      var textEl = status.querySelector('p');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var successText = textEl ? textEl.textContent.trim() : '';
+      var phoneField = form.querySelector('[name="phone"]');
+
+      /* ارقام فارسی و عربی شماره تلفن با کیبورد فارسی رایج‌اند و اگر خام ذخیره
+         شوند، در ایمیل و لینک واتساپ قابل تماس و کپی نیستند */
+      if (phoneField) {
+        phoneField.addEventListener('blur', function () {
+          var fixed = toLatinDigits(phoneField.value);
+          if (fixed !== phoneField.value) phoneField.value = fixed;
+        });
+      }
+
+      function fieldValue(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        if (!el) return '';
+        if (el.tagName === 'SELECT') {
+          var opt = el.options[el.selectedIndex];
+          return opt && opt.value ? opt.textContent.trim() : '';
+        }
+        return el.value ? el.value.trim() : '';
+      }
+
+      function buildWhatsAppUrl() {
+        var lines = ['سلام، از سایت دنج نو پیام می‌دهم.'];
+        var name = fieldValue('name');
+        var phone = fieldValue('phone');
+        var email = fieldValue('email');
+        var project = fieldValue('projectType');
+        var message = fieldValue('message');
+        var channel = fieldValue('preferredChannel');
+        if (name) lines.push('نام: ' + name);
+        if (phone) lines.push('تلفن: ' + phone);
+        if (email) lines.push('ایمیل: ' + email);
+        if (project) lines.push('نوع پروژه: ' + project);
+        if (message) lines.push('توضیحات: ' + message);
+        if (channel) lines.push('روش تماس ترجیحی: ' + channel);
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      function showStatus(type, message) {
+        if (icon) {
+          icon.textContent = type === 'error' ? 'error' : 'check_circle';
+          icon.style.color = type === 'error' ? '#b91c1c' : '';
+        }
+        if (textEl) textEl.textContent = message;
+        status.style.borderColor = type === 'error' ? '#b91c1c' : '';
+        status.removeAttribute('hidden');
+      }
+
+      function showFallback(show) {
+        if (!fallback) return;
+        if (show) {
+          if (waLink) waLink.setAttribute('href', buildWhatsAppUrl());
+          fallback.removeAttribute('hidden');
+        } else if (!fallback.hasAttribute('hidden')) {
+          fallback.setAttribute('hidden', '');
+        }
+      }
+
+      function readPayload() {
+        var bot = form.querySelector('[name="botcheck"]');
+        var source = form.querySelector('[name="source"]');
+        return {
+          name: fieldValue('name'),
+          phone: fieldValue('phone'),
+          email: fieldValue('email'),
+          projectType: fieldValue('projectType'),
+          preferredChannel: fieldValue('preferredChannel'),
+          message: fieldValue('message'),
+          botcheck: bot && bot.checked ? 'on' : '',
+          source: source ? source.value : ''
+        };
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        status.removeAttribute('hidden');
-        form.reset();
+
+        if (phoneField) phoneField.value = toLatinDigits(phoneField.value);
+
+        var action = form.getAttribute('action') || '';
+        if (!action || action.indexOf('YOUR_APPS_SCRIPT_URL') !== -1) {
+          showStatus('error', 'فرم تماس هنوز فعال نشده است. لطفاً از طریق واتساپ یا تلفن با ما در تماس باشید.');
+          showFallback(true);
+          return;
+        }
+
+        showFallback(false);
+        if (submitBtn) submitBtn.disabled = true;
+
+        /* text/plain عمداً انتخاب شده تا درخواست از نوع ساده باشد و preflight
+           نداشته باشد. پاسخ Apps Script هم اگر خوانا نبود، بر اساس کد HTTP تصمیم می‌گیریم. */
+        fetch(action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(readPayload())
+        }).then(function (res) {
+          return res.text().then(function (raw) {
+            var data = null;
+            try {
+              data = JSON.parse(raw);
+            } catch (parseError) {
+              data = null;
+            }
+            return { ok: res.ok, data: data };
+          }).catch(function () {
+            return { ok: res.ok, data: null };
+          });
+        }).then(function (r) {
+          if (r.ok && (!r.data || r.data.success !== false)) {
+            showStatus('success', successText);
+            showFallback(false);
+            form.reset();
+          } else {
+            showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید یا از دکمه واتساپ استفاده کنید.');
+            showFallback(true);
+          }
+        }).catch(function () {
+          showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً اتصال اینترنت را بررسی کنید یا از دکمه واتساپ استفاده کنید.');
+          showFallback(true);
+        }).finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
       });
     });
   })();
