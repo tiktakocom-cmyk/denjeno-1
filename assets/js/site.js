@@ -8,6 +8,27 @@
     return String(num).replace(/\d/g, function (d) { return persianDigits[Number(d)]; });
   }
 
+  /* تبدیل ارقام فارسی و عربی به لاتین، برای شماره تلفن و مقایسه متنی */
+  function toLatinDigits(value) {
+    return String(value == null ? '' : value)
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); })
+      .replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+  }
+
+  /* نرمال‌سازی متن فارسی برای جست‌وجو: یکسان‌سازی ی و ک، حذف نیم‌فاصله، اعراب و
+     کاراکترهای کنترلی، تبدیل ارقام به لاتین و فشرده‌سازی فاصله‌ها */
+  function normalizeFa(value) {
+    return toLatinDigits(value)
+      .replace(/[\u064A\u0649]/g, '\u06CC')
+      .replace(/\u0643/g, '\u06A9')
+      .replace(/[\u0629\u06C0]/g, '\u0647')
+      .replace(/[\u064B-\u0652\u0670]/g, '')
+      .replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
   /* ---------- تثبیت مقصد لینک‌های لنگری پس از بارگذاری ---------- */
   (function () {
     function alignHashTarget() {
@@ -223,13 +244,19 @@
     var searchInput = document.getElementById('journal-search-input');
     var activeFilter = 'all';
 
+    /* متن هر کارت یک بار نرمال می‌شود تا در هر تایپ دوباره پردازش نشود */
+    var cardText = [];
+    for (var c = 0; c < cards.length; c++) {
+      cardText[c] = normalizeFa((cards[c].getAttribute('data-search') || '') + ' ' + cards[c].textContent);
+    }
+
     function applyFilters() {
-      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var q = searchInput ? normalizeFa(searchInput.value) : '';
       var visible = 0;
 
       for (var i = 0; i < cards.length; i++) {
         var cat = cards[i].getAttribute('data-category');
-        var text = ((cards[i].getAttribute('data-search') || '') + ' ' + cards[i].textContent).toLowerCase();
+        var text = cardText[i];
         var matchesCat = activeFilter === 'all' || cat === activeFilter;
         var matchesQuery = !q || text.indexOf(q) !== -1;
 
