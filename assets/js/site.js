@@ -325,7 +325,7 @@
     applyFilters();
   })();
 
-  /* ---------- فرم‌های تماس (Web3Forms با جایگزین واتساپ) ---------- */
+  /* ---------- فرم‌های تماس (Apps Script با جایگزین واتساپ) ---------- */
   (function () {
     var forms = [
       { form: 'home-contact-form', status: 'home-contact-status', fallback: 'home-contact-fallback', wa: 'home-contact-wa' },
@@ -343,6 +343,9 @@
       var icon = status.querySelector('.material-symbols-outlined');
       var textEl = status.querySelector('p');
       var submitBtn = form.querySelector('button[type="submit"]');
+      var submitLabel = submitBtn && submitBtn.querySelector('.font-label');
+      var originalLabel = submitLabel ? submitLabel.textContent : '';
+      var isSubmitting = false;
       var successText = textEl ? textEl.textContent.trim() : '';
       var phoneField = form.querySelector('[name="phone"]');
 
@@ -384,7 +387,7 @@
 
       function showStatus(type, message) {
         if (icon) {
-          icon.textContent = type === 'error' ? 'error' : 'check_circle';
+          icon.textContent = type === 'error' ? 'error' : (type === 'pending' ? 'hourglass_empty' : 'check_circle');
           icon.style.color = type === 'error' ? '#b91c1c' : '';
         }
         if (textEl) textEl.textContent = message;
@@ -420,6 +423,8 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
 
+        if (isSubmitting) return;
+
         if (phoneField) phoneField.value = toLatinDigits(phoneField.value);
 
         var action = form.getAttribute('action') || '';
@@ -430,7 +435,10 @@
         }
 
         showFallback(false);
+        isSubmitting = true;
         if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'در حال ارسال…';
+        showStatus('pending', 'در حال ارسال درخواست، لطفاً چند لحظه صبر کنید.');
 
         /* text/plain عمداً انتخاب شده تا درخواست از نوع ساده باشد و preflight
            نداشته باشد. پاسخ Apps Script هم اگر خوانا نبود، بر اساس کد HTTP تصمیم می‌گیریم. */
@@ -463,7 +471,9 @@
           showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً اتصال اینترنت را بررسی کنید یا از دکمه واتساپ استفاده کنید.');
           showFallback(true);
         }).finally(function () {
+          isSubmitting = false;
           if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = originalLabel;
         });
       });
     });
