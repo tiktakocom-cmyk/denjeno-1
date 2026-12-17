@@ -344,6 +344,16 @@
       var textEl = status.querySelector('p');
       var submitBtn = form.querySelector('button[type="submit"]');
       var successText = textEl ? textEl.textContent.trim() : '';
+      var phoneField = form.querySelector('[name="phone"]');
+
+      /* ارقام فارسی و عربی شماره تلفن با کیبورد فارسی رایج‌اند و اگر خام ذخیره
+         شوند، در ایمیل و لینک واتساپ قابل تماس و کپی نیستند */
+      if (phoneField) {
+        phoneField.addEventListener('blur', function () {
+          var fixed = toLatinDigits(phoneField.value);
+          if (fixed !== phoneField.value) phoneField.value = fixed;
+        });
+      }
 
       function fieldValue(name) {
         var el = form.querySelector('[name="' + name + '"]');
@@ -394,6 +404,8 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+
+        if (phoneField) phoneField.value = toLatinDigits(phoneField.value);
 
         var keyField = form.querySelector('[name="access_key"]');
         var action = form.getAttribute('action') || '';
