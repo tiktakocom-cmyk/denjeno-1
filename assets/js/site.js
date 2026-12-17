@@ -402,14 +402,28 @@
         }
       }
 
+      function readPayload() {
+        var bot = form.querySelector('[name="botcheck"]');
+        var source = form.querySelector('[name="source"]');
+        return {
+          name: fieldValue('name'),
+          phone: fieldValue('phone'),
+          email: fieldValue('email'),
+          projectType: fieldValue('projectType'),
+          preferredChannel: fieldValue('preferredChannel'),
+          message: fieldValue('message'),
+          botcheck: bot && bot.checked ? 'on' : '',
+          source: source ? source.value : ''
+        };
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
 
         if (phoneField) phoneField.value = toLatinDigits(phoneField.value);
 
-        var keyField = form.querySelector('[name="access_key"]');
         var action = form.getAttribute('action') || '';
-        if (!action || !keyField || !keyField.value || keyField.value.indexOf('YOUR_ACCESS_KEY') !== -1) {
+        if (!action || action.indexOf('YOUR_APPS_SCRIPT_URL') !== -1) {
           showStatus('error', 'فرم تماس هنوز فعال نشده است. لطفاً از طریق واتساپ یا تلفن با ما در تماس باشید.');
           showFallback(true);
           return;
@@ -418,16 +432,26 @@
         showFallback(false);
         if (submitBtn) submitBtn.disabled = true;
 
+        /* text/plain عمداً انتخاب شده تا درخواست از نوع ساده باشد و preflight
+           نداشته باشد. پاسخ Apps Script هم اگر خوانا نبود، بر اساس کد HTTP تصمیم می‌گیریم. */
         fetch(action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(readPayload())
         }).then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
+          return res.text().then(function (raw) {
+            var data = null;
+            try {
+              data = JSON.parse(raw);
+            } catch (parseError) {
+              data = null;
+            }
             return { ok: res.ok, data: data };
+          }).catch(function () {
+            return { ok: res.ok, data: null };
           });
         }).then(function (r) {
-          if (r.ok && r.data && r.data.success !== false) {
+          if (r.ok && (!r.data || r.data.success !== false)) {
             showStatus('success', successText);
             showFallback(false);
             form.reset();
