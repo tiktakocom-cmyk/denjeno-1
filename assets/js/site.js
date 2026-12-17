@@ -298,20 +298,110 @@
     applyFilters();
   })();
 
-  /* ---------- فرم‌های تماس (نمایش پیام موفقیت) ---------- */
+  /* ---------- فرم‌های تماس (Web3Forms با جایگزین واتساپ) ---------- */
   (function () {
     var forms = [
-      ['contact-form', 'contact-form-status'],
-      ['home-contact-form', 'home-contact-status']
+      { form: 'home-contact-form', status: 'home-contact-status', fallback: 'home-contact-fallback', wa: 'home-contact-wa' },
+      { form: 'contact-form', status: 'contact-form-status', fallback: 'contact-fallback', wa: 'contact-wa' }
     ];
-    forms.forEach(function (pair) {
-      var form = document.getElementById(pair[0]);
-      var status = document.getElementById(pair[1]);
+    var WA_NUMBER = '989224011362';
+
+    forms.forEach(function (cfg) {
+      var form = document.getElementById(cfg.form);
+      var status = document.getElementById(cfg.status);
       if (!form || !status) return;
+
+      var fallback = document.getElementById(cfg.fallback);
+      var waLink = document.getElementById(cfg.wa);
+      var icon = status.querySelector('.material-symbols-outlined');
+      var textEl = status.querySelector('p');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var successText = textEl ? textEl.textContent.trim() : '';
+
+      function fieldValue(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        if (!el) return '';
+        if (el.tagName === 'SELECT') {
+          var opt = el.options[el.selectedIndex];
+          return opt && opt.value ? opt.textContent.trim() : '';
+        }
+        return el.value ? el.value.trim() : '';
+      }
+
+      function buildWhatsAppUrl() {
+        var lines = ['سلام، از سایت دنج نو پیام می‌دهم.'];
+        var name = fieldValue('name');
+        var phone = fieldValue('phone');
+        var email = fieldValue('email');
+        var project = fieldValue('projectType');
+        var message = fieldValue('message');
+        var channel = fieldValue('preferredChannel');
+        if (name) lines.push('نام: ' + name);
+        if (phone) lines.push('تلفن: ' + phone);
+        if (email) lines.push('ایمیل: ' + email);
+        if (project) lines.push('نوع پروژه: ' + project);
+        if (message) lines.push('توضیحات: ' + message);
+        if (channel) lines.push('روش تماس ترجیحی: ' + channel);
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      function showStatus(type, message) {
+        if (icon) {
+          icon.textContent = type === 'error' ? 'error' : 'check_circle';
+          icon.style.color = type === 'error' ? '#b91c1c' : '';
+        }
+        if (textEl) textEl.textContent = message;
+        status.style.borderColor = type === 'error' ? '#b91c1c' : '';
+        status.removeAttribute('hidden');
+      }
+
+      function showFallback(show) {
+        if (!fallback) return;
+        if (show) {
+          if (waLink) waLink.setAttribute('href', buildWhatsAppUrl());
+          fallback.removeAttribute('hidden');
+        } else if (!fallback.hasAttribute('hidden')) {
+          fallback.setAttribute('hidden', '');
+        }
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        status.removeAttribute('hidden');
-        form.reset();
+
+        var keyField = form.querySelector('[name="access_key"]');
+        var action = form.getAttribute('action') || '';
+        if (!action || !keyField || !keyField.value || keyField.value.indexOf('YOUR_ACCESS_KEY') !== -1) {
+          showStatus('error', 'فرم تماس هنوز فعال نشده است. لطفاً از طریق واتساپ یا تلفن با ما در تماس باشید.');
+          showFallback(true);
+          return;
+        }
+
+        showFallback(false);
+        if (submitBtn) submitBtn.disabled = true;
+
+        fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        }).then(function (r) {
+          if (r.ok && r.data && r.data.success !== false) {
+            showStatus('success', successText);
+            showFallback(false);
+            form.reset();
+          } else {
+            showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید یا از دکمه واتساپ استفاده کنید.');
+            showFallback(true);
+          }
+        }).catch(function () {
+          showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً اتصال اینترنت را بررسی کنید یا از دکمه واتساپ استفاده کنید.');
+          showFallback(true);
+        }).finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
       });
     });
   })();

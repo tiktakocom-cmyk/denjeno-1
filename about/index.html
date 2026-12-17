@@ -1168,7 +1168,7 @@
                 </p>
               </div>
 
-              <form id="contact-form" class="flex flex-col gap-gutter-md">
+              <form id="contact-form" class="flex flex-col gap-gutter-md" action="https://api.web3forms.com/submit" method="post">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   <div class="flex flex-col gap-gutter-xs">
                     <label for="contact-name" class="font-label text-label-lg text-light-on-surface">نام و نام خانوادگی</label>
@@ -1229,6 +1229,24 @@
                     درخواست شما با موفقیت ثبت شد. تیم دنج نو در اولین فرصت از طریق روش انتخابی با شما تماس می‌گیرد.
                   </p>
                 </div>
+
+                <div id="contact-fallback" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                  <p class="font-body text-body-md text-light-on-surface">
+                    اگر ارسال انجام نشد، همین اطلاعات را در واتساپ برای ما بفرستید. پیام شما از قبل پر می‌شود و فقط باید ارسال را بزنید.
+                  </p>
+                  <a id="contact-wa" href="https://wa.me/989224011362" target="_blank" rel="noopener noreferrer" class="w-fit inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"></circle><path fill="#ffffff" d="M16.95 14.37c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.18-1.35-.81-.72-1.35-1.61-1.51-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.82-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"></path></svg>
+                    <span>ارسال در واتساپ</span>
+                  </a>
+                  <p class="font-label text-label-sm text-light-on-surface-variant">
+                    یا با شماره ۰۲۱۴۷۰۰۶۷۰۰ تماس بگیرید.
+                  </p>
+                </div>
+
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+                <input type="hidden" name="subject" value="درخواست مشاوره جدید از وب‌سایت دنج نو">
+                <input type="hidden" name="from_name" value="دنج نو">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;width:0">
               </form>
             </div>
           </div>
@@ -1330,5 +1348,5 @@
 
   </div>
 
-  <script src="../assets/js/site.js?v=5" defer></script>
+  <script src="../assets/js/site.js?v=6" defer></script>
 </body></html>
