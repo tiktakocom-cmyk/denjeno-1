@@ -30,6 +30,8 @@
 .mag-header > div { gap: .5rem; }
 .mag-page h1 { font-family: Lalezar, Estedad, Vazirmatn, sans-serif; font-weight: 400; }
 .mag-author { background: #fff; border: 1px solid #ded7c8; border-radius: .875rem; padding: 1rem; }
+/* This component owns its grid; do not add utility column classes to its markup. */
+.mag-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .mag-body { overflow-wrap: anywhere; }
 .mag-quote-mark, .mag-gold-button { background: #d9bf83; color: #1e3a2f; }
 .mag-quote-mark { padding: .125em .35em; border-radius: .25rem; }
