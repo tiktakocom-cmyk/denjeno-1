@@ -17,7 +17,23 @@ const { chromium } = require('playwright');
     assert.match(await result.innerText(), /۱۵۰ تا ۱۷۷ میلیون تومان/);
     assert.match(await message(), /متراژ تقریبی: 10 متر/);
     assert.match(await message(), /150 تا 177 میلیون تومان/);
-    console.log('Home estimator and WhatsApp message passed at 8m and 10m');
+    const range = page.locator('#est-meters');
+    await range.press('ArrowLeft');
+    assert.equal(await range.inputValue(), '11');
+    await range.press('ArrowRight');
+    assert.equal(await range.inputValue(), '10');
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await range.scrollIntoViewIfNeeded();
+      const box = await range.boundingBox();
+      await range.click({ position: { x: box.width - 2, y: box.height / 2 } });
+      assert.equal(await range.inputValue(), '3', `Minimum must be on the right at ${width}px`);
+      assert.match(await message(), /45 تا 53 میلیون تومان/);
+      await range.click({ position: { x: 2, y: box.height / 2 } });
+      assert.equal(await range.inputValue(), '20', `Maximum must be on the left at ${width}px`);
+      assert.match(await message(), /300 تا 354 میلیون تومان/);
+    }
+    console.log('Home estimator and WhatsApp message passed at 8m and 10m and RTL endpoints');
   } finally {
     await browser.close();
   }
