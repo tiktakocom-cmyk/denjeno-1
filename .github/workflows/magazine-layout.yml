@@ -18,3 +18,4 @@ jobs:
       - run: node tests/magazine-layout.cjs
       - run: node tests/portfolio-layout.cjs
       - run: node tests/services-layout.cjs
+      - run: node tests/home-estimator.cjs
