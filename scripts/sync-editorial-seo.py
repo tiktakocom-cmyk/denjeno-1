@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check editorial SEO, or write sitemap dates from their documented sources."""
 import argparse
-from datetime import date
+from datetime import date, datetime
 import html
 import json
 from pathlib import Path
@@ -53,6 +53,14 @@ def main():
         if len(posts) != 1:
             continue
         post = posts[0]
+        try:
+            timestamps = [post[key] for key in ('datePublished', 'dateModified')]
+            if any('T' not in value or datetime.fromisoformat(value.replace('Z', '+00:00')).utcoffset() is None
+                   for value in timestamps):
+                raise ValueError('missing time or timezone')
+        except (KeyError, TypeError, ValueError):
+            errors.append(f'{path}: BlogPosting dates must be ISO 8601 timestamps with a timezone')
+            continue
         published, modified = (iso_day(post[key]) for key in ('datePublished', 'dateModified'))
         if modified < published:
             errors.append(f'{path}: dateModified precedes publication')
