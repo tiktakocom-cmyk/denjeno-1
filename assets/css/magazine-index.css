@@ -59,3 +59,29 @@
 }
 .journal-icon { display: inline-block; inline-size: 1em; block-size: 1em; flex: none; }
 .journal-archive-jump { position: relative; z-index: 2; }
+
+/* Match the local fallback while Vazirmatn loads without competing with the cover request. */
+@font-face {
+  font-family: 'Journal Vazirmatn fallback';
+  src: local('DejaVu Sans');
+  font-weight: 100 500;
+  size-adjust: 85%;
+  ascent-override: 104%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Journal Vazirmatn fallback';
+  src: local('DejaVu Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 85%;
+  ascent-override: 104%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+.journal-site-header .font-label,
+.journal-editorial .font-label,
+.journal-editorial .font-headline,
+.journal-editorial .font-body {
+  font-family: Vazirmatn, 'Journal Vazirmatn fallback', sans-serif;
+}
