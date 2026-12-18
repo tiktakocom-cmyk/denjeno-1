@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/lalezar-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/lalezar-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/lalezar-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
+.home-editorial h1,
+.home-editorial .font-display { font-family: Lalezar, Estedad, Vazirmatn, sans-serif; }
+.home-editorial [id] { scroll-margin-top: 6rem; }
+.home-editorial [class*="col-span-"] { min-width: 0; }
+.home-editorial .gap-12 { gap: 3rem; }
+.home-editorial .mb-gutter-lg { margin-bottom: 1.5rem; }
+.home-editorial .mt-0\.5 { margin-top: .125rem; }
+.home-editorial .pb-gutter-md { padding-bottom: 1rem; }
+.home-editorial .pt-2 { padding-top: .5rem; }
+.home-editorial .pt-4 { padding-top: 1rem; }
+.home-editorial .px-3 { padding-inline: .75rem; }
+.home-editorial .py-8 { padding-block: 2rem; }
+.home-editorial .py-10 { padding-block: 2.5rem; }
+.home-editorial .w-20 { width: 5rem; }
+.home-editorial .border-light-outline\/40 { border-color: #b5945b66; }
+.home-editorial .text-light-on-primary\/85 { color: #ffffffd9; }
+.home-editorial [hidden] { display: none !important; }
+.home-editorial .material-symbols-outlined {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+@media (min-width: 768px) {
+  .home-editorial .md\:py-16 { padding-block: 4rem; }
+}
+.home-site-header > div { gap: .75rem; }
+.home-site-header > div > div { gap: .5rem; }
+.home-site-header details:not([open]) > nav { display: none; }
+@media (max-width: 639px) {
+  .home-site-header > div { padding-inline: .625rem; }
+  .home-site-header > div > a > div { display: none; }
+  .home-site-header #consult-dropdown-menu { position: fixed; top: 5rem; inset-inline: .625rem; width: auto; }
+  .home-site-header details > nav { width: min(16rem, calc(100vw - 1.25rem)); }
+}
+@media (min-width: 1024px) {
+  .home-header-phone { display: inline-flex; }
+}
+
+.home-editorial .max-w-\[1000px\] { max-width: 1000px; }
+.home-editorial .items-baseline { align-items: baseline; }
+.home-editorial .border-2 { border-width: 2px; }
+.home-editorial .border-light-on-primary\/10 { border-color: #ffffff1a; }
+.home-editorial .border-light-outline\/50 { border-color: #b5945b80; }
+.home-editorial .text-light-on-primary\/70 { color: #ffffffb3; }
+.home-editorial .accent-light-primary { accent-color: #1e3a2f; }
+.home-editorial .h-24 { height: 6rem; }
+.home-editorial .p-2 { padding: .5rem; }
+.home-editorial .pt-10 { padding-top: 2.5rem; }
+.home-editorial .focus\:ring-light-primary:focus { outline-color: #1e3a2f; }
+.home-editorial .focus\:ring-1:focus { outline-style: solid; outline-width: 1px; }
+@media (min-width: 768px) {
+  .home-editorial .md\:h-28 { height: 7rem; }
+  .home-editorial .md\:h-72 { height: 18rem; }
+}
+.home-editorial .block { display: block; }
+.home-editorial .inline-block { display: inline-block; }
+@media (min-width: 768px) {
+  .home-editorial .md\:items-end { align-items: flex-end; }
+}
