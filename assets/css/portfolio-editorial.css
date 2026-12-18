@@ -59,6 +59,10 @@
 }
 
 #portfolio-trust {
-  background-color: #e1ebe2;
+  background-color: #1b382e;
   padding-block: 2rem;
 }
+
+#portfolio-trust .text-light-primary { color: #fffaf0; }
+#portfolio-trust .text-light-on-surface-variant { color: #e3ede6; }
+#portfolio-trust .text-light-secondary { color: #e5c27f; }
