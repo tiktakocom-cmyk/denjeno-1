@@ -17,6 +17,12 @@
   <link rel="icon" href="../../favicon-green.ico" sizes="any">
   <link rel="apple-touch-icon" href="../../apple-touch-icon-green.png">
   <link rel="stylesheet" href="../../assets/css/site.css?v=4">
+  <style>
+    @media (min-width: 1024px) {
+      .note-contents { grid-column: 9 / span 4; grid-row: 1; }
+      .note-body { grid-column: 1 / span 8; grid-row: 1; }
+    }
+  </style>
   <link rel="canonical" href="https://www.denjeno.com/magazine/pencil-behind-ear-cabinet-industry/">
   <link rel="alternate" hreflang="fa-IR" href="https://www.denjeno.com/magazine/pencil-behind-ear-cabinet-industry/">
   <link rel="alternate" hreflang="x-default" href="https://www.denjeno.com/magazine/pencil-behind-ear-cabinet-industry/">
@@ -184,25 +190,71 @@
     </header>
 
     <main id="top" class="flex-1">
-      <article class="max-w-[900px] mx-auto px-gutter-md md:px-page-margin py-10 flex flex-col gap-gutter-lg font-body text-body-lg">
-        <nav aria-label="مسیر راهنما"><a class="inline-link" href="../">مجلهٔ دنج نو</a></nav>
-        <h1 class="font-display text-headline-lg text-light-on-surface">«صنف مداد روی گوش» چطور سر از یه مقالهٔ انگلیسی درآورد؟</h1>
-        <div class="flex flex-col gap-gutter-xs">
-          <p><strong><a class="inline-link" href="https://www.denjeno.com/about/#person-hamed-bogheyri" title="معرفی مهندس حامد بغیری در صفحه درباره ما">مهندس حامد بغیری</a>، معمار و سرپرست طراحی و نقشه‌ها</strong></p>
-          <p><strong>۱۸ سال تجربه طراحی و اجرا در تهران و کرج • بازبینی فنی بر اساس پروژه‌های اجراشده دنجِ نو</strong></p>
-          <p>انتشار: <time datetime="2026-12-18">۲۷ آذر ۱۴۰۵</time></p>
+      <section class="pt-8 pb-10 md:pt-12 md:pb-12 border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <nav aria-label="مسیر راهنما" class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+            <a class="inline-link" href="../../">خانه</a>
+            <span aria-hidden="true">‹</span>
+            <a class="inline-link" href="../">مجلهٔ دنج نو</a>
+            <span aria-hidden="true">‹</span>
+            <span aria-current="page">صنف مداد روی گوش</span>
+          </nav>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-light-secondary-container/20 border border-light-outline font-label text-label-sm text-light-secondary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+              <span>یادداشت مجله</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">calendar_today</span>
+              <span>انتشار: <time datetime="2026-12-18">۲۷ آذر ۱۴۰۵</time></span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-md max-w-4xl">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">«صنف مداد روی گوش» چطور سر از یه مقالهٔ انگلیسی درآورد؟</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-3xl" data-design-text-token="body-lg">روایت خودمونی حامد بغیری از گفت‌وگو با Joanne دربارهٔ کارگاه‌های کابینت ایران، سئو و هوش مصنوعی و شوخی مداد روی گوش.</p>
+          </div>
+          <div class="flex items-start sm:items-center gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <img src="../../images/author-hamed.webp" alt="" width="48" height="48" class="shrink-0 w-12 h-12 rounded-xl object-cover object-[center_25%] border border-light-outline-variant">
+            <div class="min-w-0 flex flex-col gap-0.5">
+              <p class="font-title text-title-md text-light-on-surface"><a class="inline-link" rel="author" href="https://www.denjeno.com/about/#person-hamed-bogheyri" title="معرفی مهندس حامد بغیری در صفحه درباره ما">مهندس حامد بغیری</a>، معمار و سرپرست طراحی و نقشه‌ها</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">۱۸ سال تجربه طراحی و اجرا در تهران و کرج • بازبینی فنی بر اساس پروژه‌های اجراشده دنجِ نو</p>
+            </div>
+          </div>
+          <figure class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low"><img src="../../images/pencil-behind-ear-showroom.webp" alt="نمای داخلی نمایشگاه طراحی‌شده توسط دنج نو" width="790" height="444" class="w-full h-auto" fetchpriority="high"><figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant">نمایشگاه طراحی‌شده توسط دنج نو؛ تصویر مقالهٔ Joanne H در لینکدین</figcaption></figure>
         </div>
-        <figure><img src="../../images/pencil-behind-ear-showroom.webp" alt="نمای داخلی نمایشگاه طراحی‌شده توسط دنج نو" width="790" height="444" class="w-full rounded-xl" fetchpriority="high"><figcaption class="mt-2 text-body-md">نمایشگاه طراحی‌شده توسط دنج نو؛ تصویر مقالهٔ Joanne H در لینکدین</figcaption></figure>
-        <p>وسط یه مقالهٔ انگلیسی توی لینکدین، یهو چشمم خورد به چهار کلمهٔ فارسی: «صنف مداد روی گوش». دوباره خوندمش. دیدم آره، همون شوخی برادرمه! 😄</p>
-        <p>چند وقت پیش Joanne از انگلیس توی لینکدین باهام تماس گرفت. می‌خواست بدونه صنعت کابینت توی ایران چه‌جوری کار می‌کنه و بازاریابی دیجیتال، سئو و هوش مصنوعی چه کمکی می‌تونن به کسب‌وکارهای این صنف بکنن.</p>
-        <p>سؤال‌هاش رو فرستاد و منم از چیزهایی براش نوشتم که توی این سال‌ها از نزدیک دیده‌م. از استادکارهایی گفتم که با یه نگاه به کار می‌فهمن ایراد کجاست، ولی خیلی از چیزهایی که بلدن هیچ‌وقت جایی نوشته نشده. وسط جواب‌ها هم یاد شوخی برادرم افتادم: «صنف مداد روی گوش». اگه چند بار به کارگاه کابینت‌سازی سر زده باشی، احتمالاً همون لحظه تصویرش میاد جلوی چشمت: استادکار داره اندازه می‌گیره و مدادش هم پشت گوششه.</p>
-        <p>فکر می‌کردم این شوخی همون‌جا توی ایمیل می‌مونه. ولی وقتی مقاله منتشر شد، دیدم Joanne نه‌فقط به شوخی اشاره کرده، بلکه خود عبارت رو هم <strong>همون‌طور فارسی، وسط متن انگلیسی</strong> آورده!</p>
-        <figure><img src="../../images/pencil-behind-ear-linkedin.webp" alt="بخشی از مقالهٔ انگلیسی Joanne H که عبارت فارسی «صنف مداد روی گوش» را نقل می‌کند" width="764" height="441" class="w-full rounded-xl" loading="lazy" decoding="async"><figcaption class="mt-2 text-body-md">همون جایی که عبارت فارسی وسط مقالهٔ انگلیسی اومده. منبع: مقالهٔ Joanne H در لینکدین.</figcaption></figure>
-        <p>جدا از بامزه بودنش، اون گفت‌وگو یه سؤال خوب برام گذاشت: چقدر از تجربه‌ای که توی کارگاه‌ها داریم، اصلاً به دست کسی می‌رسه که داره برای خونه‌ش کابینت انتخاب می‌کنه؟ مثلاً استادکار می‌دونه چرا یه متریال کنار سینک انتخاب خوبی نیست، ولی مشتری ممکنه قبل از خرید فقط دو تا عکس شبیه هم ببینه و نفهمه فرقشون چیه.</p>
-        <p>به نظرم فرصت همین‌جاست. می‌تونیم اون تجربه رو با عکس، مثال و توضیح ساده ثبت کنیم. سئو کمک می‌کنه کسی که دنبال جواب می‌گرده پیداش کنه. هوش مصنوعی هم می‌تونه توی مرتب کردن و توضیح دادنش کمک کنه، ولی اصل حرف هنوز از همون آدمی میاد که سال‌ها توی کارگاه کار کرده.</p>
-        <p>ممنون از Joanne که سؤال پرسید و این گفت‌وگو رو به یه مقاله تبدیل کرد. اگه کنجکاوی ببینی اون طرف ماجرا چه شکلی نوشته شده، <a class="inline-link" href="https://www.linkedin.com/pulse/blue-ocean-nobody-expected-why-irans-cabinet-industry-joanne-h-k7v6e/">مقالهٔ Joanne رو توی لینکدین بخون</a>.</p>
-        <p>خودم هنوز به این فکر می‌کنم که اگه برادرم می‌دونست اون شوخی قراره سر از یه مقالهٔ انگلیسی دربیاره، باز هم همین‌جوری می‌گفتش؟ 😄</p>
-      </article>
+      </section>
+      <div class="py-12 md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <aside class="note-contents min-w-0 lg:sticky lg:top-24 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 id="article-contents" class="font-title text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">در این یادداشت</h2>
+            <nav aria-labelledby="article-contents" class="flex flex-col gap-gutter-xs font-body text-body-md">
+              <a class="inline-link py-2" href="#story">ماجرا از کجا شروع شد؟</a>
+              <a class="inline-link py-2" href="#linkedin">مداد روی گوش وسط مقالهٔ انگلیسی</a>
+              <a class="inline-link py-2" href="#experience">تجربه‌ای که هنوز آنلاین نشده</a>
+            </nav>
+          </aside>
+          <article class="note-body min-w-0 flex flex-col gap-gutter-xl font-body text-body-lg">
+            <section aria-labelledby="story" class="flex flex-col gap-gutter-md">
+              <h2 id="story" tabindex="-1" class="scroll-mt-24 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">ماجرا از کجا شروع شد؟</h2>
+              <p>وسط یه مقالهٔ انگلیسی توی لینکدین، یهو چشمم خورد به چهار کلمهٔ فارسی: «صنف مداد روی گوش». دوباره خوندمش. دیدم آره، همون شوخی برادرمه! 😄</p>
+              <p>چند وقت پیش Joanne از انگلیس توی لینکدین باهام تماس گرفت. می‌خواست بدونه صنعت کابینت توی ایران چه‌جوری کار می‌کنه و بازاریابی دیجیتال، سئو و هوش مصنوعی چه کمکی می‌تونن به کسب‌وکارهای این صنف بکنن.</p>
+              <p>سؤال‌هاش رو فرستاد و منم از چیزهایی براش نوشتم که توی این سال‌ها از نزدیک دیده‌م. از استادکارهایی گفتم که با یه نگاه به کار می‌فهمن ایراد کجاست، ولی خیلی از چیزهایی که بلدن هیچ‌وقت جایی نوشته نشده. وسط جواب‌ها هم یاد شوخی برادرم افتادم: «صنف مداد روی گوش». اگه چند بار به کارگاه کابینت‌سازی سر زده باشی، احتمالاً همون لحظه تصویرش میاد جلوی چشمت: استادکار داره اندازه می‌گیره و مدادش هم پشت گوششه.</p>
+            </section>
+            <section aria-labelledby="linkedin" class="flex flex-col gap-gutter-md">
+              <h2 id="linkedin" tabindex="-1" class="scroll-mt-24 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">مداد روی گوش وسط مقالهٔ انگلیسی</h2>
+              <p>فکر می‌کردم این شوخی همون‌جا توی ایمیل می‌مونه. ولی وقتی مقاله منتشر شد، دیدم Joanne نه‌فقط به شوخی اشاره کرده، بلکه خود عبارت رو هم <strong>همون‌طور فارسی، وسط متن انگلیسی</strong> آورده!</p>
+              <figure class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low"><img src="../../images/pencil-behind-ear-linkedin.webp" alt="بخشی از مقالهٔ انگلیسی Joanne H که عبارت فارسی «صنف مداد روی گوش» را نقل می‌کند" width="764" height="441" class="w-full h-auto" loading="lazy" decoding="async"><figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant">همون جایی که عبارت فارسی وسط مقالهٔ انگلیسی اومده. منبع: مقالهٔ Joanne H در لینکدین.</figcaption></figure>
+            </section>
+            <section aria-labelledby="experience" class="flex flex-col gap-gutter-md">
+              <h2 id="experience" tabindex="-1" class="scroll-mt-24 font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">تجربه‌ای که هنوز آنلاین نشده</h2>
+              <p>جدا از بامزه بودنش، اون گفت‌وگو یه سؤال خوب برام گذاشت: چقدر از تجربه‌ای که توی کارگاه‌ها داریم، اصلاً به دست کسی می‌رسه که داره برای خونه‌ش کابینت انتخاب می‌کنه؟ مثلاً استادکار می‌دونه چرا یه متریال کنار سینک انتخاب خوبی نیست، ولی مشتری ممکنه قبل از خرید فقط دو تا عکس شبیه هم ببینه و نفهمه فرقشون چیه.</p>
+              <p>به نظرم فرصت همین‌جاست. می‌تونیم اون تجربه رو با عکس، مثال و توضیح ساده ثبت کنیم. سئو کمک می‌کنه کسی که دنبال جواب می‌گرده پیداش کنه. هوش مصنوعی هم می‌تونه توی مرتب کردن و توضیح دادنش کمک کنه، ولی اصل حرف هنوز از همون آدمی میاد که سال‌ها توی کارگاه کار کرده.</p>
+              <p>ممنون از Joanne که سؤال پرسید و این گفت‌وگو رو به یه مقاله تبدیل کرد. اگه کنجکاوی ببینی اون طرف ماجرا چه شکلی نوشته شده، <a class="inline-link" href="https://www.linkedin.com/pulse/blue-ocean-nobody-expected-why-irans-cabinet-industry-joanne-h-k7v6e/">مقالهٔ Joanne رو توی لینکدین بخون</a>.</p>
+              <p>خودم هنوز به این فکر می‌کنم که اگه برادرم می‌دونست اون شوخی قراره سر از یه مقالهٔ انگلیسی دربیاره، باز هم همین‌جوری می‌گفتش؟ 😄</p>
+            </section>
+          </article>
+        </div>
+      </div>
     </main>
 
     <footer class="bg-light-primary text-light-on-primary pt-14 pb-8">
