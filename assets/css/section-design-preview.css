@@ -1,0 +1,17 @@
+:root {
+  --section-reading: #faf7f2;
+  --section-collection: #f2eee6;
+  --section-accent: #1b382e;
+  --section-accent-title: #fffaf0;
+  --section-accent-body: #e3ede6;
+  --section-accent-icon: #e5c27f;
+}
+[data-section-tone="reading"] { background-color: var(--section-reading); }
+[data-section-tone="collection"] { background-color: var(--section-collection); }
+section[data-section-tone="accent"] {
+  background-color: var(--section-accent);
+  padding-block: 2rem;
+}
+section[data-section-tone="accent"] .text-light-primary { color: var(--section-accent-title); }
+section[data-section-tone="accent"] :is(.text-light-on-surface, .text-light-on-surface-variant) { color: var(--section-accent-body); }
+section[data-section-tone="accent"] .text-light-secondary { color: var(--section-accent-icon); }
