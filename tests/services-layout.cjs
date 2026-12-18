@@ -23,6 +23,7 @@ async function check() {
         return {
           overflow: document.documentElement.scrollWidth - innerWidth,
           imageCount: images.length,
+          workshopImages: [...document.querySelectorAll('#workshop-standard img')].map(image => image.getAttribute('src')),
           invalidImages: images.filter(image => !image.naturalWidth || !image.alt || /[<>]/.test(image.alt)).map(image => image.src),
           anchors: [...document.querySelectorAll('main[id], main [id]')].map(el => el.id),
           tableOverflow: table.scrollWidth - table.clientWidth,
@@ -32,6 +33,9 @@ async function check() {
       assert(layout.overflow <= 0, `Page overflows at ${width}px (${layout.overflow}px)`);
       assert.equal(layout.imageCount, 12);
       assert.deepEqual(layout.invalidImages, []);
+      assert.deepEqual(layout.workshopImages, [
+        '../images/workshop-production.webp', '../images/workshop-arch-assembly.webp',
+      ]);
       for (const id of ['top', 'services-list', 'kitchen', 'wardrobe-closet', 'tv-wall-arch', 'renovation', 'architects', 'workshop-standard', 'comparison']) {
         assert(layout.anchors.includes(id), `Missing service anchor: ${id}`);
       }
