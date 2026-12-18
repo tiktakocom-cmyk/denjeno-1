@@ -37,6 +37,45 @@ async function check() {
       await page.unroute('**/*');
       console.log(`${await cards.count()} magazine reading links passed at ${width}px`);
     }
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+      await page.goto(archiveUrl);
+      const layout = await page.evaluate(async () => {
+        const images = [...document.querySelectorAll('.journal-editorial img')];
+        await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
+        const data = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+        const list = data['@graph'].find(node => node['@type'] === 'ItemList');
+        return {
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          images: images.filter(image => image.naturalWidth && image.alt && new URL(image.src).protocol === 'file:').length,
+          schemaOrder: list.itemListElement.map(entry => new URL(entry.url).pathname),
+          schemaPositions: list.itemListElement.map(entry => entry.position),
+          visibleOrder: [...document.querySelectorAll('.journal-card .journal-read-link')].map(link => '/magazine/' + link.getAttribute('href')),
+        };
+      });
+      assert(!layout.overflow, `Magazine archive overflows at ${width}px`);
+      assert.equal(layout.images, 20);
+      assert.deepEqual(layout.schemaOrder, layout.visibleOrder);
+      assert.deepEqual(layout.schemaPositions, Array.from({length: 16}, (_, i) => i + 1));
+      await page.locator('.journal-tab[data-filter="materials"]').click();
+      assert.equal(await page.locator('.journal-card:visible').count(), 4);
+      await page.locator('.hot-tag[data-search-term="رنگ"]').click();
+      assert.equal(await page.locator('#journal-search-input').inputValue(), 'رنگ');
+      assert((await page.locator('.journal-card:visible').count()) > 0);
+      await page.locator('#journal-search-input').fill('not-a-real-query-10');
+      assert(await page.locator('#journal-empty').isVisible());
+      await page.locator('#journal-reset-btn').click();
+      assert.equal(await page.locator('.journal-card:visible').count(), 16);
+      if (width === 390) {
+        await page.locator('#magazine-mobile-menu summary').click();
+        await page.locator('#magazine-mobile-menu [data-topic="pricing"]').click();
+        assert.equal(await page.locator('.journal-card:visible').count(), 2);
+        assert.equal(await page.locator('#magazine-mobile-menu').getAttribute('open'), null);
+      }
+      await page.unroute('**/*');
+      console.log(`Magazine archive search, filters, images and metadata passed at ${width}px`);
+    }
     // Test the breakpoint itself as well as narrow mobile and wide desktop.
     for (const width of [320, 768, 1023, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
