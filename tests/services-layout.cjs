@@ -13,6 +13,10 @@ async function check() {
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url);
+      const pageImages = page.locator('main img');
+      assert.equal(await pageImages.first().getAttribute('fetchpriority'), 'high');
+      assert(await pageImages.first().getAttribute('srcset'));
+      assert.equal(await page.locator('main img[loading="lazy"]').count(), (await pageImages.count()) - 1);
       const layout = await page.evaluate(async () => {
         const images = [...document.querySelectorAll('main img')];
         await Promise.all(images.map(image => {
