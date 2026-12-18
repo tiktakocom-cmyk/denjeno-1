@@ -1,4 +1,4 @@
-name: Magazine and portfolio layout
+name: Site layout
 on:
   pull_request:
   push:
@@ -17,3 +17,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/magazine-layout.cjs
       - run: node tests/portfolio-layout.cjs
+      - run: node tests/services-layout.cjs
