@@ -57,3 +57,7 @@
   .portfolio-editorial .lg\:flex-col { flex-direction: column; }
   .portfolio-header-phone { display: inline-flex; }
 }
+
+#portfolio-trust {
+  padding-block: 2rem;
+}
