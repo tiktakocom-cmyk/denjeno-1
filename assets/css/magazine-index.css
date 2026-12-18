@@ -1,0 +1,3 @@
+/* Keep the explicit reading link above the journal card's stretched title link. */
+.journal-read-link { position: relative; z-index: 2; }
+.journal-read-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
