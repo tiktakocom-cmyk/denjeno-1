@@ -22,6 +22,7 @@ async function check() {
         return {
           overflow: document.documentElement.scrollWidth - innerWidth,
           missingImages: images.filter(image => !image.naturalWidth).map(image => image.src),
+          invalidAlts: images.filter(image => !image.alt.trim() || /[<>]/.test(image.alt)).map(image => image.src),
           ids: [...document.querySelectorAll('[id]')].map(node => node.id),
           videos: [...document.querySelectorAll('#iran-gallery video')].map(video => ({
             controls: video.controls,
@@ -32,6 +33,7 @@ async function check() {
       });
       assert(result.overflow <= 0, `Portfolio overflows at ${width}px`);
       assert.deepEqual(result.missingImages, []);
+      assert.deepEqual(result.invalidAlts, [], 'Image alt text must be plain text');
       assert.equal(result.ids.length, new Set(result.ids).size);
       for (const id of ['fereshteh', 'iran-gallery', 'taha-clinic', 'azizi', 'rad', 'karimi', 'mehrshahr',
         'damavand', 'pasdaran', 'reza-sadeghi', 'arch-5m', 'joinery-details', 'notable-projects']) {
