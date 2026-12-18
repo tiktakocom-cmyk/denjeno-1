@@ -17,6 +17,7 @@
   <link rel="icon" href="../favicon-green.ico" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon-green.png">
   <link rel="stylesheet" href="../assets/css/site.css?v=4">
+  <link rel="stylesheet" href="../assets/css/portfolio-editorial.css?v=1">
   <link rel="canonical" href="https://www.denjeno.com/portfolio/">
   <link rel="alternate" hreflang="fa-IR" href="https://www.denjeno.com/portfolio/">
   <link rel="alternate" hreflang="x-default" href="https://www.denjeno.com/portfolio/">
@@ -527,7 +528,7 @@
   <!-- End Google Tag Manager (noscript) -->
   <div class="min-h-[1024px] flex flex-col">
 
-    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <header class="portfolio-site-header sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
         <a href="../" class="flex items-center gap-gutter-sm shrink-0">
           <img src="../images/denjeno-logo-green-gold.webp" alt="لوگوی دنج نو" class="w-10 h-10 rounded-md object-contain border border-light-outline-variant">
@@ -537,7 +538,7 @@
           </div>
         </a>
 
-        <nav aria-label="ناوبری اصلی" class="hidden md:flex items-center gap-gutter-xl">
+        <nav aria-label="ناوبری اصلی" class="hidden lg:flex items-center gap-gutter-xl">
           <a href="../" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">صفحه اصلی</a>
           <a href="../services/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">خدمات ما</a>
           <a href="../magazine/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">مجله</a>
@@ -546,7 +547,7 @@
         </nav>
 
         <div class="flex items-center gap-gutter-md shrink-0">
-          <a href="tel:+982147006700" class="hidden sm:inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md px-1.5 py-1">
+          <a href="tel:+982147006700" class="portfolio-header-phone hidden items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md px-1.5 py-1">
             <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
             <span class="font-mono text-mono-md tabular-nums" dir="ltr">021-47006700</span>
           </a>
@@ -602,7 +603,7 @@
             </div>
           </div>
         </div>
-        <details class="relative md:hidden">
+        <details class="relative lg:hidden">
           <summary class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:border-light-primary cursor-pointer list-none" aria-label="منوی موبایل">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
             <span class="font-label text-label-lg">منو</span>
@@ -619,39 +620,52 @@
       </div>
     </header>
 
-    <main id="top" class="flex-1">
+    <main id="top" class="portfolio-editorial flex-1">
 
+      <!-- Editorial Page Header & Stats Strip -->
       <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-md max-w-3xl">
-            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
-              <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">photo_library</span>
-              <span class="font-label text-label-sm text-light-on-surface">آرشیو پروژه‌های اجراشده • ۱۳۸۷ تا ۱۴۰۴</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">photo_library</span>
+                <span class="font-label text-label-sm text-light-on-surface">آرشیو پروژه‌های اجراشده • ۱۳۸۷ تا ۱۴۰۴</span>
+              </div>
+
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                نمونه‌کارهای دنج نو: از آشپزخانه و کلوزت تا کلینیک و گالری تجاری
+              </h1>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                تمامی تصاویر و ویدئوهای این صفحه حاصل اجرای واقعی تیم دنج نو در کارگاه اختصاصی کن و نصب در محل پروژه هستند؛ چه به صورت طراحی و اجرای صفر تا صد و چه در قالب اجرای دقیق نقشه‌های معماران.
+              </p>
             </div>
 
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              نمونه‌کارهای دنج نو: از آشپزخانه و کلوزت تا کلینیک و گالری تجاری
-            </h1>
-
-            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              تمامی تصاویر و ویدئوهای این صفحه حاصل اجرای واقعی تیم دنج نو در کارگاه اختصاصی کن و نصب در محل پروژه هستند؛ چه به صورت طراحی و اجرای صفر تا صد و چه در قالب اجرای دقیق نقشه‌های معماران.
-            </p>
+            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-gutter-sm lg:items-end">
+              <a href="../#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors">
+                <span>ثبت درخواست بازدید و پیش‌فاکتور</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="../services/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+                <span>مشاهده خدمات طراحی و اجرا</span>
+              </a>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
               <span class="font-display text-headline-lg text-light-primary tabular-nums">از ۱۳۸۷</span>
               <span class="font-body text-body-md text-light-on-surface-variant">۱۷+ سال اجرای مستمر و تخصصی</span>
             </div>
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
               <span class="font-title text-title-lg text-light-primary">مسکونی و تجاری</span>
               <span class="font-body text-body-md text-light-on-surface-variant">کابینت، کلوزت، کلینیک و فروشگاه</span>
             </div>
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
               <span class="font-title text-title-lg text-light-primary">صفر تا صد</span>
               <span class="font-body text-body-md text-light-on-surface-variant">طراحی سه‌بعدی یا اجرای طرح معمار</span>
             </div>
-            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
               <span class="font-title text-title-lg text-light-primary">تهران، کرج و کیش</span>
               <span class="font-body text-body-md text-light-on-surface-variant">اعزام اکیپ نصب و پشتیبانی کارگاه کن</span>
             </div>
@@ -659,40 +673,44 @@
         </div>
       </section>
 
-      <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
+      <!-- Filter Bar & Portfolio Grid -->
+      <section class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface-container-low">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
 
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md">
-            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="فیلتر دسته‌بندی نمونه‌کارها">
+          <!-- Category Filter Controls -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="فیلتر دسته‌بندی نمونه‌کارها">
               <button type="button" data-filter="all" aria-pressed="true" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
                 همه پروژه‌ها
               </button>
-              <button type="button" data-filter="residential" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="residential" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
                 کابینت و مسکونی
               </button>
-              <button type="button" data-filter="commercial" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="commercial" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
                 تجاری و کلینیک
               </button>
-              <button type="button" data-filter="villa" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="villa" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
                 بازسازی و ویلا
               </button>
-              <button type="button" data-filter="engineering" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <button type="button" data-filter="engineering" aria-pressed="false" class="portfolio-tab px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
                 دیتیل و ارتفاع خاص
               </button>
             </div>
 
             <div class="flex items-center gap-gutter-xs text-light-on-surface-variant shrink-0 px-gutter-sm">
               <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">filter_list</span>
-              <span id="portfolio-count" class="font-label text-label-lg text-light-on-surface">نمایش ۱۲ پروژه منتخب</span>
+              <span id="portfolio-count" role="status" class="font-label text-label-lg text-light-on-surface">نمایش ۱۲ پروژه منتخب</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <!-- Case Studies Stack & Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
 
-            <article id="fereshteh" data-category="villa" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 1. Featured Before & After: Fereshteh Street Kitchen Renovation -->
+            <article id="fereshteh" data-category="villa" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
                     <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">compare</span>
                     <span class="font-label text-label-sm text-light-secondary">بازسازی ویژه • خیابان فرشته تهران</span>
                   </div>
@@ -700,55 +718,58 @@
                     بازسازی آشپزخانه خیابان فرشته — قبل و بعد از اجرا
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    تحول چشمگیر از آشپزخانه کرم با دیوارپوش سنگی راه‌راه و باکس‌های پله‌ای قدیمی بر پایه <a href="../services/#kitchen" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">طراحی و اجرای کابینت آشپزخانه</a> دو‌رنگ با ستون‌های قدی مشکی مات، کابینت‌های سفید شیکر و هود با قاب چوب طبیعی. این چیدمان مطابق <a href="../magazine/modern-iranian-kitchen/" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">اصول طراحی آشپزخانه مدرن ایرانی</a> اجرا شده است.
+                    تحول چشمگیر از آشپزخانه کرم با دیوارپوش سنگی راه‌راه و باکس‌های پله‌ای قدیمی بر پایه طراحی و اجرای کابینت آشپزخانه دو‌رنگ با ستون‌های قدی مشکی مات، کابینت‌های سفید شیکر و هود با قاب چوب طبیعی. این چیدمان مطابق <a href="../magazine/modern-iranian-kitchen/" class="text-light-primary font-semibold underline decoration-light-outline underline-offset-4 hover:text-light-secondary">اصول طراحی آشپزخانه مدرن ایرانی</a> اجرا شده است.
                   </p>
                 </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary self-start lg:self-auto">
+                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary self-start lg:self-auto shrink-0">
                   تضاد کامل سنگی قدیمی تا تم مشکی و سفید مدرن
                 </span>
               </div>
 
+              <!-- Angle 1 -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">
                     <span class="font-label text-label-lg text-light-on-surface-variant">پیش از بازسازی — دیوار اجاق و دیوارپوش سنگی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">قبل</span>
                   </div>
-                  <img src="../images/home-renovation-before.webp" alt="آشپزخانه خیابان فرشته پیش از بازسازی با کابینت کرم و دیوارپوش سنگی" class="w-full h-80 sm:h-96 object-cover object-center">
+                  <img src="../images/home-renovation-before.webp" alt="آشپزخانه خیابان فرشته پیش از بازسازی با کابینت کرم و دیوارپوش سنگی" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-light-primary">پس از بازسازی — تم مشکی مات، سفید و چوب طبیعی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary flex items-center justify-between gap-2">
+                    <span class="font-label text-label-lg">پس از بازسازی — تم مشکی مات، سفید و چوب طبیعی</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">بعد</span>
                   </div>
-                  <img src="../images/fereshteh-after-1.webp" alt="آشپزخانه خیابان فرشته پس از بازسازی با ستون فر مشکی مات و کابینت سفید" class="w-full h-80 sm:h-96 object-cover object-center">
+                  <img src="../images/fereshteh-after-1.webp" alt="آشپزخانه خیابان فرشته پس از بازسازی با ستون فر مشکی مات و کابینت سفید" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
               </div>
 
+              <!-- Angle 2 -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">
                     <span class="font-label text-label-lg text-light-on-surface-variant">پیش از بازسازی — ستون یخچال و فر قدیمی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">قبل</span>
                   </div>
-                  <img src="../images/fereshteh-before-2.webp" alt="ستون یخچال و فر قدیمی آشپزخانه خیابان فرشته پیش از بازسازی" class="w-full h-80 sm:h-96 object-cover object-center">
+                  <img src="../images/fereshteh-before-2.webp" alt="ستون یخچال و فر قدیمی آشپزخانه خیابان فرشته پیش از بازسازی" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-light-primary">پس از بازسازی — باکس یکپارچه مشکی مات و میز چوبی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary flex items-center justify-between gap-2">
+                    <span class="font-label text-label-lg">پس از بازسازی — باکس یکپارچه مشکی مات و میز چوبی</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">بعد</span>
                   </div>
-                  <img src="../images/home-renovation-after.webp" alt="ستون یخچال و فر یکپارچه مشکی مات آشپزخانه خیابان فرشته پس از بازسازی" class="w-full h-80 sm:h-96 object-cover object-center">
+                  <img src="../images/home-renovation-after.webp" alt="ستون یخچال و فر یکپارچه مشکی مات آشپزخانه خیابان فرشته پس از بازسازی" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
               </div>
             </article>
 
-            <article id="iran-gallery" data-category="commercial" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 2. Featured Commercial Case Study: Iran Gallery (Atlas Mall) -->
+            <article id="iran-gallery" data-category="commercial" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
                     <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">storefront</span>
                     <span class="font-label text-label-sm text-light-secondary">پروژه تجاری شاخص • نیاوران</span>
                   </div>
@@ -756,57 +777,60 @@
                     شعبه ایران گالری — مرکز خرید اطلس مال نیاوران
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    اجرای <a href="../services/#renovation" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">دکوراسیون داخلی تجاری و فروشگاهی</a> شامل ویترین‌های نمایش ساعت با نورپردازی مخفی خطی، پیشخوان پذیرش و پنل‌های چوبی دیوارکوب با دقت میلی‌متری مطابق استاندارد مراکز خرید لوکس.
+                    اجرای دکوراسیون داخلی تجاری و فروشگاهی شامل ویترین‌های نمایش ساعت با نورپردازی مخفی خطی، پیشخوان پذیرش و پنل‌های چوبی دیوارکوب با دقت میلی‌متری مطابق استاندارد مراکز خرید لوکس.
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
-                  <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">ویترین نورپردازی‌شده</span>
-                  <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">چوب و فلز</span>
+                  <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">ویترین نورپردازی‌شده</span>
+                  <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">چوب و فلز</span>
                 </div>
               </div>
 
+              <!-- 3 Photos -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
                 <figure class="flex flex-col gap-gutter-xs">
-                  <img src="../images/iran-gallery-amt-display.webp" alt="نمای کلی دکوراسیون شعبه ایران گالری در اطلس مال نیاوران" class="w-full h-60 object-cover rounded-lg border border-light-outline-variant">
+                  <img src="../images/iran-gallery-amt-display.webp" alt="نمای کلی دکوراسیون شعبه ایران گالری در اطلس مال نیاوران" class="w-full h-60 object-cover rounded-xl border border-light-outline-variant" loading="lazy">
                   <figcaption class="font-label text-label-sm text-light-on-surface-variant">نمای اصلی ورودی و ویترین‌ها</figcaption>
                 </figure>
                 <figure class="flex flex-col gap-gutter-xs">
-                  <img src="../images/iran-gallery-display-boxes.webp" alt="جزئیات باکس‌های نورپردازی‌شده نمایش ساعت در ایران گالری" class="w-full h-60 object-cover rounded-lg border border-light-outline-variant">
+                  <img src="../images/iran-gallery-display-boxes.webp" alt="جزئیات باکس‌های نورپردازی‌شده نمایش ساعت در ایران گالری" class="w-full h-60 object-cover rounded-xl border border-light-outline-variant" loading="lazy">
                   <figcaption class="font-label text-label-sm text-light-on-surface-variant">باکس‌های نمایش با نورپردازی خطی</figcaption>
                 </figure>
                 <figure class="flex flex-col gap-gutter-xs">
-                  <img src="../images/iran-gallery-counter.webp" alt="کانتر و دیوارکوب چوبی شعبه ایران گالری اطلس مال" class="w-full h-60 object-cover rounded-lg border border-light-outline-variant">
+                  <img src="../images/iran-gallery-counter.webp" alt="کانتر و دیوارکوب چوبی شعبه ایران گالری اطلس مال" class="w-full h-60 object-cover rounded-xl border border-light-outline-variant" loading="lazy">
                   <figcaption class="font-label text-label-sm text-light-on-surface-variant">کانتر فروش و پنل‌های چوبی</figcaption>
                 </figure>
               </div>
 
+              <!-- 2 Video Showcase Cards -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-xs">
-                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
-                  <video controls preload="none" poster="../images/video-poster-1.webp" class="w-full h-56 object-cover rounded-md bg-light-inverse-surface">
+                <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+                  <video controls preload="none" poster="../images/video-poster-1.webp" class="portfolio-video block w-full h-56 object-cover rounded-lg bg-light-inverse-surface">
                     <source src="../videos/iran-gallery-tour.mp4" type="video/mp4">
                   </video>
                   <div class="flex items-center justify-between px-gutter-xs py-1">
                     <span class="font-label text-label-sm text-light-on-surface">ویدئو ۱: تور فضای تکمیل‌شده ایران گالری</span>
-                    <span class="font-label text-label-sm text-light-secondary">اجرای نهایی</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-secondary">اجرای نهایی</span>
                   </div>
                 </div>
 
-                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
-                  <video controls preload="none" poster="../images/video-poster-2.webp" class="w-full h-56 object-cover rounded-md bg-light-inverse-surface">
+                <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+                  <video controls preload="none" poster="../images/video-poster-2.webp" class="portfolio-video block w-full h-56 object-cover rounded-lg bg-light-inverse-surface">
                     <source src="../videos/iran-gallery-showcase-details.mp4" type="video/mp4">
                   </video>
                   <div class="flex items-center justify-between px-gutter-xs py-1">
                     <span class="font-label text-label-sm text-light-on-surface">ویدئو ۲: بررسی جزئیات نصب و نورپردازی ویترین</span>
-                    <span class="font-label text-label-sm text-light-secondary">دیتیل کارگاهی</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-secondary">دیتیل کارگاهی</span>
                   </div>
                 </div>
               </div>
             </article>
 
-            <article id="taha-clinic" data-category="commercial" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 3. Featured Commercial Case Study: Taha Clinic 4-Stage Transformation -->
+            <article id="taha-clinic" data-category="commercial" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
                     <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">medical_services</span>
                     <span class="font-label text-label-sm text-light-secondary">پروژه درمانی • اجرای صفر تا صد</span>
                   </div>
@@ -814,38 +838,38 @@
                     کلینیک زیبایی طاها — از فضای خام تا تحویل نهایی
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    <a href="../services/#renovation" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">بازسازی و تجهیز کلینیک و فضای درمانی</a> شامل مدیریت نازک‌کاری، زیرسازی تأسیسات و اجرای کانتر پذیرش، کابینت‌های تخصصی اتاق‌های درمان و پارتیشن‌بندی با متریال آنتی‌باکتریال و نظافت‌پذیر.
+                    بازسازی و تجهیز کلینیک و فضای درمانی شامل مدیریت نازک‌کاری، زیرسازی تأسیسات و اجرای کانتر پذیرش، کابینت‌های تخصصی اتاق‌های درمان و پارتیشن‌بندی با متریال آنتی‌باکتریال و نظافت‌پذیر.
                   </p>
                 </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary self-start lg:self-auto">
+                <span class="px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm self-start lg:self-auto shrink-0">
                   تحویل در زمان‌بندی توافق‌شده
                 </span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xs flex flex-col gap-gutter-xs">
-                  <img src="../images/taha-stage-1.webp" alt="مرحله ۱ کلینیک طاها: وضعیت اولیه قبل از اجرا" class="w-full h-48 object-cover rounded-md">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xs flex flex-col gap-gutter-xs">
+                  <img src="../images/taha-stage-1.webp" alt="مرحله ۱ کلینیک طاها: وضعیت اولیه قبل از اجرا" class="w-full h-48 object-cover rounded-lg" loading="lazy">
                   <figcaption class="px-gutter-xs py-1 flex items-center justify-between">
                     <span class="font-label text-label-sm text-light-on-surface">۱. وضعیت اولیه سفت‌کاری</span>
                   </figcaption>
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xs flex flex-col gap-gutter-xs">
-                  <img src="../images/taha-stage-2.webp" alt="مرحله ۲ کلینیک طاها: زیرسازی و اجرای بدنه" class="w-full h-48 object-cover rounded-md">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xs flex flex-col gap-gutter-xs">
+                  <img src="../images/taha-stage-2.webp" alt="مرحله ۲ کلینیک طاها: زیرسازی و اجرای بدنه" class="w-full h-48 object-cover rounded-lg" loading="lazy">
                   <figcaption class="px-gutter-xs py-1 flex items-center justify-between">
                     <span class="font-label text-label-sm text-light-on-surface">۲. زیرسازی و نصب بدنه</span>
                   </figcaption>
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xs flex flex-col gap-gutter-xs">
-                  <img src="../images/taha-stage-3.webp" alt="مرحله ۳ کلینیک طاها: نصب کابینت‌ها و نورپردازی" class="w-full h-48 object-cover rounded-md">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xs flex flex-col gap-gutter-xs">
+                  <img src="../images/taha-stage-3.webp" alt="مرحله ۳ کلینیک طاها: نصب کابینت‌ها و نورپردازی" class="w-full h-48 object-cover rounded-lg" loading="lazy">
                   <figcaption class="px-gutter-xs py-1 flex items-center justify-between">
                     <span class="font-label text-label-sm text-light-on-surface">۳. تکمیل رویه و نورپردازی</span>
                   </figcaption>
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xs flex flex-col gap-gutter-xs">
-                  <img src="../images/taha-stage-4.webp" alt="مرحله ۴ کلینیک طاها: نمای نهایی تحویل‌شده" class="w-full h-48 object-cover rounded-md">
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl p-gutter-xs flex flex-col gap-gutter-xs">
+                  <img src="../images/taha-stage-4.webp" alt="مرحله ۴ کلینیک طاها: نمای نهایی تحویل‌شده" class="w-full h-48 object-cover rounded-lg" loading="lazy">
                   <figcaption class="px-gutter-xs py-1 flex items-center justify-between">
                     <span class="font-label text-label-sm text-light-primary font-semibold">۴. تحویل نهایی کلینیک</span>
                   </figcaption>
@@ -853,43 +877,46 @@
               </div>
             </article>
 
-            <article id="azizi" data-category="residential" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/home-kitchen-neoclassic.webp" alt="کابینت آشپزخانه پروژه آقای عزیزی در یوسف‌آباد" class="w-full h-60 object-cover border-b border-light-outline-variant">
+            <!-- 4. Residential: Azizi -->
+            <article id="azizi" data-category="residential" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+              <img src="../images/home-kitchen-neoclassic.webp" alt="کابینت آشپزخانه پروژه آقای عزیزی در یوسف‌آباد" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">کابینت و مسکونی • یوسف‌آباد</span>
                 <h3 class="font-title text-title-lg text-light-on-surface">پروژه آقای عزیزی</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant flex-1">
-                  طراحی و اجرای کابینت آشپزخانه مدرن با ترکیب رنگ گرم و خنثی، جزیره کاربردی، یراق‌آلات آرام‌بند و خطوط برش تمیز.
+                  طراحی و اجرای کابینت نئوکلاسیک پروژهٔ آقای عزیزی در یوسف‌آباد، با قاب‌بندی دقیق و یراق‌آلات آرام‌بند.
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
-                  <span>آشپزخانه مدرن</span>
-                  <span class="text-light-primary">ضمانت ۱ ساله یراق</span>
+                  <span>آشپزخانه نئوکلاسیک</span>
+                  <span class="text-light-primary font-semibold">ضمانت قطعات مشخص‌شده</span>
                 </div>
               </div>
             </article>
 
-            <article id="rad" data-category="residential" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <div class="grid grid-cols-2 gap-0.5 bg-light-outline-variant border-b border-light-outline-variant">
-                <img src="../images/folding-bed-closed.webp" alt="تخت تاشو و کمد دیواری پروژه آقای راد در حالت بسته" class="w-full h-60 object-cover">
-                <img src="../images/folding-bed-open.webp" alt="تخت تاشو پروژه آقای راد در حالت باز" class="w-full h-60 object-cover">
+            <!-- 5. Residential: Rad -->
+            <article id="rad" data-category="residential" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+              <div class="grid grid-cols-2 gap-px portfolio-image-pair">
+                <img src="../images/folding-bed-closed.webp" alt="تخت تاشو و کمد دیواری پروژه آقای راد در حالت بسته" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
+                <img src="../images/folding-bed-open.webp" alt="تخت تاشو پروژه آقای راد در حالت باز" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
               </div>
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">کمد دیواری و تخت تاشو</span>
                 <h3 class="font-title text-title-lg text-light-on-surface">پروژه آقای راد</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant flex-1">
-                  <a href="../services/#wardrobe-closet" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">اجرای کمد دیواری و تخت تاشو</a> کم‌جا با جک‌های مهندسی‌شده جهت حداکثر بهره‌وری از اتاق خواب. برای انتخاب بهتر، <a href="../magazine/closet-room-vs-wardrobe/" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">راهنمای کمد دیواری و کلوزت روم</a> را ببینید.
+                  اجرای کمد دیواری و تخت تاشو کم‌جا با جک‌های مهندسی‌شده جهت حداکثر بهره‌وری از اتاق خواب. برای انتخاب بهتر، <a href="../magazine/closet-room-vs-wardrobe/" class="text-light-primary font-semibold underline decoration-light-outline underline-offset-4 hover:text-light-secondary">راهنمای کمد دیواری و کلوزت روم</a> را ببینید.
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                   <span>تخت تاشو + کمد</span>
-                  <span class="text-light-primary">بهینه‌سازی فضا</span>
+                  <span class="text-light-primary font-semibold">بهینه‌سازی فضا</span>
                 </div>
               </div>
             </article>
 
-            <article id="karimi" data-category="residential" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <div class="grid grid-cols-2 gap-0.5 bg-light-outline-variant border-b border-light-outline-variant">
-                <img src="../images/about-workshop.webp" alt="کابینت و دکوراسیون پروژه آقای کریمی" class="w-full h-60 object-cover">
-                <img src="../images/karimi-wardrobe-details.webp" alt="نمای جزئیات کمد و کابینت پروژه آقای کریمی" class="w-full h-60 object-cover">
+            <!-- 6. Residential: Karimi -->
+            <article id="karimi" data-category="residential" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+              <div class="grid grid-cols-2 gap-px portfolio-image-pair">
+                <img src="../images/about-workshop.webp" alt="کابینت و دکوراسیون پروژه آقای کریمی" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
+                <img src="../images/karimi-wardrobe-details.webp" alt="نمای جزئیات کمد و کابینت پروژه آقای کریمی" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
               </div>
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">کابینت و دکوراسیون مسکونی</span>
@@ -899,12 +926,13 @@
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                   <span>یونیت تمام‌قد</span>
-                  <span class="text-light-primary">ساخت کارگاه کن</span>
+                  <span class="text-light-primary font-semibold">ساخت کارگاه کن</span>
                 </div>
               </div>
             </article>
 
-            <article id="mehrshahr" data-category="residential" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 7. Residential: Mehrshahr Classic All-Wood Kitchen -->
+            <article id="mehrshahr" data-category="residential" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-sm text-light-secondary">مسکونی و آشپزخانه • مهرشهر کرج</span>
@@ -912,31 +940,32 @@
                     آشپزخانه کلاسیک تمام‌چوب — مهرشهر کرج
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    اجرای کامل کابینت کلاسیک تمام‌چوب مطابق <a href="../magazine/cabinet-materials-guide/" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">معیارهای انتخاب متریال و چوب کابینت</a> با رنگ کرم پتینه‌شده، ستون‌ها و سرستون‌های منبت‌کاری، هود قاب‌دار، قوس چوبی ورودی، جزیره با سنگ طبیعی تیره و برج تجهیزات توکار.
+                    اجرای کامل کابینت کلاسیک تمام‌چوب مطابق <a href="../magazine/cabinet-materials-guide/" class="text-light-primary font-semibold underline decoration-light-outline underline-offset-4 hover:text-light-secondary">معیارهای انتخاب متریال و چوب کابینت</a> با رنگ کرم پتینه‌شده، ستون‌ها و سرستون‌های منبت‌کاری، هود قاب‌دار، قوس چوبی ورودی، جزیره با سنگ طبیعی تیره و برج تجهیزات توکار.
                   </p>
                 </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface self-start lg:self-auto">
+                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary self-start lg:self-auto shrink-0">
                   تمام‌چوب کلاسیک • پتینه دست‌ساز
                 </span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-                <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                  <img src="../images/mehrshahr-kitchen-full.webp" alt="نمای کامل آشپزخانه تمام‌چوب مهرشهر کرج با جزیره و قوس چوبی" class="w-full h-56 object-cover object-center">
+                <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="../images/mehrshahr-kitchen-full.webp" alt="نمای کامل آشپزخانه تمام‌چوب مهرشهر کرج با جزیره و قوس چوبی" class="w-full h-56 object-cover object-center" loading="lazy">
                 </div>
-                <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                  <img src="../images/mehrshahr-stove-wall.webp" alt="دیوار اجاق و هود منبت‌کاری‌شده همراه با ویترین شیشه‌ای" class="w-full h-56 object-cover object-center">
+                <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="../images/mehrshahr-stove-wall.webp" alt="دیوار اجاق و هود منبت‌کاری‌شده همراه با ویترین شیشه‌ای" class="w-full h-56 object-cover object-center" loading="lazy">
                 </div>
-                <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                  <img src="../images/mehrshahr-oven-column.webp" alt="ستون فر و قهوه‌ساز توکار و کمد قدی تمام‌چوب" class="w-full h-56 object-cover object-center">
+                <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="../images/mehrshahr-oven-column.webp" alt="ستون فر و قهوه‌ساز توکار و کمد قدی تمام‌چوب" class="w-full h-56 object-cover object-center" loading="lazy">
                 </div>
-                <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                  <img src="../images/mehrshahr-arch-sink.webp" alt="قوس چوبی ورودی و سینک زیر پنجره در آشپزخانه مهرشهر" class="w-full h-56 object-cover object-center">
+                <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="../images/mehrshahr-arch-sink.webp" alt="قوس چوبی ورودی و سینک زیر پنجره در آشپزخانه مهرشهر" class="w-full h-56 object-cover object-center" loading="lazy">
                 </div>
               </div>
             </article>
 
-            <article id="damavand" data-category="villa" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 8. Villa & Renovation: Damavand Traditional House -->
+            <article id="damavand" data-category="villa" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-sm text-light-secondary">بازسازی کامل و ویلایی • دماوند</span>
@@ -944,33 +973,34 @@
                     بازسازی خانه سنتی دماوند — از وضعیت فرسوده تا تحویل نهایی
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    <a href="../services/#renovation" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">بازسازی یکپارچه مسکونی و ویلایی</a> یک خانه قدیمی در دماوند با حفظ روح معماری بومی؛ تخریب و زیرسازی بنا، اجرای طاق آجری، نازک‌کاری، درب‌ها و کابینت‌های متناسب با بافت سنتی و استانداردهای امروز.
+                    بازسازی یکپارچه مسکونی و ویلایی یک خانه قدیمی در دماوند با حفظ روح معماری بومی؛ تخریب و زیرسازی بنا، اجرای طاق آجری، نازک‌کاری، درب‌ها و کابینت‌های متناسب با بافت سنتی و استانداردهای امروز.
                   </p>
                 </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface self-start lg:self-auto">
+                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface self-start lg:self-auto shrink-0">
                   بازسازی از وضعیت فرسوده تا سکونت
                 </span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">
                     <span class="font-label text-label-lg text-light-on-surface-variant">پیش از بازسازی — وضعیت فرسوده بنا</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">قبل</span>
                   </div>
-                  <img src="../images/damavand-renovation-collage.webp" alt="وضعیت پیش از بازسازی خانه سنتی دماوند" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/damavand-renovation-collage.webp" alt="وضعیت پیش از بازسازی خانه سنتی دماوند" class="w-full h-72 object-cover" loading="lazy">
                 </figure>
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-light-primary">نمای نهایی — طاق آجری احیا‌شده</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary flex items-center justify-between gap-2">
+                    <span class="font-label text-label-lg">نمای نهایی — طاق آجری احیا‌شده</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">بعد</span>
                   </div>
-                  <img src="../images/damavand-brick-arch.webp" alt="نمای نهایی بازسازی خانه سنتی دماوند با طاق آجری" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/damavand-brick-arch.webp" alt="نمای نهایی بازسازی خانه سنتی دماوند با طاق آجری" class="w-full h-72 object-cover" loading="lazy">
                 </figure>
               </div>
             </article>
 
-            <article id="pasdaran" data-category="villa" class="scroll-mt-24 portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- 9. Villa & Renovation: Pasdaran Apartment Before & After -->
+            <article id="pasdaran" data-category="villa" class="portfolio-item md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest border border-light-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-sm text-light-secondary">بازسازی کامل و دکوراسیون • پاسداران تهران</span>
@@ -978,85 +1008,88 @@
                     بازسازی پروژه پاسداران — قبل و بعد از اجرا
                   </h2>
                   <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                    نمونه‌ای از <a href="../services/#renovation" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">نوسازی کامل آشپزخانه و نشیمن</a> از وضعیت فرسوده و تیره با قوس‌های قدیمی به فضایی روشن و یکپارچه؛ شامل تخریب، زیرسازی، اجرای کابینت‌های قدی رنگ روشن، نورپردازی خطی، بین‌کابینتی سنگی و سینک زیر پنجره.
+                    نمونه‌ای از نوسازی کامل آشپزخانه و نشیمن از وضعیت فرسوده و تیره با قوس‌های قدیمی به فضایی روشن و یکپارچه؛ شامل تخریب، زیرسازی، اجرای کابینت‌های قدی رنگ روشن، نورپردازی خطی، بین‌کابینتی سنگی و سینک زیر پنجره.
                   </p>
                 </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface self-start lg:self-auto">
+                <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary self-start lg:self-auto shrink-0">
                   مقایسه قبل و بعد • بازسازی صفر تا صد
                 </span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">
                     <span class="font-label text-label-lg text-light-on-surface-variant">وضعیت پیش از بازسازی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">قبل</span>
                   </div>
-                  <img src="../images/pasdaran-collage-before.webp" alt="تصاویر وضعیت پیش از بازسازی پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/pasdaran-collage-before.webp" alt="تصاویر وضعیت پیش از بازسازی پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-light-primary">وضعیت پس از بازسازی و اجرا</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary flex items-center justify-between gap-2">
+                    <span class="font-label text-label-lg">وضعیت پس از بازسازی و اجرا</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">بعد</span>
                   </div>
-                  <img src="../images/pasdaran-collage-after.webp" alt="تصاویر وضعیت پس از بازسازی و اجرای کابینت پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/pasdaran-collage-after.webp" alt="تصاویر وضعیت پس از بازسازی و اجرای کابینت پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+                <figure class="bg-light-surface-container-low border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">
                     <span class="font-label text-label-lg text-light-on-surface-variant">پیش از بازسازی — دهانه و اپن قدیمی آشپزخانه</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">قبل</span>
                   </div>
-                  <img src="../images/pasdaran-opening-before.webp" alt="نمای پیش از بازسازی اپن و دهانه آشپزخانه قدیمی پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/pasdaran-opening-before.webp" alt="نمای پیش از بازسازی اپن و دهانه آشپزخانه قدیمی پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
 
-                <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-                  <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-light-primary">پس از بازسازی — تبدیل دهانه به آشپزخانه با قاب چوبی</span>
-                    <span class="px-gutter-sm py-1 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
+                <figure class="bg-light-surface-container-low border border-light-outline rounded-xl overflow-hidden flex flex-col">
+                  <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary flex items-center justify-between gap-2">
+                    <span class="font-label text-label-lg">پس از بازسازی — تبدیل دهانه به آشپزخانه با قاب چوبی</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">بعد</span>
                   </div>
-                  <img src="../images/pasdaran-open-after.webp" alt="نمای پس از بازسازی و تبدیل دهانه و اپن قدیمی به آشپزخانه با قاب و پیشخوان چوبی در پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center">
+                  <img src="../images/pasdaran-open-after.webp" alt="نمای پس از بازسازی و تبدیل دهانه و اپن قدیمی به آشپزخانه با قاب و پیشخوان چوبی در پروژه پاسداران" class="w-full h-72 sm:h-80 object-cover object-center" loading="lazy">
                 </figure>
               </div>
             </article>
 
-            <article id="reza-sadeghi" data-category="villa" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/villa-sadeghi-aerial.webp" alt="نمای هوایی پروژه ویلای رضا صادقی" class="w-full h-60 object-cover border-b border-light-outline-variant">
+            <!-- 10. Villa: Reza Sadeghi Villa -->
+            <article id="reza-sadeghi" data-category="villa" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+              <img src="../images/villa-sadeghi-aerial.webp" alt="نمای هوایی پروژه ویلای <a href="https://fa.wikipedia.org/wiki/%D8%B1%D8%B6%D8%A7_%D8%B5%D8%A7%D8%AF%D9%82%DB%8C" class="inline-link text-light-secondary underline underline-offset-4">رضا صادقی</a>" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">پروژه ویلایی شاخص</span>
-                <h3 class="font-title text-title-lg text-light-on-surface">ویلای <a href="https://fa.wikipedia.org/wiki/%D8%B1%D8%B6%D8%A7_%D8%B5%D8%A7%D8%AF%D9%82%DB%8C" class="inline-link text-light-secondary underline underline-offset-4">رضا صادقی</a></h3>
+                <h3 class="font-title text-title-lg text-light-on-surface">ویلای رضا صادقی</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant flex-1">
                   اجرای دکوراسیون داخلی، کابینت و المان‌های چوبی سفارشی با نظارت مستقیم در تمام مراحل ساخت و نصب.
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                   <span>طراحی و اجرای سفارشی</span>
-                  <span class="text-light-primary">پروژه اختصاصی</span>
+                  <span class="text-light-primary font-semibold">پروژه اختصاصی</span>
                 </div>
               </div>
             </article>
 
-            <article id="arch-5m" data-category="engineering" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/arch-engineering-details.webp?v=2" alt="نصب آرک چوبی در ارتفاع ۵ متر" class="w-full h-60 object-cover border-b border-light-outline-variant">
+            <!-- 11. Engineering: 5m Arch Installation -->
+            <article id="arch-5m" data-category="engineering" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+              <img src="../images/arch-engineering-details.webp?v=2" alt="نصب آرک چوبی در ارتفاع ۵ متر" class="w-full h-56 object-cover border-b border-light-outline-variant" loading="lazy">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">دیتیل و ارتفاع خاص</span>
                 <h3 class="font-title text-title-lg text-light-on-surface">نصب آرک در ارتفاع ۵ متر</h3>
                 <p class="font-body text-body-md text-light-on-surface-variant flex-1">
-                  نمونه <a href="../services/#architects" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">خدمات ویژه اجرای طرح‌های معماران</a> با شاسی‌کشی فلزی مخفی و نصب آرک چوبی در ارتفاع ۵ متری. این پروژه در چارچوب <a href="../about/#architects" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">همکاری اجرایی با دفاتر معماری</a> بدون درز مشهود انجام شد.
+                  نمونه <a href="../services/#architects" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">خدمات ویژه اجرای طرح‌های معماران</a> با شاسی‌کشی فلزی مخفی و نصب آرک چوبی در ارتفاع ۵ متری. این پروژه در چارچوب همکاری اجرایی با دفاتر معماری بدون درز مشهود انجام شد.
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                   <span>ارتفاع ۵ متر</span>
-                  <span class="text-light-primary">شاسی‌کشی مهندسی</span>
+                  <span class="text-light-primary font-semibold">شاسی‌کشی مهندسی</span>
                 </div>
               </div>
             </article>
 
-            <article id="joinery-details" data-category="engineering" class="scroll-mt-24 portfolio-item bg-light-surface-container-low border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+            <!-- 12. Engineering: Precision Joinery & Kan Workshop Details -->
+            <article id="joinery-details" data-category="engineering" class="portfolio-item bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
               <div class="grid grid-cols-2 gap-0.5 bg-light-outline-variant border-b border-light-outline-variant">
-                <img src="../images/execution-details.webp" alt="دقت برش و مونتاژ اتصالات چوبی در کارگاه کن" class="w-full h-60 object-cover">
-                <img src="../images/neoclassic-kitchen-details.webp" alt="کنترل کیفیت درزها و یراق‌آلات" class="w-full h-60 object-cover">
+                <img src="../images/execution-details.webp" alt="دقت برش و مونتاژ اتصالات چوبی در کارگاه کن" class="w-full h-56 object-cover" loading="lazy">
+                <img src="../images/neoclassic-kitchen-details.webp" alt="کنترل کیفیت درزها و یراق‌آلات" class="w-full h-56 object-cover" loading="lazy">
               </div>
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
                 <span class="font-label text-label-sm text-light-secondary">کنترل کیفیت کارگاه کن</span>
@@ -1066,7 +1099,7 @@
                 </p>
                 <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
                   <span>دقت میلی‌متری</span>
-                  <span class="text-light-primary">کارگاه کن تهران</span>
+                  <span class="text-light-primary font-semibold">کارگاه کن تهران</span>
                 </div>
               </div>
             </article>
@@ -1075,55 +1108,57 @@
         </div>
       </section>
 
-      <section id="notable-projects" class="scroll-mt-24 py-12 md:py-section border-b border-light-outline-variant bg-light-surface-container-low">
-        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Notable Landmarks Strip -->
+      <section id="notable-projects" class="py-12 md:py-section border-b border-light-outline-variant bg-light-primary text-light-on-primary">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-lg text-light-secondary">پیشینه اعتماد سازمانی و هنری</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            <span class="font-label text-label-lg text-light-secondary-container">پیشینه اعتماد سازمانی و هنری</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
               برخی دیگر از پروژه‌های شاخص دنج نو
             </h2>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/shahr-ketab.webp" alt="شهر کتاب مرکزی" class="w-full h-40 object-cover border-b border-light-outline-variant">
+            <div class="bg-light-primary-container border border-light-outline/40 rounded-xl overflow-hidden flex flex-col">
+              <img src="../images/shahr-ketab.webp" alt="شهر کتاب مرکزی" class="w-full h-40 object-cover border-b border-light-outline/30" loading="lazy">
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-light-on-surface">شهر کتاب مرکزی</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant">اجرای قفسه‌بندی و سازه‌های چوبی فرهنگی</p>
+                <h3 class="font-title text-title-md text-light-on-primary">شهر کتاب مرکزی</h3>
+                <p class="font-body text-body-md text-light-on-primary/80">اجرای قفسه‌بندی و سازه‌های چوبی فرهنگی</p>
               </div>
             </div>
 
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/taha-stage-1.webp" alt="مجتمع تفریحی وزارت نفت محمودآباد" class="w-full h-40 object-cover border-b border-light-outline-variant">
+            <div class <div>
+              <img src="../images/taha-stage-1.webp" alt="مجتمع تفریحی وزارت نفت محمودآباد" class="w-full h-40 object-cover border-b border-light-outline/30" loading="lazy">
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-light-on-surface">مجتمع وزارت نفت محمودآباد</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant">تجهیز و اجرای دکوراسیون واحدهای اقامتی</p>
+                <h3 class="font-title text-title-md text-light-on-primary">مجتمع وزارت نفت محمودآباد</h3>
+                <p class="font-body text-body-md text-light-on-primary/80">تجهیز و اجرای دکوراسیون واحدهای اقامتی</p>
               </div>
             </div>
 
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/villa-exterior.webp" alt="ویلای احسان خواجه‌امیری" class="w-full h-40 object-cover border-b border-light-outline-variant">
+            <div class="bg-light-primary-container border border-light-outline/40 rounded-xl overflow-hidden flex flex-col">
+              <img src="../images/villa-exterior.webp" alt="ویلای احسان خواجه‌امیری" class="w-full h-40 object-cover border-b border-light-outline/30" loading="lazy">
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-light-on-surface">ویلای <a href="https://fa.wikipedia.org/wiki/%D8%A7%D8%AD%D8%B3%D8%A7%D9%86_%D8%AE%D9%88%D8%A7%D8%AC%D9%87%E2%80%8C%D8%A7%D9%85%DB%8C%D8%B1%DB%8C" class="inline-link text-light-secondary underline underline-offset-4">احسان خواجه‌امیری</a></h3>
-                <p class="font-body text-body-md text-light-on-surface-variant">اجرای کابینت و کمدهای سفارشی ویلا</p>
+                <h3 class="font-title text-title-md text-light-on-primary">ویلای احسان خواجه‌امیری</h3>
+                <p class="font-body text-body-md text-light-on-primary/80">اجرای کابینت و کمدهای سفارشی ویلا</p>
               </div>
             </div>
 
-            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
-              <img src="../images/villa-bedroom-vanity.webp" alt="نخستین پروژه هشت‌واحدی سال ۱۳۸۷" class="w-full h-40 object-cover border-b border-light-outline-variant">
+            <div class="bg-light-primary-container border border-light-outline/40 rounded-xl overflow-hidden flex flex-col">
+              <img src="../images/villa-bedroom-vanity.webp" alt="نخستین پروژه هشت‌واحدی سال ۱۳۸۷" class="w-full h-40 object-cover border-b border-light-outline/30" loading="lazy">
               <div class="p-gutter-md flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-light-on-surface">پروژه هشت‌واحدی ۱۳۸۷</h3>
-                <p class="font-body text-body-md text-light-on-surface-variant">نقطه آغاز دنج نو با اجرای هم‌زمان ۸ واحد</p>
+                <h3 class="font-title text-title-md text-light-on-primary">پروژه هشت‌واحدی ۱۳۸۷</h3>
+                <p class="font-body text-body-md text-light-on-primary/80">نقطه آغاز دنج نو با اجرای هم‌زمان ۸ واحد</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Bottom CTA Banner -->
       <section class="py-12 md:py-section bg-light-surface">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin">
-          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xl grid grid-cols-1 lg:grid-cols-12 lg:items-center gap-gutter-xl">
-            <div class="lg:col-span-8 flex flex-col gap-gutter-sm max-w-2xl min-w-0">
+          <div class="bg-light-surface-container-low border border-light-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-3xl">
               <span class="font-label text-label-lg text-light-secondary">آماده اجرای پروژه بعدی شما هستیم</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
                 نقشه معماری دارید یا برای طراحی اولیه نیاز به بازدید دارید؟
@@ -1133,16 +1168,22 @@
               </p>
             </div>
 
-            <div class="lg:col-span-4 grid grid-cols-1 gap-gutter-sm w-full min-w-0">
-              <a href="../#contact" class="inline-flex w-full items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="../#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
                 <span class="font-label text-label-lg">ثبت درخواست مشاوره</span>
               </a>
-              <a href="../services/" class="inline-flex w-full items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change"><span class="font-label text-label-lg">مشاهده خدمات طراحی و اجرا</span></a>
-              <a href="../magazine/" class="inline-flex w-full items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change"><span class="font-label text-label-lg">مطالعه مقالات تخصصی مجله دنج نو</span></a>
 
-              <a href="tel:+982147006700" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+              <a href="../services/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">مشاهده خدمات طراحی و اجرا</span>
+              </a>
+
+              <a href="../magazine/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">مطالعه مقالات تخصصی مجله دنج نو</span>
+              </a>
+
+              <a href="tel:+982147006700" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                 <span class="font-mono text-mono-md tabular-nums" dir="ltr">021-47006700</span>
               </a>
             </div>
@@ -1214,7 +1255,7 @@
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                 <span class="font-mono text-mono-md tabular-nums" dir="ltr">021-47006700</span>
               </a>
-              <p>دفتر: منطقهٔ ۲۲، لابی برج A12، نزدیک کد موقعیت Q537+R9V، کدپستی 1497717576</p>
+              <p>دفتر: شهرک شهید خرازی، لابی برج شهید شوشتری</p>
               <p>کارگاه اختصاصی: تهران، محدوده کن</p>
               <p class="text-light-on-primary/75">شنبه تا پنجشنبه • ۱۰:۰۰ تا ۱۹:۰۰</p>
             </div>
@@ -1228,7 +1269,7 @@
         </div>
 
         <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-primary/75">
-          <p>© ۱۴۰۴ دنج نو — ۱۸ سال تجربه طراحی و اجرا با ضمانت یک‌ساله و پیش‌فاکتور شفاف <span aria-hidden="true">•</span> <a href="../image-licenses/" class="text-light-on-primary/80 hover:text-light-on-primary underline underline-offset-4">حقوق تصاویر</a></p>
+          <p>© ۱۴۰۵ دنج نو | ۱۸ سال تجربه طراحی و اجرا با ضمانت یک‌ساله و پیش‌فاکتور شفاف <span aria-hidden="true">•</span> <a href="../image-licenses/" class="text-light-on-primary/80 hover:text-light-on-primary underline underline-offset-4">حقوق تصاویر</a></p>
           <div class="flex items-center gap-gutter-md">
             <span>تهران و کرج</span>
             <span>•</span>
