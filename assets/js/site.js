@@ -235,6 +235,7 @@
     var tabs = document.querySelectorAll('.journal-tab');
     var cards = document.querySelectorAll('.journal-card');
     var topicChips = document.querySelectorAll('.topic-chip');
+    var searchTerms = document.querySelectorAll('.hot-tag[data-search-term]');
     if (!tabs.length || !cards.length) return;
 
     var countEl = document.getElementById('journal-count');
@@ -257,7 +258,8 @@
       for (var i = 0; i < cards.length; i++) {
         var cat = cards[i].getAttribute('data-category');
         var text = cardText[i];
-        var matchesCat = activeFilter === 'all' || cat === activeFilter;
+        var matchesCat = activeFilter === 'all' || cat === activeFilter ||
+          cards[i].getAttribute('data-topic-group') === activeFilter;
         var matchesQuery = !q || text.indexOf(q) !== -1;
 
         if (matchesCat && matchesQuery) {
@@ -302,6 +304,13 @@
         setActiveTab(this.getAttribute('data-topic'));
         var grid = document.getElementById('articles-grid');
         if (grid) grid.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    for (var h = 0; h < searchTerms.length; h++) {
+      searchTerms[h].addEventListener('click', function () {
+        if (searchInput) searchInput.value = this.getAttribute('data-search-term');
+        setActiveTab('all');
       });
     }
 
