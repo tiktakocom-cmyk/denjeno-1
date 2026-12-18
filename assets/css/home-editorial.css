@@ -88,3 +88,7 @@
 @media (min-width: 768px) {
   .home-editorial .md\:items-end { align-items: flex-end; }
 }
+
+/* Give the amount and its unit stable rows as the range changes. */
+#est-result > span { display: block; }
+#est-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }

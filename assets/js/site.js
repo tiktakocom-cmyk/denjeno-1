@@ -513,6 +513,7 @@
     var estTier = document.getElementById('est-tier');
     var estMetersVal = document.getElementById('est-meters-val');
     var estResult = document.getElementById('est-result');
+    var estAmount = document.getElementById('est-amount');
     var estWaLink = document.getElementById('est-wa-link');
     if (!estMat || !estMeters || !estTier || !estResult) return;
 
@@ -524,7 +525,9 @@
       var high = Math.round(low * 1.18);
 
       if (estMetersVal) estMetersVal.textContent = toFa(m) + ' متر';
-      estResult.textContent = toFa(low) + ' تا ' + toFa(high) + ' میلیون تومان';
+      var rangeText = toFa(low) + ' تا ' + toFa(high);
+      if (estAmount) estAmount.textContent = rangeText;
+      else estResult.textContent = rangeText + ' میلیون تومان';
 
       if (estWaLink && estMat.selectedIndex >= 0 && estTier.selectedIndex >= 0) {
         var matLabel = estMat.options[estMat.selectedIndex].text;

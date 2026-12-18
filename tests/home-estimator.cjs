@@ -11,10 +11,10 @@ const { chromium } = require('playwright');
     await page.goto(pathToFileURL(path.resolve('index.html')).href);
     const result = page.locator('#est-result');
     const message = async () => new URL(await page.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
-    assert.match(await result.innerText(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
+    assert.match(await result.textContent(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
     assert.match(await message(), /120 تا 142 میلیون تومان/);
     await page.locator('#est-meters').fill('10');
-    assert.match(await result.innerText(), /۱۵۰ تا ۱۷۷ میلیون تومان/);
+    assert.match(await result.textContent(), /۱۵۰ تا ۱۷۷ میلیون تومان/);
     assert.match(await message(), /متراژ تقریبی: 10 متر/);
     assert.match(await message(), /150 تا 177 میلیون تومان/);
     const range = page.locator('#est-meters');
@@ -32,6 +32,29 @@ const { chromium } = require('playwright');
       await range.click({ position: { x: 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '20', `Maximum must be on the left at ${width}px`);
       assert.match(await message(), /300 تا 354 میلیون تومان/);
+    }
+    const resultBox = result.locator('..');
+    const material = page.locator('#est-material');
+    const tier = page.locator('#est-tier');
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      const size = async () => {
+        const { width, height } = await resultBox.boundingBox();
+        return { width, height };
+      };
+      const initial = await size();
+      for (const amount of ['3', '6', '8', '10', '20']) {
+        await range.fill(amount);
+        for (const materialIndex of [0, 3]) {
+          await material.selectOption({ index: materialIndex });
+          for (const tierIndex of [0, 1]) {
+            await tier.selectOption({ index: tierIndex });
+            assert.deepEqual(await size(), initial, `Result box resized at ${width}px and ${amount}m`);
+          }
+        }
+      }
+      assert(await result.evaluate(el => el.scrollWidth <= el.clientWidth));
     }
     console.log('Home estimator and WhatsApp message passed at 8m and 10m and RTL endpoints');
   } finally {
