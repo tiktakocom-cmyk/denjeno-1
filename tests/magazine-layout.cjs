@@ -29,6 +29,9 @@ async function check() {
         assert.equal(href, await title.getAttribute('href'), 'Title and reading link must share a destination');
         const file = path.resolve('magazine', href, 'index.html');
         assert(articles.includes(file), `Missing destination: ${href}`);
+        const articleMain = fs.readFileSync(file, 'utf8').split('<main', 2)[1];
+        const officialMinutes = articleMain.match(/([۰-۹]+) دقیقه مطالعه/)?.[1];
+        assert(officialMinutes && (await card.innerText()).includes(officialMinutes + ' دقیقه'), `Reading time differs: ${href}`);
         if (await card.getAttribute('data-category')) archivePaths.push(file);
         assert.match(await read.innerText(), /خواندن مقاله/);
         await read.click({ trial: true, timeout: 3000 });
@@ -41,6 +44,10 @@ async function check() {
       await page.setViewportSize({ width, height: 800 });
       await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
       await page.goto(archiveUrl);
+      const pageImages = page.locator('.journal-editorial img');
+      assert.equal(await pageImages.first().getAttribute('fetchpriority'), 'high');
+      assert(await pageImages.first().getAttribute('srcset'));
+      assert.equal(await page.locator('.journal-editorial img[loading="lazy"]').count(), (await pageImages.count()) - 1);
       const layout = await page.evaluate(async () => {
         const images = [...document.querySelectorAll('.journal-editorial img')];
         await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
