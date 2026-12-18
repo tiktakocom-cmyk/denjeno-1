@@ -53,3 +53,9 @@
   .mag-header > div { gap: 1rem; }
   .mag-header-phone { display: inline-flex; }
 }
+
+/* The note follows the supplied editorial layout rather than the general article grid. */
+.mag-reference .mag-body > section[id] { scroll-margin-top: 6rem; }
+@media (min-width: 1024px) {
+  .mag-reference .mag-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
