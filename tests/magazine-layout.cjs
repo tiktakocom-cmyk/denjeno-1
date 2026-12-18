@@ -64,6 +64,30 @@ async function check() {
             validOrder: indexOf('site.css') >= 0 && indexOf('magazine-article.css') > indexOf('site.css'),
           };
         });
+        if (path.basename(path.dirname(file)) === 'pencil-behind-ear-cabinet-industry') {
+          const note = await page.evaluate(() => {
+            const cover = document.querySelector('.mag-cover img');
+            const summary = document.querySelector('#linkedin .bg-light-primary');
+            const screenshot = document.querySelector('#linkedin figure img');
+            return {
+              cover: cover.getAttribute('src'),
+              coverHeight: cover.clientHeight,
+              fit: getComputedStyle(cover).objectFit,
+              screenshot: screenshot.getAttribute('src'),
+              outsideCard: !summary.contains(screenshot),
+              label: summary.textContent,
+            };
+          });
+          assert(note.cover.endsWith('/pencil-behind-ear-article-cover.webp'), label);
+          assert.equal(note.coverHeight, width < 768 ? 256 : 420, label);
+          assert.equal(note.fit, 'contain', label);
+          assert(note.screenshot.endsWith('/pencil-behind-ear-linkedin.webp') && note.outsideCard, label);
+          assert.match(note.label, /خلاصهٔ مطلب/, label);
+          if (width >= 1024) {
+            // Equivalent to an 8/4 split on the reference's 12-track, 32px-gap grid.
+            assert(Math.abs(layout.bodyWidth - (layout.usableWidth * 2 / 3 - 32 / 3)) < 2, label);
+          }
+        }
         assert(layout.validOrder, `${label}: component CSS must follow site.css`);
         assert.deepEqual(layout.competingClasses, [], label);
         assert(!layout.overflow && layout.sideScroll <= 1, `${label}: horizontal overflow`);
