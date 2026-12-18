@@ -89,6 +89,15 @@
   .home-editorial .md\:items-end { align-items: flex-end; }
 }
 
-/* Give the amount and its unit stable rows as the range changes. */
-#est-result > span { display: block; }
-#est-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Keep the currency to the left of the amount without wrapping the estimate. */
+#est-result {
+  display: flex;
+  direction: rtl;
+  align-items: baseline;
+  gap: .5rem;
+}
+#est-result > span { white-space: nowrap; }
+#est-amount { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  #est-amount { font-size: clamp(1.25rem, 6vw, 1.875rem); }
+}

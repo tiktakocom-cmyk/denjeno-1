@@ -54,7 +54,11 @@ const { chromium } = require('playwright');
           }
         }
       }
-      assert(await result.evaluate(el => el.scrollWidth <= el.clientWidth));
+      assert(await result.evaluate(el => {
+        const [amount, unit] = [...el.children].map(node => node.getBoundingClientRect());
+        return el.scrollWidth <= el.clientWidth && unit.right <= amount.left &&
+          unit.bottom > amount.top && unit.top < amount.bottom;
+      }), `Currency must fit on the left of the amount at ${width}px`);
     }
     console.log('Home estimator and WhatsApp message passed at 8m and 10m and RTL endpoints');
   } finally {
