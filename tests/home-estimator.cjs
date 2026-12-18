@@ -9,6 +9,28 @@ const { chromium } = require('playwright');
     const page = await browser.newPage();
     await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
     await page.goto(pathToFileURL(path.resolve('index.html')).href);
+    const noScript = await browser.newPage({ javaScriptEnabled: false });
+    await noScript.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+    await noScript.goto(pathToFileURL(path.resolve('index.html')).href);
+    assert.match(await noScript.locator('#est-result').textContent(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
+    assert.equal(await noScript.locator('#est-meters').inputValue(), '8');
+    await noScript.close();
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const id of ['est-material', 'est-tier']) {
+        await page.locator(`#${id}`).evaluate(select => {
+          const style = getComputedStyle(select);
+          if (style.direction !== 'rtl' || style.appearance !== 'none' ||
+              !['16px 50%', 'left 16px 50%'].includes(style.backgroundPosition) || style.backgroundImage === 'none' ||
+              parseFloat(style.paddingLeft) < 44 || parseFloat(style.paddingRight) !== 18) {
+            throw new Error(`Unexpected RTL dropdown styles for ${select.id}: ${[style.direction,style.appearance,style.backgroundPosition,style.backgroundImage,style.paddingLeft,style.paddingRight]}`);
+          }
+        });
+      }
+      if (width !== 320 && process.env.ESTIMATOR_SCREENSHOT_DIR) {
+        await page.locator('#estimator').screenshot({ path: path.join(process.env.ESTIMATOR_SCREENSHOT_DIR, `estimator-rtl-${width}.png`) });
+      }
+    }
     const result = page.locator('#est-result');
     const message = async () => new URL(await page.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
     assert.match(await result.textContent(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
