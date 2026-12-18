@@ -13,6 +13,30 @@ async function check() {
       .map(entry => path.resolve('magazine', entry.name, 'index.html'))
       .filter(file => fs.existsSync(file));
     assert(articles.length > 0);
+    const archiveUrl = pathToFileURL(path.resolve('magazine/index.html')).href;
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+      await page.goto(archiveUrl);
+      const cards = page.locator('article.card-link-wrap');
+      assert((await cards.count()) >= articles.length, 'Magazine cards missing');
+      const archivePaths = [];
+      for (const card of await cards.all()) {
+        const title = card.locator('h2 a, h3 a');
+        const read = card.locator('a.journal-read-link');
+        assert.equal(await read.count(), 1, 'Each card must have one reading link');
+        const href = await read.getAttribute('href');
+        assert.equal(href, await title.getAttribute('href'), 'Title and reading link must share a destination');
+        const file = path.resolve('magazine', href, 'index.html');
+        assert(articles.includes(file), `Missing destination: ${href}`);
+        if (await card.getAttribute('data-category')) archivePaths.push(file);
+        assert.match(await read.innerText(), /خواندن مقاله/);
+        await read.click({ trial: true, timeout: 3000 });
+      }
+      assert.deepEqual(archivePaths.sort(), [...articles].sort(), 'Exactly one archive card per article');
+      await page.unroute('**/*');
+      console.log(`${await cards.count()} magazine reading links passed at ${width}px`);
+    }
     // Test the breakpoint itself as well as narrow mobile and wide desktop.
     for (const width of [320, 768, 1023, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
