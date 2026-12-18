@@ -538,6 +538,17 @@
       }
     }
 
+    // The track is visually mirrored; keep arrow keys aligned with its on-screen direction.
+    if (estMeters.dir === 'ltr') {
+      estMeters.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') estMeters.stepUp();
+        else estMeters.stepDown();
+        estMeters.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+
     [estMat, estMeters, estTier].forEach(function (el) {
       el.addEventListener('input', updateEstimator);
       el.addEventListener('change', updateEstimator);
