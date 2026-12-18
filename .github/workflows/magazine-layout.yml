@@ -1,4 +1,4 @@
-name: Magazine layout
+name: Magazine and portfolio layout
 on:
   pull_request:
   push:
@@ -16,3 +16,4 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.49.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/magazine-layout.cjs
+      - run: node tests/portfolio-layout.cjs

@@ -28,7 +28,7 @@ def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument('--write-sitemap', action='store_true', help='Only update lastmod values, never article dates.')
     write = args.parse_args().write_sitemap
-    files = [ROOT / 'index.html', ROOT / 'about/index.html', ROOT / 'magazine/index.html',
+    files = [ROOT / 'index.html', ROOT / 'about/index.html', ROOT / 'portfolio/index.html', ROOT / 'magazine/index.html',
              *sorted((ROOT / 'magazine').glob('*/index.html'))]
     dates = json.loads((ROOT / 'scripts/editorial-page-dates.json').read_text())
     errors = []
