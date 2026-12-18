@@ -57,5 +57,13 @@
 /* The note follows the supplied editorial layout rather than the general article grid. */
 .mag-reference .mag-body > section[id] { scroll-margin-top: 6rem; }
 @media (min-width: 1024px) {
-  .mag-reference .mag-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .mag-reference .mag-layout { grid-template-columns: minmax(0, calc((100% - 32px) * 2 / 3 + 10.6667px)) minmax(0, 1fr); }
+}
+
+.mag-reference .mag-cover img { height: 16rem; }
+.mag-reference .mag-body .text-body-lg.leading-relaxed { line-height: 28px; }
+.mag-reference .mag-quote-mark { background: #c5a267; color: #1e2a23; }
+.mag-reference-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: middle; }
+@media (min-width: 768px) {
+  .mag-reference .mag-cover img { height: 420px; }
 }
