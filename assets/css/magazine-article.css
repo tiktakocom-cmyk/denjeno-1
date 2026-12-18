@@ -64,6 +64,7 @@
 
 .mag-reference .mag-cover img { height: 16rem; }
 .mag-reference .mag-body .text-body-lg.leading-relaxed { line-height: 28px; }
+.mag-reference .mag-reference-icon.text-light-tertiary { color: #a8874e; }
 .mag-reference .mag-quote-mark { background: #c5a267; color: #1e2a23; }
 .mag-reference-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: middle; }
 @media (min-width: 768px) {
