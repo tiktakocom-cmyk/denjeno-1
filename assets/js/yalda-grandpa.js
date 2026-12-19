@@ -48,7 +48,23 @@
   const welcome = copy.textContent;
   const messages = [welcome, 'یلدات مبارک بابا! یه انار مهمون من؛ برای طراحی آشپزخونه‌ات هم روی دنج نو حساب کن.', 'خونه‌تون گرم و دلتون شاد! اگه برای کابینت ایده می‌خوای، بیا با هم گپ بزنیم.'];
   const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`${name}.webp`, frame.src).href);
-  sprites.forEach(src => { const image = new Image(); image.src = src; });
+  const stageAssets = root.hasAttribute('data-stage-assets');
+  const warm = src => {
+    const image = new Image();
+    if (stageAssets) image.fetchPriority = 'low';
+    image.src = src;
+  };
+  if (!stageAssets) sprites.forEach(warm);
+  let prepared = false;
+  function prepareAssets() {
+    if (!stageAssets || prepared) return;
+    prepared = true;
+    root.querySelectorAll('img[data-src]').forEach(image => {
+      image.fetchPriority = 'low';
+      image.src = image.dataset.src;
+    });
+    if (!motion.matches) sprites.slice(1, 3).forEach(warm);
+  }
   let box = roofs[0], target, phase = 'peek', elapsed = 0, last, x = 0, y = 0;
   let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination, landingSide;
   let headerBottom = 0, artWidth = 48, artHeight = 88, bubbleWidth = 220, bubbleHeight = 145;
@@ -113,6 +129,7 @@
     const edge = location(box, side), far = location(box, -side);
     let show = false, lean = 0, bob = 0, facing = 1;
     if (phase === 'peek') {
+      if (elapsed >= 900) prepareAssets();
       const rise = smooth(clamp(elapsed / 600, 0, 1));
       const climb = smooth(clamp((elapsed - 1400) / 850, 0, 1));
       const cover = (.98 - .28 * rise) * (1 - climb);
@@ -143,6 +160,7 @@
       pose('jump', t < .75 ? 1 : 0);
       if (t >= 1) { box = target; side = landingSide; visited++; state('walk'); }
     } else {
+      prepareAssets();
       x = edge.x; y = edge.y;
       pose(quiet || (settled && now >= offerUntil) ? 'idle' : now < offerUntil ? 'offer' : 'rest', !quiet && now < offerUntil ? 3 : 0);
       show = !dismissed && !quiet;
