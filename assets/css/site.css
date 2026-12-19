@@ -59,3 +59,15 @@ a.inline-link-dark .material-symbols-outlined,a.inline-link .material-symbols-ou
 /* Palette utilities used by the forest-green and matte-gold theme refresh. */
 .hover\:bg-light-primary-container:hover{--tw-bg-opacity:1;background-color:rgb(20 40 32/var(--tw-bg-opacity,1))}
 .hover\:text-light-on-secondary-container:hover{--tw-text-opacity:1;color:rgb(30 42 35/var(--tw-text-opacity,1))}
+
+/* Keep the Tailwind Forms chevron at inline-end for RTL single selects. */
+select:dir(rtl):not([multiple]):not([size]:not([size="1"])) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-position: left 16px center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  padding-inline: 18px 44px;
+  min-width: 0;
+}
