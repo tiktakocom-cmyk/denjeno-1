@@ -10,11 +10,19 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32-green.png">
   <link rel="icon" href="favicon-green.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon-green.png">
-  <link rel="preload" href="assets/fonts/lalezar-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lalezar-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 640px)">
   <link rel="preload" as="image" href="images/home-kitchen-neoclassic.webp" fetchpriority="high" imagesrcset="images/home-responsive/home-kitchen-neoclassic-800-hero.webp 800w, images/home-kitchen-neoclassic.webp 1000w" imagesizes="(min-width:1200px) 560px, (min-width:1024px) 47vw, (min-width:768px) calc(100vw - 48px), calc(100vw - 32px)">
-  <link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(max-width: 639px)">
-  <link rel="preload" href="assets/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(max-width: 639px)">
-  <link rel="preload" href="assets/fonts/vazirmatn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(max-width: 639px)">
+  <!-- home-hero-fonts:begin (generated; see scripts/sync-home-hero-fonts.py) -->
+  <link rel="preload" href="assets/fonts/home-hero-lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(max-width: 639px)">
+  <link rel="preload" href="assets/fonts/home-hero-vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(max-width: 639px)">
+  <style media="(max-width: 639px)">
+  @font-face{font-family:"Home Hero Display";font-display:swap;font-weight:400;src:url(assets/fonts/home-hero-lalezar-arabic-400-normal.woff2) format("woff2");unicode-range:U+20,U+60C,U+627,U+628,U+62A,U+62C,U+62D,U+62E,U+62F,U+631,U+635,U+637,U+639,U+644,U+645,U+646,U+648,U+6A9,U+6CC}
+  @font-face{font-family:"Home Hero Body";font-display:swap;font-weight:100 900;src:url(assets/fonts/home-hero-vazirmatn-arabic-wght-normal.woff2) format("woff2");unicode-range:U+20,U+623,U+627,U+628,U+62A,U+62E,U+62F,U+631,U+632,U+633,U+634,U+635,U+645,U+646,U+647,U+648,U+6A9,U+6AF,U+6CC,U+6F1,U+6F3,U+6F7,U+6F8}
+  @font-face{font-family:"Home Hero Body";font-display:swap;font-weight:100 900;src:url(data:font/woff2;base64,d09GMgABAAAAAAPIABQAAAAACCAAAANhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBw8P0hWQVJMBmA/U1RBVIEaJy4ANC9sEQgKME8wcAE2AiQDCAsGAAQgBYVuByAMBxvhBiiuBmxnNYkyBNS07eKwe/6bNJwjbyUe/t/u8fe5M4+xJjBbuIM7sLLKePVgFX+JpXS01uYfbVTiJkwbCU+uq3JzcxhBNaZ7nzLKxJWEIxamltiIgCsrS+NrBLpWsQaEDTgJEBZ+sBFG2gNOjFlzrQmx8h+20Kc/lWPRMW2+C0UkGJV/sQTHAuzYtgbWagUrYLQbQwUrJkQFpAJr1RtRh58luUxySeqFQENAlPeo66izmDF9dgezcvgfQBljjFMqY0vIBays/GFq5Q3UUd7lVGZN1x8CtMQsAAg0lVCgl5Ae9ziYYh8ECCTE8xNAkuT5oTitnNLw8rNEZzufvWdNagGX3aii8HiRyw2tjvi9oHqmvCUC8nEVa4BCLoSqQEs1dJS2bzgaBZrrrJ9RprnwwkAjiGQVcKTM80IeA5CiFKctUY5fpEpaIlXTA6mWFWI9218zofa4x72z8MGPVw4avtJZ6m5WC2b1fXd35PVR+4CEDC1lAi3lCuRyQZH7X3t6P/GYztBSTfX4CVAgTrNHY4iIhFUgMjxP5MQAokScJsrEL0SFtARElfSAqJEVRJ2TvNBf0AgSyBFojJaAHBCNl0bhtjbX7L6q8c1ee+ZT/fjM9WH5PpXPj1wAIBCgvQTag/75pKlueZd0yxsFTZo2Nf33Lc+i9IOf/mny/B5+dffcbai7++qXavmXUuM/StfAzM+Wk435f0xwxV8fNVmo9d9+Hv3Zb/dBoKtnfo3TuYW5wfeqTBW8seP/8On7337qWGqbumdeQlkCwS/62XGGdnJEgJfGxmo6t28kjcWBgEfNfSoTeQ3XcRCau46ksceRGedV5LpFFSUdox/KusUss7FRsc4WoWFcQlKNy8i0jNvI1eNZlDT2OMoaxuuoaBofo6oaP6Omefzy/66rp7LpquYP8iyHMMMMMdRIhQUcjVmE++ehjCMFMweqAk0izFQD4lSox/SxDiFNb89gg63lEWcgbFipyjZtwvWIF2lI4dCmbcH7lreZvKFZgzQb2K3MIEMw3HjFvvG2Y13mcc5sUkM9rzJTgUuGzL5IuJlMjNfi3sbyasmG9ZC1abZTZx7p51S543jFiV8EcWcE6S84pyneILsVKg8fqhKlZA3xv+xQwknRBPCvrILOO/F/cwIAAAA=) format("woff2");unicode-range:U+2022}
+  .home-editorial .home-yalda-hero h1{font-family:"Home Hero Display",Lalezar,Estedad,Vazirmatn,sans-serif}
+  .home-yalda-hero div.lg\:col-span-6:first-child .font-label{font-family:"Home Hero Body",Vazirmatn,sans-serif}
+  </style>
+  <!-- home-hero-fonts:end -->
   <link rel="stylesheet" href="assets/css/site.css?v=6">
   <link rel="stylesheet" href="assets/css/home-editorial.css?v=6">
   <link rel="canonical" href="https://www.denjeno.com/">
