@@ -1,0 +1,124 @@
+(() => {
+  const root = document.querySelector('#yalda-grandpa');
+  const main = document.querySelector('main');
+  const roofs = [...main.querySelectorAll('figure.rounded-xl, #services a.rounded-xl, #portfolio article, #pricing .rounded-xl, #estimator .rounded-xl')];
+  if (!root || !roofs.length) return;
+  const character = root.querySelector('.grandpa-character');
+  const frame = root.querySelector('.grandpa-frame');
+  const bubble = root.querySelector('.grandpa-bubble');
+  const close = root.querySelector('.grandpa-close');
+  const copy = root.querySelector('.grandpa-copy');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const welcome = copy.textContent;
+  const messages = [welcome, 'یلدات مبارک بابا! یه انار مهمون من؛ برای طراحی آشپزخونه‌ات هم روی دنج نو حساب کن.', 'خونه‌تون گرم و دلتون شاد! اگه برای کابینت ایده می‌خوای، بیا با هم گپ بزنیم.'];
+  const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`images/yalda-grandpa/${name}.webp`, document.baseURI).href);
+  sprites.forEach(src => { const image = new Image(); image.src = src; });
+  let box = roofs[0], target, phase = 'peek', elapsed = 0, last, x = 0, y = 0;
+  let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination;
+  let headerBottom = 0, artWidth = 48, artHeight = 88, bubbleWidth = 220, bubbleHeight = 145;
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+  const smooth = t => t * t * (3 - 2 * t);
+  let raf;
+  function measure() {
+    artWidth = character.offsetWidth;
+    artHeight = character.offsetHeight;
+    headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+  }
+  function location(node, edge) {
+    const rect = node.getBoundingClientRect();
+    const padding = Math.min(rect.width / 2, artWidth / 2 + 7);
+    return { x: clamp(edge > 0 ? rect.right - padding : rect.left + padding, artWidth / 2 + 6, innerWidth - artWidth / 2 - 6), y: rect.top + scrollY };
+  }
+  function choose() {
+    return roofs.filter(node => {
+      const rect = node.getBoundingClientRect();
+      return node !== box && rect.top >= Math.max(0, headerBottom) + artHeight && rect.top <= innerHeight - 20 && rect.width >= artWidth;
+    }).map(node => ({ node, point: location(node, -side) }))
+      .sort((a, b) => Math.hypot(a.point.x - x, a.point.y - y) - Math.hypot(b.point.x - x, b.point.y - y))[0];
+  }
+  function state(next) { phase = next; elapsed = 0; }
+  function pose(name, sprite = 0) {
+    if (root.dataset.pose !== name) root.dataset.pose = name;
+    if (frame.src !== sprites[sprite]) frame.src = sprites[sprite];
+  }
+  function positionBubble() {
+    const gap = artWidth / 2 + 10;
+    const left = x - gap - bubbleWidth >= 8 || innerWidth - x < x;
+    const bx = clamp(left ? x - gap - bubbleWidth : x + gap, 8, innerWidth - bubbleWidth - 8);
+    const minTop = scrollY + Math.max(8, headerBottom + 6);
+    const by = clamp(y - bubbleHeight, minTop, scrollY + innerHeight - bubbleHeight - 8);
+    bubble.dataset.side = left ? 'left' : 'right';
+    bubble.style.left = `${bx - x}px`;
+    bubble.style.top = `${by - y}px`;
+    bubble.style.setProperty('--tail-y', `${clamp(y - artHeight * .62 - by, 12, bubbleHeight - 12)}px`);
+  }
+  function showBubble(show) {
+    if (bubble.hidden === show) {
+      bubble.hidden = !show;
+      character.setAttribute('aria-expanded', String(show));
+      if (show) { bubbleWidth = bubble.offsetWidth; bubbleHeight = bubble.offsetHeight; }
+    }
+    if (show) positionBubble();
+  }
+  function draw(now) {
+    const focused = root.contains(document.activeElement);
+    if (!hovered && !focused && now >= offerUntil) elapsed += Math.min(now - (last ?? now), 50);
+    last = now;
+    const edge = location(box, side), far = location(box, -side);
+    let show = false;
+    if (phase === 'peek') {
+      const t = smooth(clamp((elapsed - 1150) / 700, 0, 1));
+      const cover = .70 * (1 - t);
+      x = edge.x + Math.sin(elapsed / 260) * 3 * (1 - t); y = edge.y + artHeight * cover;
+      root.style.setProperty('--grandpa-clip', `${cover * 100}%`);
+      pose('peek');
+      if (elapsed >= 1850) state('walk');
+    } else if (phase === 'walk') {
+      const duration = clamp(Math.abs(far.x - edge.x) * 13, 900, 3700);
+      const t = clamp(elapsed / duration, 0, 1);
+      x = edge.x + (far.x - edge.x) * t; y = edge.y;
+      pose(hovered || focused ? 'rest' : 'walk', hovered || focused ? 0 : 1 + Math.floor(elapsed / 185) % 2);
+      if (t >= 1) { side = -side; state('rest'); }
+    } else if (phase === 'jump') {
+      const t = clamp(elapsed / 720, 0, 1);
+      x = origin.x + (destination.x - origin.x) * t;
+      y = origin.y + (destination.y - origin.y) * t - Math.sin(Math.PI * t) * 78;
+      pose('jump');
+      if (t >= 1) { box = target; side = -side; state('walk'); }
+    } else {
+      x = edge.x; y = edge.y;
+      pose(now < offerUntil ? 'offer' : 'rest', now < offerUntil ? 3 : 0);
+      show = !dismissed;
+      if (!motion.matches && !focused && !hovered && now >= offerUntil && elapsed >= 6800) {
+        const next = choose();
+        if (next) { origin = {x, y}; destination = next.point; target = next.node; state('jump'); }
+        else if (y > scrollY + headerBottom + artHeight && y < scrollY + innerHeight - 20) state('walk');
+      }
+    }
+    root.style.transform = `translate3d(${x}px,${y}px,0)`;
+    showBubble(show && (focused || y > scrollY + headerBottom && y < scrollY + innerHeight));
+    raf = requestAnimationFrame(draw);
+  }
+  character.addEventListener('click', () => {
+    if (phase === 'jump' && target) { box = target; side = -side; }
+    state('rest'); dismissed = false; message = (message + 1) % messages.length;
+    copy.textContent = messages[message]; offerUntil = performance.now() + 1750;
+  });
+  close.addEventListener('click', () => { dismissed = true; character.focus({ preventScroll: true }); showBubble(false); });
+  root.addEventListener('keydown', event => { if (event.key === 'Escape' && !bubble.hidden) close.click(); });
+  root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hovered = true; });
+  root.addEventListener('pointerleave', () => { hovered = false; });
+  window.addEventListener('scroll', () => { headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0; }, {passive:true});
+  window.addEventListener('resize', () => {
+    measure();
+    if (!bubble.hidden) { bubbleWidth = bubble.offsetWidth; bubbleHeight = bubble.offsetHeight; }
+    if (phase === 'jump') { box = target; side = -side; state('rest'); }
+  });
+  motion.addEventListener('change', () => state('rest'));
+  document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(raf); last = undefined;
+    if (!document.hidden) raf = requestAnimationFrame(draw);
+  });
+  if (motion.matches) state('rest');
+  root.hidden = false; measure(); raf = requestAnimationFrame(draw);
+})();
