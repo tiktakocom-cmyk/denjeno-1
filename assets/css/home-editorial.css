@@ -101,3 +101,8 @@
 @media (max-width: 480px) {
   #est-amount { font-size: clamp(1.25rem, 6vw, 1.875rem); }
 }
+
+/* Match the settled hero line break at the audited mobile widths, even before Lalezar loads. */
+@media (400px <= width <= 430px) {
+  .home-yalda-hero h1 > span { display: block; white-space: nowrap; }
+}
