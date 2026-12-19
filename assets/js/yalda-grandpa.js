@@ -1,8 +1,12 @@
 (() => {
   const root = document.querySelector('#yalda-grandpa');
   const main = document.querySelector('main');
-  const roofs = [...main.querySelectorAll('figure.rounded-xl, #services a.rounded-xl, #portfolio article, #pricing .rounded-xl, #estimator .rounded-xl')];
-  if (!root || !roofs.length) return;
+  if (!root || !main) return;
+  const selector = 'figure.rounded-xl, #services a.rounded-xl, #portfolio article, #pricing .rounded-xl, #estimator .rounded-xl, article.rounded-xl, section .rounded-xl';
+  const candidates = [...main.querySelectorAll(selector)].filter(node => !node.closest('form, #contact, #estimator'));
+  const roofs = candidates.filter(node => !candidates.some(other => other !== node && other.contains(node)));
+  if (!roofs.length) roofs.push(main.querySelector('section') || main);
+  const quietZones = 'form, #contact, #estimator, #price-estimator';
   const character = root.querySelector('.grandpa-character');
   const frame = root.querySelector('.grandpa-frame');
   const bubble = root.querySelector('.grandpa-bubble');
@@ -11,14 +15,14 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const welcome = copy.textContent;
   const messages = [welcome, 'یلدات مبارک بابا! یه انار مهمون من؛ برای طراحی آشپزخونه‌ات هم روی دنج نو حساب کن.', 'خونه‌تون گرم و دلتون شاد! اگه برای کابینت ایده می‌خوای، بیا با هم گپ بزنیم.'];
-  const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`images/yalda-grandpa/${name}.webp`, document.baseURI).href);
+  const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`${name}.webp`, frame.src).href);
   sprites.forEach(src => { const image = new Image(); image.src = src; });
   let box = roofs[0], target, phase = 'peek', elapsed = 0, last, x = 0, y = 0;
   let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination;
   let headerBottom = 0, artWidth = 48, artHeight = 88, bubbleWidth = 220, bubbleHeight = 145;
   const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
   const smooth = t => t * t * (3 - 2 * t);
-  let raf;
+  let raf, visited = 1, quiet = false, settled = false;
   function measure() {
     artWidth = character.offsetWidth;
     artHeight = character.offsetHeight;
@@ -60,6 +64,16 @@
     }
     if (show) positionBubble();
   }
+  function park() {
+    if (phase === 'jump' && target) { box = target; side = -side; }
+    if (phase === 'walk' && elapsed > 0) {
+      const near = location(box, side);
+      const far = location(box, -side);
+      if (Math.abs(x - far.x) < Math.abs(x - near.x)) side = -side;
+    }
+    settled = true;
+    state('rest');
+  }
   function draw(now) {
     const focused = root.contains(document.activeElement);
     if (!hovered && !focused && now >= offerUntil) elapsed += Math.min(now - (last ?? now), 50);
@@ -74,25 +88,25 @@
       pose('peek');
       if (elapsed >= 1850) state('walk');
     } else if (phase === 'walk') {
-      const duration = clamp(Math.abs(far.x - edge.x) * 13, 900, 3700);
+      const duration = clamp(Math.abs(far.x - edge.x) * 22, 1700, 6200);
       const t = clamp(elapsed / duration, 0, 1);
       x = edge.x + (far.x - edge.x) * t; y = edge.y;
-      pose(hovered || focused ? 'rest' : 'walk', hovered || focused ? 0 : 1 + Math.floor(elapsed / 185) % 2);
+      pose(hovered || focused ? 'rest' : 'walk', hovered || focused ? 0 : 1 + Math.floor(elapsed / 300) % 2);
       if (t >= 1) { side = -side; state('rest'); }
     } else if (phase === 'jump') {
-      const t = clamp(elapsed / 720, 0, 1);
+      const t = clamp(elapsed / 1150, 0, 1);
       x = origin.x + (destination.x - origin.x) * t;
       y = origin.y + (destination.y - origin.y) * t - Math.sin(Math.PI * t) * 78;
       pose('jump');
-      if (t >= 1) { box = target; side = -side; state('walk'); }
+      if (t >= 1) { box = target; side = -side; visited++; state('walk'); }
     } else {
       x = edge.x; y = edge.y;
-      pose(now < offerUntil ? 'offer' : 'rest', now < offerUntil ? 3 : 0);
-      show = !dismissed;
-      if (!motion.matches && !focused && !hovered && now >= offerUntil && elapsed >= 6800) {
-        const next = choose();
+      pose(quiet || (settled && now >= offerUntil) ? 'idle' : now < offerUntil ? 'offer' : 'rest', !quiet && now < offerUntil ? 3 : 0);
+      show = !dismissed && !quiet;
+      if (!settled && !motion.matches && !focused && !hovered && now >= offerUntil && elapsed >= 8500) {
+        const next = visited < 2 ? choose() : null;
         if (next) { origin = {x, y}; destination = next.point; target = next.node; state('jump'); }
-        else if (y > scrollY + headerBottom + artHeight && y < scrollY + innerHeight - 20) state('walk');
+        else if (visited >= 2 || elapsed >= 12500) park();
       }
     }
     root.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -100,6 +114,7 @@
     raf = requestAnimationFrame(draw);
   }
   character.addEventListener('click', () => {
+    if (quiet) return;
     if (phase === 'jump' && target) { box = target; side = -side; }
     state('rest'); dismissed = false; message = (message + 1) % messages.length;
     copy.textContent = messages[message]; offerUntil = performance.now() + 1750;
@@ -114,11 +129,18 @@
     if (!bubble.hidden) { bubbleWidth = bubble.offsetWidth; bubbleHeight = bubble.offsetHeight; }
     if (phase === 'jump') { box = target; side = -side; state('rest'); }
   });
-  motion.addEventListener('change', () => state('rest'));
+  function updateQuiet() {
+    const next = !!document.activeElement?.closest(quietZones);
+    if (next && !quiet) { offerUntil = 0; park(); showBubble(false); }
+    quiet = next;
+  }
+  document.addEventListener('focusin', updateQuiet);
+  document.addEventListener('focusout', () => queueMicrotask(updateQuiet));
+  motion.addEventListener('change', () => { if (motion.matches) park(); });
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(raf); last = undefined;
     if (!document.hidden) raf = requestAnimationFrame(draw);
   });
-  if (motion.matches) state('rest');
+  if (motion.matches) park();
   root.hidden = false; measure(); raf = requestAnimationFrame(draw);
 })();
