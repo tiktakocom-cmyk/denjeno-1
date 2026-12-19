@@ -1,0 +1,27 @@
+name: Homepage CLS trace
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/home-cls-trace.yml
+      - tests/home-cls-trace.cjs
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.61.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/home-cls-trace.cjs | tee home-cls-trace.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-cls-trace
+          path: home-cls-trace.jsonl
