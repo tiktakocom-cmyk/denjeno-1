@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
     const noScript = await browser.newPage({ javaScriptEnabled: false });
     await noScript.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
     await noScript.goto(pathToFileURL(path.resolve('index.html')).href);
-    assert.match(await noScript.locator('#est-result').textContent(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
+    assert.match(await noScript.locator('#est-result').textContent(), /۳۶۰ تا ۴۸۰ میلیون تومان/);
     assert.equal(await noScript.locator('#est-meters').inputValue(), '8');
     await noScript.close();
     for (const width of [320, 390, 1440]) {
@@ -33,12 +33,12 @@ const { chromium } = require('playwright');
     }
     const result = page.locator('#est-result');
     const message = async () => new URL(await page.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
-    assert.match(await result.textContent(), /۱۲۰ تا ۱۴۲ میلیون تومان/);
-    assert.match(await message(), /120 تا 142 میلیون تومان/);
+    assert.match(await result.textContent(), /۳۶۰ تا ۴۸۰ میلیون تومان/);
+    assert.match(await message(), /360 تا 480 میلیون تومان/);
     await page.locator('#est-meters').fill('10');
-    assert.match(await result.textContent(), /۱۵۰ تا ۱۷۷ میلیون تومان/);
+    assert.match(await result.textContent(), /۴۵۰ تا ۶۰۰ میلیون تومان/);
     assert.match(await message(), /متراژ تقریبی: 10 متر/);
-    assert.match(await message(), /150 تا 177 میلیون تومان/);
+    assert.match(await message(), /450 تا 600 میلیون تومان/);
     const range = page.locator('#est-meters');
     await range.press('ArrowLeft');
     assert.equal(await range.inputValue(), '11');
@@ -50,10 +50,10 @@ const { chromium } = require('playwright');
       const box = await range.boundingBox();
       await range.click({ position: { x: box.width - 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '3', `Minimum must be on the right at ${width}px`);
-      assert.match(await message(), /45 تا 53 میلیون تومان/);
+      assert.match(await message(), /135 تا 180 میلیون تومان/);
       await range.click({ position: { x: 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '20', `Maximum must be on the left at ${width}px`);
-      assert.match(await message(), /300 تا 354 میلیون تومان/);
+      assert.match(await message(), /900 تا 1200 میلیون تومان/);
     }
     const resultBox = result.locator('..');
     const material = page.locator('#est-material');
@@ -72,6 +72,7 @@ const { chromium } = require('playwright');
           await material.selectOption({ index: materialIndex });
           for (const tierIndex of [0, 1]) {
             await tier.selectOption({ index: tierIndex });
+            assert.match(await message(), new RegExp(`${Number(amount) * 45} تا ${Number(amount) * 60} میلیون تومان`));
             assert.deepEqual(await size(), initial, `Result box resized at ${width}px and ${amount}m`);
           }
         }
