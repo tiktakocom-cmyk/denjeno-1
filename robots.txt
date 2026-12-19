@@ -3,7 +3,7 @@
 # Internal repository Markdown notes are excluded from crawling.
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Crawling policy: search=yes, ai-input=yes, ai-train=yes
 Disallow: /HANDOFF.md
 Disallow: /INTERNAL_LINKING_PLAN.md
 Disallow: /README.md
