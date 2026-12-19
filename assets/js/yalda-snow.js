@@ -18,7 +18,7 @@
     canvas.height = innerHeight;
     flakes = Array.from({ length: innerWidth < 640 ? 32 : 64 }, () => ({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: 1.1 + Math.random() * 2.1, speed: 16 + Math.random() * 32,
+      r: 1.2 + Math.random() * 2.6, speed: 16 + Math.random() * 32,
       drift: (Math.random() - .5) * 20,
     }));
   }
@@ -27,8 +27,9 @@
     const step = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
     lastTime = time;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = 'rgba(255,255,255,.85)';
-    context.strokeStyle = 'rgba(30,58,47,.25)';
+    context.fillStyle = 'rgba(255,255,255,.94)';
+    context.strokeStyle = 'rgba(43,69,60,.58)';
+    context.lineWidth = .85;
     context.beginPath();
     for (const flake of flakes) {
       flake.x = (flake.x + flake.drift * step + canvas.width) % canvas.width;
