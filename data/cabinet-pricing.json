@@ -1,0 +1,7 @@
+{
+  "minimum": 45,
+  "maximum": 60,
+  "currency": "million_toman",
+  "unit": "linear_meter",
+  "status": "estimate_only"
+}
