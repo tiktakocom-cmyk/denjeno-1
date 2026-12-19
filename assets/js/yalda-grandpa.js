@@ -2,8 +2,38 @@
   const root = document.querySelector('#yalda-grandpa');
   const main = document.querySelector('main');
   if (!root || !main) return;
-  const articlePage = main.classList.contains('mag-page');
-  const articleCover = articlePage ? main.querySelector('section figure') : null;
+  if (main.classList.contains('mag-page')) {
+    const button = root.querySelector('.grandpa-character');
+    const bubble = root.querySelector('.grandpa-bubble');
+    const close = root.querySelector('.grandpa-close');
+    const header = document.querySelector('header');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let revealMessage;
+    root.classList.add('grandpa-article');
+    function setMessage(open) {
+      bubble.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    }
+    function align() {
+      root.style.setProperty('--grandpa-article-top', `${Math.max(0, header?.getBoundingClientRect().bottom || 0) + 12}px`);
+    }
+    function start() {
+      window.setTimeout(() => {
+        align();
+        root.hidden = false;
+        revealMessage = window.setTimeout(() => setMessage(true), reduceMotion.matches ? 0 : 1350);
+      }, 3000);
+    }
+    button.addEventListener('click', () => { clearTimeout(revealMessage); setMessage(bubble.hidden); });
+    close.addEventListener('click', () => { setMessage(false); button.focus({preventScroll: true}); });
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !bubble.hidden) close.click();
+    });
+    window.addEventListener('resize', align);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, {once:true});
+    return;
+  }
   const selector = 'figure.rounded-xl, #services a.rounded-xl, #portfolio article, #pricing .rounded-xl, #estimator .rounded-xl, article.rounded-xl, section .rounded-xl';
   const candidates = [...main.querySelectorAll(selector)].filter(node => !node.closest('form, #contact, #estimator'));
   const roofs = candidates.filter(node => !candidates.some(other => other !== node && other.contains(node)));
@@ -129,7 +159,6 @@
     const roofClear = y - scrollY - artHeight >= Math.max(0, headerBottom) + 4;
     root.style.visibility = roofClear ? '' : 'hidden';
     showBubble(show && roofClear && (focused || y < scrollY + innerHeight));
-    if (articlePage && roofClear && y < scrollY + innerHeight) root.classList.add('grandpa-revealed');
     raf = requestAnimationFrame(draw);
   }
   character.addEventListener('click', () => {
@@ -160,9 +189,8 @@
     cancelAnimationFrame(raf); last = undefined;
     if (!document.hidden) raf = requestAnimationFrame(draw);
   });
-  if (motion.matches || articlePage) park();
-  if (articlePage) root.classList.add('grandpa-article');
+  if (motion.matches) park();
   root.hidden = false; measure();
-  box = articleCover || roofs.find(node => node.getBoundingClientRect().top >= Math.max(0, headerBottom) + artHeight + 4) || box;
+  box = roofs.find(node => node.getBoundingClientRect().top >= Math.max(0, headerBottom) + artHeight + 4) || box;
   raf = requestAnimationFrame(draw);
 })();

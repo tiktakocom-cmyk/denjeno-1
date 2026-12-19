@@ -30,7 +30,17 @@
   transform: translateY(var(--grandpa-bob, 0px)) rotate(var(--grandpa-lean, 0deg)) scaleX(var(--grandpa-facing, 1));
 }
 
-/* The article mascot gently appears once at the cover, with its greeting open. */
-#yalda-grandpa.grandpa-article { opacity: 0; transition: opacity 1.25s ease-out; }
-#yalda-grandpa.grandpa-article.grandpa-revealed { opacity: 1; }
-@media(prefers-reduced-motion:reduce) { #yalda-grandpa.grandpa-article { transition: none; } }
+/* Article-only entrance: peek around the left edge, then reveal the greeting. */
+#yalda-grandpa.grandpa-article { position: fixed; left: 12px; top: var(--grandpa-article-top, 132px); }
+.grandpa-article .grandpa-character {
+  bottom: auto; top: 0; left: 0; height: 88px; transform: none;
+  animation: grandpa-article-peek 1.35s ease-out both;
+}
+.grandpa-article .grandpa-bubble { left: 58px; top: 3px; animation: grandpa-article-greeting .35s ease-out both; }
+.grandpa-article .grandpa-bubble::after { left: -6px; top: 35px; border-bottom: 1px solid #a97a42; border-left: 1px solid #a97a42; }
+@keyframes grandpa-article-peek {
+  0% { transform: translateX(-100%) rotate(8deg); opacity: 0; clip-path: inset(0 0 68% 0); }
+  34%,55% { transform: translateX(-23%) rotate(8deg); opacity: 1; clip-path: inset(0 0 68% 0); }
+  100% { transform: none; opacity: 1; clip-path: inset(0); }
+}
+@keyframes grandpa-article-greeting { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
