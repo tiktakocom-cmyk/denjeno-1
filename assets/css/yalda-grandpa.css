@@ -30,16 +30,7 @@
   transform: translateY(var(--grandpa-bob, 0px)) rotate(var(--grandpa-lean, 0deg)) scaleX(var(--grandpa-facing, 1));
 }
 
-/* The article greeting is in flow, outside the reading column and cards. */
-#yalda-grandpa.grandpa-article {
-  position: static;
-  display: flex;
-  align-items: flex-end;
-  gap: .9rem;
-  width: min(100% - 2rem, 72rem);
-  height: auto;
-  margin: 1.5rem auto 0;
-}
-.grandpa-article .grandpa-character { position: relative; left: auto; flex: none; transform: none; height: 88px; }
-.grandpa-article .grandpa-bubble { position: relative; width: min(232px, 100% - 4.5rem); }
-.grandpa-article .grandpa-bubble::after { right: -6px; border-top: 1px solid #a97a42; border-right: 1px solid #a97a42; }
+/* The article mascot gently appears once at the cover, with its greeting open. */
+#yalda-grandpa.grandpa-article { opacity: 0; transition: opacity 1.25s ease-out; }
+#yalda-grandpa.grandpa-article.grandpa-revealed { opacity: 1; }
+@media(prefers-reduced-motion:reduce) { #yalda-grandpa.grandpa-article { transition: none; } }
