@@ -25,3 +25,7 @@
 /* Leave room above the first roof without letting the character cover the sticky header. */
 @media(min-width:1024px) { .home-yalda-hero { padding-top:7.5rem; } }
 @media(min-width:1024px) { .services-yalda-hero { padding-top:7.5rem; } }
+.grandpa-frame {
+  transform-origin: center bottom;
+  transform: translateY(var(--grandpa-bob, 0px)) rotate(var(--grandpa-lean, 0deg)) scaleX(var(--grandpa-facing, 1));
+}

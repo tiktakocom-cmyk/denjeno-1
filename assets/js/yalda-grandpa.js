@@ -18,7 +18,7 @@
   const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`${name}.webp`, frame.src).href);
   sprites.forEach(src => { const image = new Image(); image.src = src; });
   let box = roofs[0], target, phase = 'peek', elapsed = 0, last, x = 0, y = 0;
-  let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination;
+  let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination, landingSide;
   let headerBottom = 0, artWidth = 48, artHeight = 88, bubbleWidth = 220, bubbleHeight = 145;
   const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
   const smooth = t => t * t * (3 - 2 * t);
@@ -37,7 +37,7 @@
     return roofs.filter(node => {
       const rect = node.getBoundingClientRect();
       return node !== box && rect.top >= Math.max(0, headerBottom) + artHeight && rect.top <= innerHeight - 20 && rect.width >= artWidth;
-    }).map(node => ({ node, point: location(node, -side) }))
+    }).flatMap(node => [-1, 1].map(entry => ({ node, entry, point: location(node, entry) })))
       .sort((a, b) => Math.hypot(a.point.x - x, a.point.y - y) - Math.hypot(b.point.x - x, b.point.y - y))[0];
   }
   function state(next) { phase = next; elapsed = 0; }
@@ -65,7 +65,7 @@
     if (show) positionBubble();
   }
   function park() {
-    if (phase === 'jump' && target) { box = target; side = -side; }
+    if (phase === 'jump' && target) { box = target; side = landingSide; }
     if (phase === 'walk' && elapsed > 0) {
       const near = location(box, side);
       const far = location(box, -side);
@@ -79,36 +79,50 @@
     if (!hovered && !focused && now >= offerUntil) elapsed += Math.min(now - (last ?? now), 50);
     last = now;
     const edge = location(box, side), far = location(box, -side);
-    let show = false;
+    let show = false, lean = 0, bob = 0, facing = 1;
     if (phase === 'peek') {
-      const t = smooth(clamp((elapsed - 1150) / 700, 0, 1));
-      const cover = .70 * (1 - t);
-      x = edge.x + Math.sin(elapsed / 260) * 3 * (1 - t); y = edge.y + artHeight * cover;
+      const rise = smooth(clamp(elapsed / 600, 0, 1));
+      const climb = smooth(clamp((elapsed - 1400) / 850, 0, 1));
+      const cover = (.98 - .28 * rise) * (1 - climb);
+      x = edge.x; y = edge.y + artHeight * cover;
+      lean = elapsed >= 600 && elapsed < 1400 ? Math.sin((elapsed - 600) / 800 * Math.PI * 2) * 4 : 0;
       root.style.setProperty('--grandpa-clip', `${cover * 100}%`);
       pose('peek');
-      if (elapsed >= 1850) state('walk');
+      if (elapsed >= 2250) state('walk');
     } else if (phase === 'walk') {
       const duration = clamp(Math.abs(far.x - edge.x) * 22, 1700, 6200);
       const t = clamp(elapsed / duration, 0, 1);
-      x = edge.x + (far.x - edge.x) * t; y = edge.y;
-      pose(hovered || focused ? 'rest' : 'walk', hovered || focused ? 0 : 1 + Math.floor(elapsed / 300) % 2);
+      const stride = elapsed / 275;
+      const frames = [1, 0, 2, 0];
+      x = edge.x + (far.x - edge.x) * smooth(t); y = edge.y;
+      facing = side;
+      lean = -side * Math.sin(Math.PI * t) * 2;
+      bob = -Math.sin(Math.PI * t) * Math.abs(Math.sin(Math.PI * stride / 2)) * 2;
+      pose('walk', frames[Math.floor(stride) % frames.length]);
       if (t >= 1) { side = -side; state('rest'); }
     } else if (phase === 'jump') {
       const t = clamp(elapsed / 1150, 0, 1);
-      x = origin.x + (destination.x - origin.x) * t;
-      y = origin.y + (destination.y - origin.y) * t - Math.sin(Math.PI * t) * 78;
-      pose('jump');
-      if (t >= 1) { box = target; side = -side; visited++; state('walk'); }
+      const dx = destination.x - origin.x, dy = destination.y - origin.y;
+      const peak = clamp(44 + Math.abs(dx) * .08 + Math.abs(dy) * .14, 54, 106);
+      x = origin.x + dx * smooth(t);
+      y = origin.y + dy * t - 4 * peak * t * (1 - t);
+      facing = dx > 0 ? -1 : 1;
+      lean = -facing * Math.sin(Math.PI * t) * 4;
+      pose('jump', t < .75 ? 1 : 0);
+      if (t >= 1) { box = target; side = landingSide; visited++; state('walk'); }
     } else {
       x = edge.x; y = edge.y;
       pose(quiet || (settled && now >= offerUntil) ? 'idle' : now < offerUntil ? 'offer' : 'rest', !quiet && now < offerUntil ? 3 : 0);
       show = !dismissed && !quiet;
       if (!settled && !motion.matches && !focused && !hovered && now >= offerUntil && elapsed >= 8500) {
         const next = visited < 2 ? choose() : null;
-        if (next) { origin = {x, y}; destination = next.point; target = next.node; state('jump'); }
+        if (next) { origin = {x, y}; destination = next.point; target = next.node; landingSide = next.entry; state('jump'); }
         else if (visited >= 2 || elapsed >= 12500) park();
       }
     }
+    frame.style.setProperty('--grandpa-facing', facing);
+    frame.style.setProperty('--grandpa-lean', `${lean}deg`);
+    frame.style.setProperty('--grandpa-bob', `${bob}px`);
     root.style.transform = `translate3d(${x}px,${y}px,0)`;
     const roofClear = y - scrollY - artHeight >= Math.max(0, headerBottom) + 4;
     root.style.visibility = roofClear ? '' : 'hidden';
@@ -117,7 +131,7 @@
   }
   character.addEventListener('click', () => {
     if (quiet) return;
-    if (phase === 'jump' && target) { box = target; side = -side; }
+    if (phase === 'jump' && target) { box = target; side = landingSide; }
     state('rest'); dismissed = false; message = (message + 1) % messages.length;
     copy.textContent = messages[message]; offerUntil = performance.now() + 1750;
   });
@@ -129,7 +143,7 @@
   window.addEventListener('resize', () => {
     measure();
     if (!bubble.hidden) { bubbleWidth = bubble.offsetWidth; bubbleHeight = bubble.offsetHeight; }
-    if (phase === 'jump') { box = target; side = -side; state('rest'); }
+    if (phase === 'jump') { box = target; side = landingSide; state('rest'); }
   });
   function updateQuiet() {
     const next = !!document.activeElement?.closest(quietZones);
