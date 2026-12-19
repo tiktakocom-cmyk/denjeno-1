@@ -24,3 +24,4 @@
 @media(prefers-reduced-motion:reduce) { #yalda-grandpa * { animation:none!important; } }
 /* Leave room above the first roof without letting the character cover the sticky header. */
 @media(min-width:1024px) { .home-yalda-hero { padding-top:7.5rem; } }
+@media(min-width:1024px) { .services-yalda-hero { padding-top:7.5rem; } }
