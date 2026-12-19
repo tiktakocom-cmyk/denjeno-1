@@ -110,7 +110,9 @@
       }
     }
     root.style.transform = `translate3d(${x}px,${y}px,0)`;
-    showBubble(show && (focused || y > scrollY + headerBottom && y < scrollY + innerHeight));
+    const roofClear = y - scrollY - artHeight >= Math.max(0, headerBottom) + 4;
+    root.style.visibility = roofClear ? '' : 'hidden';
+    showBubble(show && roofClear && (focused || y < scrollY + innerHeight));
     raf = requestAnimationFrame(draw);
   }
   character.addEventListener('click', () => {
@@ -142,5 +144,7 @@
     if (!document.hidden) raf = requestAnimationFrame(draw);
   });
   if (motion.matches) park();
-  root.hidden = false; measure(); raf = requestAnimationFrame(draw);
+  root.hidden = false; measure();
+  box = roofs.find(node => node.getBoundingClientRect().top >= Math.max(0, headerBottom) + artHeight + 4) || box;
+  raf = requestAnimationFrame(draw);
 })();
