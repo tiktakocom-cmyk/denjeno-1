@@ -518,13 +518,12 @@
     if (!estMat || !estMeters || !estTier || !estResult) return;
 
     function updateEstimator() {
-      var rate = Number(estMat.value || 15);
+      // Material and hardware selections describe the inquiry; no itemized rates are published.
       var m = Number(estMeters.value || 8);
-      var mult = Number(estTier.value || 1);
-      var low = Math.round(rate * m * mult);
-      var high = Math.round(low * 1.18);
+      var low = m * 45;
+      var high = m * 60;
 
-      if (estMetersVal) estMetersVal.textContent = toFa(m) + ' متر';
+      if (estMetersVal) estMetersVal.textContent = toFa(m) + ' متر طول';
       var rangeText = toFa(low) + ' تا ' + toFa(high);
       if (estAmount) estAmount.textContent = rangeText;
       else estResult.textContent = rangeText + ' میلیون تومان';
@@ -534,9 +533,9 @@
         var tierLabel = estTier.options[estTier.selectedIndex].text;
         var msg = 'سلام، از برآوردگر سایت دنج نو پیام می‌دهم:\n' +
           'متریال: ' + matLabel + '\n' +
-          'متراژ تقریبی: ' + m + ' متر\n' +
+          'متراژ تقریبی: ' + m + ' متر طول\n' +
           'سطح یراق و صفحه: ' + tierLabel + '\n' +
-          'بازه برآورد: ' + low + ' تا ' + high + ' میلیون تومان';
+          'بازه برآورد اولیه: ' + low + ' تا ' + high + ' میلیون تومان';
         estWaLink.href = 'https://wa.me/989224011362?text=' + encodeURIComponent(msg);
       }
     }
