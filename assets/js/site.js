@@ -520,8 +520,8 @@
     function updateEstimator() {
       // Material and hardware selections describe the inquiry; no itemized rates are published.
       var m = Number(estMeters.value || 8);
-      var low = m * 45;
-      var high = m * 60;
+      var low = m * Number(estMeters.dataset.rateMin);
+      var high = m * Number(estMeters.dataset.rateMax);
 
       if (estMetersVal) estMetersVal.textContent = toFa(m) + ' متر طول';
       var rangeText = toFa(low) + ' تا ' + toFa(high);

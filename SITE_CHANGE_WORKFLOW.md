@@ -1,0 +1,17 @@
+# Site change consistency
+
+## Cabinet pricing
+
+`data/cabinet-pricing.json` is the source of truth for the estimate range in **million toman per linear meter**, not an offer or quote. Update `minimum` and `maximum` there, then run:
+
+```sh
+python3 scripts/sync-site-data.py --write
+python3 scripts/sync-site-data.py --check
+python3 tests/site-data-sync.py
+```
+
+Review and commit the source and all generated changes in one PR. The synchronizer rewrites only the explicitly registered price fields: visible ranges and worked examples, initial HTML and slider rate attributes, homepage JSON-LD and WhatsApp fallback, and `llms-full.txt`. Both browser estimators read the generated slider rates. Do not edit individual ranges directly. If a content redesign moves or adds a price field, update the registry in `scripts/sync-site-data.py` in that PR; a missing or ambiguous registered field fails the check rather than being silently skipped.
+
+The **Site consistency / site-consistency** workflow runs on every PR and on pushes to `main`. It never edits the checkout or deploys. The existing **Site layout / browser** workflow tests both calculators, no-JavaScript output, range endpoints and the generated WhatsApp message without sending it. An admin should require `site-consistency` and retain `browser` as required checks in the `main` ruleset so a failing check cannot be bypassed during routine merges.
+
+Add other shared data (contact details, Neshan, ratings, payment/warranty) as separate validated contracts after confirming the canonical value and intended exceptions. Do not bulk-replace incidental numbers or copy unrelated settings across pages.

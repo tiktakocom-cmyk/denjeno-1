@@ -2,6 +2,10 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
+const { minimum, maximum } = require('../data/cabinet-pricing.json');
+const expected = (m, format = String) => `${format(m * minimum)} تا ${format(m * maximum)} میلیون تومان`;
+const fa = (n) => new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(n);
+const faGrouped = new Intl.NumberFormat('fa-IR').format;
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -12,9 +16,24 @@ const { chromium } = require('playwright');
     const noScript = await browser.newPage({ javaScriptEnabled: false });
     await noScript.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
     await noScript.goto(pathToFileURL(path.resolve('index.html')).href);
-    assert.match(await noScript.locator('#est-result').textContent(), /۳۶۰ تا ۴۸۰ میلیون تومان/);
+    assert.match(await noScript.locator('#est-result').textContent(), new RegExp(expected(8, fa)));
     assert.equal(await noScript.locator('#est-meters').inputValue(), '8');
+    const cabinetUrl = pathToFileURL(path.resolve('cabinet-price/index.html')).href;
+    assert.match(new URL(await noScript.locator('#est-wa-link').getAttribute('href')).searchParams.get('text'), new RegExp(expected(8)));
+    await noScript.goto(cabinetUrl);
+    assert.equal(await noScript.locator('#est-range').textContent(), expected(8, faGrouped));
     await noScript.close();
+    const cabinet = await browser.newPage();
+    await cabinet.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+    await cabinet.goto(cabinetUrl);
+    for (const width of [390, 1440]) {
+      await cabinet.setViewportSize({ width, height: 900 });
+      for (const meters of [3, 8, 20]) {
+        await cabinet.locator('#est-meters').fill(String(meters));
+        assert.equal(await cabinet.locator('#est-range').textContent(), expected(meters, faGrouped));
+      }
+    }
+    await cabinet.close();
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const id of ['est-material', 'est-tier']) {
@@ -33,12 +52,12 @@ const { chromium } = require('playwright');
     }
     const result = page.locator('#est-result');
     const message = async () => new URL(await page.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
-    assert.match(await result.textContent(), /۳۶۰ تا ۴۸۰ میلیون تومان/);
-    assert.match(await message(), /360 تا 480 میلیون تومان/);
+    assert.match(await result.textContent(), new RegExp(expected(8, fa)));
+    assert.match(await message(), new RegExp(expected(8)));
     await page.locator('#est-meters').fill('10');
-    assert.match(await result.textContent(), /۴۵۰ تا ۶۰۰ میلیون تومان/);
+    assert.match(await result.textContent(), new RegExp(expected(10, fa)));
     assert.match(await message(), /متراژ تقریبی: 10 متر/);
-    assert.match(await message(), /450 تا 600 میلیون تومان/);
+    assert.match(await message(), new RegExp(expected(10)));
     const range = page.locator('#est-meters');
     await range.press('ArrowLeft');
     assert.equal(await range.inputValue(), '11');
@@ -50,10 +69,10 @@ const { chromium } = require('playwright');
       const box = await range.boundingBox();
       await range.click({ position: { x: box.width - 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '3', `Minimum must be on the right at ${width}px`);
-      assert.match(await message(), /135 تا 180 میلیون تومان/);
+      assert.match(await message(), new RegExp(expected(3)));
       await range.click({ position: { x: 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '20', `Maximum must be on the left at ${width}px`);
-      assert.match(await message(), /900 تا 1200 میلیون تومان/);
+      assert.match(await message(), new RegExp(expected(20)));
     }
     const resultBox = result.locator('..');
     const material = page.locator('#est-material');
@@ -72,7 +91,7 @@ const { chromium } = require('playwright');
           await material.selectOption({ index: materialIndex });
           for (const tierIndex of [0, 1]) {
             await tier.selectOption({ index: tierIndex });
-            assert.match(await message(), new RegExp(`${Number(amount) * 45} تا ${Number(amount) * 60} میلیون تومان`));
+            assert.match(await message(), new RegExp(expected(Number(amount))));
             assert.deepEqual(await size(), initial, `Result box resized at ${width}px and ${amount}m`);
           }
         }

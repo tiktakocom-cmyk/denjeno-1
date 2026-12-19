@@ -387,7 +387,7 @@
 <label class="font-label text-label-lg text-light-on-surface" for="est-meters">متراژ تقریبی (متر طول)</label>
 <span class="font-title text-title-md text-light-primary tabular-nums" id="est-meters-val">۸ متر طول</span>
 </div>
-<input class="w-full accent-light-primary cursor-pointer" dir="rtl" id="est-meters" max="20" min="3" step="1" type="range" value="8"/>
+<input class="w-full accent-light-primary cursor-pointer" dir="rtl" id="est-meters" data-rate-min="45" data-rate-max="60" max="20" min="3" step="1" type="range" value="8"/>
 <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
 <span>۳ متر</span>
 <span>۱۰ متر</span>
@@ -432,7 +432,7 @@
 <!-- 10-Option Simultaneous Comparison -->
 
 <p class="font-label text-label-sm text-light-on-surface-variant">
-                  عدد نمایش‌داده‌شده، مقایسهٔ پایه بر اساس نرخ عمومی است. برای برآورد اختصاصی، عکس فضا و ابعاد تقریبی را ارسال کنید.
+                  این عدد برآورد اولیهٔ دنج نو بر اساس متر طول است، نه پیش‌فاکتور. برای بررسی پروژه، عکس فضا و ابعاد تقریبی را ارسال کنید.
                 </p>
 </div>
 </section>
@@ -880,7 +880,7 @@
     (function () {
       const meter=document.getElementById('est-meters');
       const fmt=new Intl.NumberFormat('fa-IR');
-      function render(){const n=Number(meter.value);document.getElementById('est-meters-val').textContent=fmt.format(n)+' متر طول';document.getElementById('est-range').textContent=fmt.format(n*45)+' تا '+fmt.format(n*60)+' میلیون تومان';document.getElementById('est-summary').textContent=fmt.format(n)+' متر طول؛ برآورد اولیه، نه پیش‌فاکتور';}
+      function render(){const n=Number(meter.value);document.getElementById('est-meters-val').textContent=fmt.format(n)+' متر طول';document.getElementById('est-range').textContent=fmt.format(n*Number(meter.dataset.rateMin))+' تا '+fmt.format(n*Number(meter.dataset.rateMax))+' میلیون تومان';document.getElementById('est-summary').textContent=fmt.format(n)+' متر طول؛ برآورد اولیه، نه پیش‌فاکتور';}
       meter.addEventListener('input',render);render();
     })();</script>
   <div id="yalda-grandpa" hidden data-pose="idle" data-stage-assets>
