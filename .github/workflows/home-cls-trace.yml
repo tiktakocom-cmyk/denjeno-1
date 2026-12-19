@@ -1,0 +1,38 @@
+name: Homepage CLS trace
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/home-cls-trace.yml
+      - tests/home-cls-trace.cjs
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.61.1
+      - run: npx playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          node tests/home-cls-trace.cjs | tee home-cls-trace.jsonl
+          node - home-cls-trace.jsonl <<'JS'
+          const fs = require('node:fs');
+          for (const line of fs.readFileSync(process.argv[2], 'utf8').trim().split('\n')) {
+            const r = JSON.parse(line);
+            const biggest = r.shifts.sort((a, b) => b.value - a.value)[0];
+            const sources = biggest?.sources.map(s => `${s.tag} ${Math.round(s.from.y)}→${Math.round(s.to.y)}`).join(', ') || 'none';
+            const geometry = r.geometry.map(({time, ...boxes}) => `${time}ms: ${Object.entries(boxes).map(([k,v]) => `${k}=${v?.join('/')}`).join(' ')}`).join('; ');
+            console.log(`::notice title=Mobile ${r.width}px::${r.versionedCSS}; CLS ${r.cls.toFixed(4)}; LCP ${Math.round(r.lcp.at(-1)?.time)}ms; largest shift: ${sources}; ${geometry}`);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-cls-trace
+          path: home-cls-trace.jsonl
