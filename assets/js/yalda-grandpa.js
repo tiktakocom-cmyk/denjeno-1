@@ -48,6 +48,10 @@
   const welcome = copy.textContent;
   const messages = [welcome, 'یلدات مبارک بابا! یه انار مهمون من؛ برای طراحی آشپزخونه‌ات هم روی دنج نو حساب کن.', 'خونه‌تون گرم و دلتون شاد! اگه برای کابینت ایده می‌خوای، بیا با هم گپ بزنیم.'];
   const sprites = ['idle', 'walk-1', 'walk-2', 'offer'].map(name => new URL(`${name}.webp`, frame.src).href);
+  const mobileSource = root.querySelector('[data-grandpa-mobile]');
+  const mobileMedia = mobileSource && matchMedia(mobileSource.media);
+  const mobileSprites = mobileSource && sprites.map(src => new URL('mobile/' + src.split('/').pop(), src).href);
+  const activeSprites = () => mobileMedia?.matches ? mobileSprites : sprites;
   const stageAssets = root.hasAttribute('data-stage-assets');
   const warm = src => {
     const image = new Image();
@@ -63,7 +67,7 @@
       image.fetchPriority = 'low';
       image.src = image.dataset.src;
     });
-    if (!motion.matches) sprites.slice(1, 3).forEach(warm);
+    if (!motion.matches) activeSprites().slice(1, 3).forEach(warm);
   }
   let box = roofs[0], target, phase = 'peek', elapsed = 0, last, x = 0, y = 0;
   let side = 1, dismissed = false, hovered = false, message = 0, offerUntil = 0, origin, destination, landingSide;
@@ -91,6 +95,7 @@
   function state(next) { phase = next; elapsed = 0; }
   function pose(name, sprite = 0) {
     if (root.dataset.pose !== name) root.dataset.pose = name;
+    if (mobileSource && mobileSource.srcset !== mobileSprites[sprite]) mobileSource.srcset = mobileSprites[sprite];
     if (frame.src !== sprites[sprite]) frame.src = sprites[sprite];
   }
   function positionBubble() {
