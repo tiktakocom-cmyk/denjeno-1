@@ -1,7 +1,8 @@
 (() => {
   // Collect production telemetry only, not visits on local or review deployments.
   if (!['www.denjeno.com', 'denjeno.com'].includes(location.hostname)) return;
-  const clarityId = document.currentScript.dataset.clarity;
+  const {clarity: clarityId, delayAfterLoad} = document.currentScript.dataset;
+  const delay = Number(delayAfterLoad) || 0;
   const layer = window.dataLayer = window.dataLayer || [];
   if (clarityId) {
     window.clarity = window.clarity || function () {
@@ -23,6 +24,10 @@
     if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2000 });
     else window.setTimeout(start, 0);
   };
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, { once: true });
+  const afterLoad = () => {
+    if (delay > 0) window.setTimeout(schedule, delay);
+    else schedule();
+  };
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
 })();
