@@ -980,14 +980,15 @@
   </div>
 
   <script src="../assets/js/site.js?v=10" defer></script>
-  <details class="winter-grandpa">
-    <summary aria-label="پیام زمستانی پدربزرگ دنج نو">
-      <img src="../images/winter-grandpa-transparent.webp" alt="" width="192" height="286" loading="lazy" decoding="async" fetchpriority="low">
-    </summary>
-    <div class="winter-grandpa-message">
-      <p>زمستان از راه اومده و تا شب عید چیزی نمونده.</p>
-      <p>آشپزخونه‌تو با دنج نو، نو کن!</p>
-      <a href="../index.html#contact">مشاوره رایگان</a>
+  <div id="winter-grandpa" hidden data-pose="idle">
+    <button class="grandpa-character" type="button" aria-label="پیام زمستانی پدربزرگ دنج نو" aria-controls="grandpa-message" aria-expanded="false">
+      <img class="grandpa-frame" src="../images/winter-grandpa-transparent.webp" alt="" width="192" height="286" decoding="async" fetchpriority="low">
+    </button>
+    <div class="grandpa-bubble" id="grandpa-message" hidden>
+      <button class="grandpa-close" type="button" aria-label="بستن پیام پدربزرگ">×</button>
+      <p class="grandpa-copy">زمستان از راه اومده و تا شب عید چیزی نمونده.<br>آشپزخونه‌تو با دنج نو، نو کن!</p>
+      <a class="grandpa-cta" href="../index.html#contact">مشاوره رایگان</a>
     </div>
-  </details>
+  </div>
+  <script src="../assets/js/winter-grandpa.js" defer></script>
 </body></html>
