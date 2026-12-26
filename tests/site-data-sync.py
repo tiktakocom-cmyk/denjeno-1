@@ -9,7 +9,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 paths = ['data/cabinet-pricing.json', 'scripts/sync-site-data.py',
-         'index.html', 'cabinet-price/index.html', 'llms-full.txt']
+         'index.html', 'cabinet-price/index.html', 'llms-full.txt', 'llms.txt']
 with tempfile.TemporaryDirectory() as directory:
     temp = Path(directory)
     for file in paths:
@@ -37,6 +37,19 @@ with tempfile.TemporaryDirectory() as directory:
     written = run('--write')
     assert written.returncode == 0, written.stderr
     assert homepage.read_text() == original
+
+    summary = temp / 'llms.txt'
+    original_summary = summary.read_text()
+    estimate = f'{rates["minimum"]} تا {rates["maximum"]} میلیون تومان'.translate(fa)
+    changed_summary = original_summary.replace(estimate, '۱۴ تا ۲۴ میلیون تومان', 1)
+    assert changed_summary != original_summary
+    summary.write_text(changed_summary)
+    failed = run('--check')
+    assert failed.returncode == 1 and 'llms.txt:' in failed.stderr
+    assert summary.read_text() == changed_summary
+    written = run('--write')
+    assert written.returncode == 0, written.stderr
+    assert summary.read_text() == original_summary
 
     rates['maximum'] += 1
     data_file.write_text(json.dumps(rates))

@@ -20,3 +20,4 @@ jobs:
       - run: node tests/services-layout.cjs
       - run: node tests/home-estimator.cjs
       - run: node tests/contact-forms.cjs
+      - run: node tests/home-ui.cjs
