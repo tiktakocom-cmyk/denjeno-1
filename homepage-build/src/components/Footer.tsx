@@ -1,6 +1,6 @@
-import { ADDRESS, CHANNELS, EMAIL, HOURS_SHORT, MAP_URL, PHONE } from "../content/contact";
+import { ADDRESS, CHANNELS, EMAIL, HOURS_SHORT, PHONE } from "../content/contact";
 import { BRAND, FOOTER, QUESTIONS } from "../content/site";
-import { ArrowLeft, ArrowUp, Bale, LogoMark, Mail, MapPin, Phone, Telegram, WhatsApp } from "./Icons";
+import { ArrowLeft, ArrowUp, Bale, LogoMark, Mail, Phone, Telegram, WhatsApp } from "./Icons";
 import { SiteLink } from "./ui";
 
 const footerLink =
@@ -36,15 +36,6 @@ export function Footer() {
                     className="grid size-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
                   >
                     {item.icon}
-                  </SiteLink>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-4">
-              {FOOTER.google.map((item) => (
-                <li key={item.label}>
-                  <SiteLink href={item.href} className={footerLink}>
-                    {item.label}
                   </SiteLink>
                 </li>
               ))}
@@ -85,10 +76,6 @@ export function Footer() {
                 {FOOTER.cta}
                 <ArrowLeft className="size-[1.125rem]" />
               </a>
-              <SiteLink href={MAP_URL} className="link-arrow min-h-11">
-                <MapPin className="size-4" />
-                {FOOTER.map}
-              </SiteLink>
             </div>
           </div>
         </div>
@@ -117,7 +104,6 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <div className="homepage-preserved-badges shell flex flex-wrap gap-3 pb-6" dangerouslySetInnerHTML={{ __html: "<a href=\"https://www.google.com/preferences/favorites?q=denjeno.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:opacity-95 transition-opacity w-fit\"><svg class=\"w-4 h-4 shrink-0\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#4285F4\" d=\"M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z\"></path><path fill=\"#34A853\" d=\"M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z\"></path><path fill=\"#FBBC05\" d=\"M5.3 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.3C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l4-3.1z\"></path><path fill=\"#EA4335\" d=\"M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z\"></path></svg><span class=\"font-label text-label-sm font-semibold\">منبع برگزیده در گوگل</span><span class=\"px-2 py-0.5 rounded-full bg-light-surface-container-low font-mono text-label-sm text-light-secondary\" dir=\"ltr\">Favorites</span></a><a href=\"https://news.google.com/search?q=site%3Adenjeno.com&hl=en-US&gl=US&ceid=US%3Aen\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:opacity-95 transition-opacity w-fit\"><img src=\"images/google-news.svg\" alt=\"\" width=\"20\" height=\"20\" class=\"w-5 h-5 shrink-0\"><span class=\"font-label text-label-sm font-semibold\">دنج نو در Google News</span></a><a href=\"https://nshn.ir/157bvSaENxFTc8\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex w-fit items-center gap-2 rounded-full border border-light-on-primary/25 bg-light-on-primary/10 px-gutter-md py-2 font-label text-label-lg text-light-on-primary hover:bg-light-on-primary/20 transition-colors\">\n                <img src=\"images/neshan-icon.png\" alt=\"\" width=\"24\" height=\"24\" loading=\"lazy\" decoding=\"async\" class=\"h-6 w-6 shrink-0 rounded-full bg-white object-contain\">\n                <span>مسیریابی در نشان</span>\n              </a>" }} />
     </footer>
   );
 }

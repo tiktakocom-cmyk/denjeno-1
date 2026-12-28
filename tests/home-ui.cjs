@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
         name: new URL(img.currentSrc).pathname.split('/').pop(), loading: img.loading, loaded: img.complete && img.naturalWidth > 0,
       })));
       assert.equal(images.length, 4);
-      for (const [i, name] of ['home-kitchen-neoclassic', 'wardrobe-shelves', 'modern-kitchen-project', 'iran-gallery-amt-display'].entries()) {
+      for (const [i, name] of ['home-kitchen-neoclassic', 'modern-kitchen-project', 'wardrobe-shelves', 'iran-gallery-amt-display'].entries()) {
         assert.ok(images[i].name.startsWith(name) && images[i].loaded && images[i].loading === 'eager');
       }
       assert.equal(await hero.locator('figure:first-of-type').first().evaluate(figure => {
@@ -23,6 +23,9 @@ const { chromium } = require('playwright');
         return getComputedStyle(image).objectPosition === '100% 100%' &&
           figure.querySelector('figcaption').getBoundingClientRect().top >= image.getBoundingClientRect().bottom;
       }), true);
+      assert.equal(await page.locator('a[href^="https://nshn.ir/"]').count(), 1);
+      assert.equal(await page.locator('#contact a[href="https://nshn.ir/157bvSaENxFTc8"]').isVisible(), true);
+      assert.equal(await page.locator('a[href*="google.com/preferences/favorites"], a[href^="https://news.google.com/"]').count(), 0);
       const selects = await page.locator('#home-contact-form select').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).direction === 'rtl' && node.clientWidth > 0));
       assert.deepEqual(selects, [true, true]);
       assert.equal(await page.locator('#estimator input[type=radio]').count(), 6);
