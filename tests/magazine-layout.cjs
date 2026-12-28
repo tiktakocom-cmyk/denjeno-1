@@ -62,9 +62,9 @@ async function check() {
         };
       });
       assert(!layout.overflow, `Magazine archive overflows at ${width}px`);
-      assert.equal(layout.images, 20);
+      assert.equal(layout.images, 21);
       assert.deepEqual(layout.schemaOrder, layout.visibleOrder);
-      assert.deepEqual(layout.schemaPositions, Array.from({length: 16}, (_, i) => i + 1));
+      assert.deepEqual(layout.schemaPositions, Array.from({length: 17}, (_, i) => i + 1));
       await page.locator('.journal-tab[data-filter="materials"]').click();
       assert.equal(await page.locator('.journal-card:visible').count(), 4);
       await page.locator('.hot-tag[data-search-term="رنگ"]').click();
@@ -73,7 +73,7 @@ async function check() {
       await page.locator('#journal-search-input').fill('not-a-real-query-10');
       assert(await page.locator('#journal-empty').isVisible());
       await page.locator('#journal-reset-btn').click();
-      assert.equal(await page.locator('.journal-card:visible').count(), 16);
+      assert.equal(await page.locator('.journal-card:visible').count(), 17);
       if (width === 390) {
         await page.locator('#magazine-mobile-menu summary').click();
         await page.locator('#magazine-mobile-menu [data-topic="pricing"]').click();
@@ -135,6 +135,18 @@ async function check() {
             // Equivalent to an 8/4 split on the reference's 12-track, 32px-gap grid.
             assert(Math.abs(layout.bodyWidth - (layout.usableWidth * 2 / 3 - 32 / 3)) < 2, label);
           }
+        }
+        if (path.basename(path.dirname(file)) === 'cabinet-measurement-guide') {
+          assert.equal(await page.locator('#sec-7 table tbody tr').count(), 7, label);
+          assert.equal(await page.locator('#sec-7 a').first().getAttribute('href'), 'https://www.denjeno.com/#estimator', label);
+          assert.equal(await page.locator('#sec-7 a').last().getAttribute('href'), 'https://www.denjeno.com/cabinet-price/', label);
+          assert.equal(await page.locator('a[rel="author"]:not([aria-hidden])').textContent(), 'مهندس حامد بغیری', label);
+          for (const selector of ['img[src$="cabinet-measurement-cover.webp"]', '#sec-2 img', '#sec-3 img']) {
+            const image = page.locator(selector);
+            await image.evaluate(node => node.decode());
+            assert.equal(await image.count(), 1, label);
+          }
+          assert(await page.locator('.mag-contents nav a').evaluateAll(links => links.every(link => document.getElementById(link.hash.slice(1)))), label);
         }
         assert(layout.validOrder, `${label}: component CSS must follow site.css`);
         assert.deepEqual(layout.competingClasses, [], label);

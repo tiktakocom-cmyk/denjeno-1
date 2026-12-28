@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="343" viewBox="0 0 600 343" role="img" aria-labelledby="title desc">
+<title id="title">پلان آموزشی فرضی کابینت در امتداد دیوار خطی</title><desc id="desc">دیوار ۴٫۵ متر است. جای یخچال ۰٫۹ متر و پنجره ۱٫۲ متر است. کابینت زمینی ۳٫۶ و دیواری ۲٫۴ متر است.</desc>
+<rect width="600" height="343" rx="20" fill="#f7f3eb"/>
+<g font-family="Vazirmatn, Tahoma, sans-serif" font-size="23" text-anchor="middle" fill="#213b30">
+<text x="300" y="35" font-weight="700">پلان خطی · مثال فرضی</text>
+<text x="300" y="76">طول دیوار: ۴٫۵ متر</text>
+<path d="M66 98h468m-468-8v16m468-16v16" fill="none" stroke="#546b5d" stroke-width="2"/>
+<rect x="66" y="124" width="94" height="144" rx="5" fill="#ead9b8" stroke="#9b773c"/>
+<text x="113" y="186" font-size="20">جای یخچال</text><text x="113" y="220" font-size="21">۰٫۹ متر</text>
+<rect x="160" y="124" width="94" height="60" fill="#d7e7dd" stroke="#3a6a56"/>
+<rect x="254" y="124" width="124.8" height="60" fill="#e5eeee" stroke="#567779" stroke-dasharray="6 4"/>
+<rect x="378.8" y="124" width="155.2" height="60" fill="#d7e7dd" stroke="#3a6a56"/>
+<text x="316" y="151" font-size="21">پنجره</text><text x="316" y="176" font-size="19">۱٫۲ متر</text>
+<text x="347" y="214">مجموع دیواری: ۲٫۴ متر</text>
+<rect x="160" y="230" width="374" height="38" rx="4" fill="#3a6a56"/>
+<text x="347" y="257" fill="#fff">ردیف زمینی: ۳٫۶ متر</text>
+<text x="300" y="303" font-size="19">پنجره فقط از ردیف دیواری کم می‌شود</text>
+</g></svg>
