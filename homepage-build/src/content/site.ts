@@ -517,14 +517,6 @@ export const FOOTER = {
   ],
   contactTitle: "ارتباط و مشاوره",
   cta: "درخواست مشاوره رایگان",
-  map: "مسیریابی در نشان",
-  google: [
-    { label: "منبع برگزیده در گوگل", href: "https://www.google.com/preferences/favorites?q=denjeno.com" },
-    {
-      label: "دنج نو در Google News",
-      href: "https://news.google.com/search?q=site%3Adenjeno.com&hl=en-US&gl=US&ceid=US%3Aen",
-    },
-  ],
   copyright: "© ۱۴۰۵ دنج نو | ۱۸ سال تجربه طراحی و اجرا با ضمانت یک‌ساله و پیش‌فاکتور شفاف",
   imageRights: { label: "حقوق تصاویر", href: page("image-licenses/") },
   region: "تهران و کرج",
