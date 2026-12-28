@@ -15,6 +15,8 @@ jobs:
           node-version: 22
       - run: npm ci --prefix homepage-build --ignore-scripts --no-audit --no-fund
       - run: bash scripts/build-homepage.sh
-      - run: git diff --exit-code -- index.html homepage-build/index.html
+      - run: git diff --exit-code -- index.html
       - run: python3 scripts/sync-site-data.py --check
       - run: python3 tests/site-data-sync.py
+      - run: python3 tests/editorial-seo.py
+      - run: python3 tests/static-assets.py

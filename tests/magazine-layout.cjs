@@ -78,6 +78,8 @@ async function check() {
         await page.locator('#magazine-mobile-menu summary').click();
         await page.locator('#magazine-mobile-menu [data-topic="pricing"]').click();
         assert.equal(await page.locator('.journal-card:visible').count(), 2);
+        // The shared menu closes in a zero-delay callback after the topic click.
+        await page.waitForFunction(() => !document.querySelector('#magazine-mobile-menu').open);
         assert.equal(await page.locator('#magazine-mobile-menu').getAttribute('open'), null);
       }
       await page.unroute('**/*');

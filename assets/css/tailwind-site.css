@@ -1,0 +1,90 @@
+/* Source for assets/css/site.css. Custom base and component rules are intentional. */
+@font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/vazirmatn-arabic-wght-normal.woff2) format("woff2");unicode-range:u+06??,u+0750-077f,u+0870-088e,u+0890-0891,u+0897-08e1,u+0898-08e2,u+08e3-08ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc}
+@font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/vazirmatn-latin-ext-wght-normal.woff2) format("woff2");unicode-range:u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c0,u+2113,u+2c60-2c7f,u+a720-a7ff}
+@font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/vazirmatn-latin-wght-normal.woff2) format("woff2");unicode-range:u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
+@font-face{font-family:JetBrains Mono;font-style:normal;font-weight:100 800;font-display:swap;src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
+@font-face{font-family:Material Symbols Outlined;font-style:normal;font-weight:100 700;font-display:block;src:url(../fonts/material-symbols-outlined-static.woff2) format("woff2")}
+@font-face{font-family:Estedad;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/estedad-arabic-wght-normal.woff2) format("woff2");unicode-range:u+0600-06ff,u+0750-077f,u+0870-088e,u+0890-0891,u+0897-08e1,u+08e3-08ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc}
+@font-face{font-family:Estedad;font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/estedad-latin-wght-normal.woff2) format("woff2");unicode-range:u+0000-00ff,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
+
+@tailwind base;
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif}
+[hidden]{display:none!important}
+details summary::-webkit-details-marker,summary::-webkit-details-marker{display:none}
+details[open] .faq-chevron{transform:rotate(180deg)}
+.material-icons,.material-symbols-outlined,.material-symbols-rounded,.material-symbols-sharp{font-family:Material Symbols Outlined,sans-serif;font-weight:400;font-style:normal;line-height:1!important;letter-spacing:normal;text-transform:none;display:inline-block;width:1em;height:1em;box-sizing:content-box;overflow:hidden;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased;vertical-align:middle;font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24}
+
+@tailwind components;
+@tailwind utilities;
+
+/* Editorial internal links & clickable cards */
+a.inline-link{position:relative;z-index:2;color:#7d602e;font-weight:600;text-decoration-line:underline;text-decoration-color:rgba(125,96,46,.45);text-decoration-thickness:1.5px;text-underline-offset:.35em;text-decoration-skip-ink:auto;border-radius:.25rem;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease}
+a.inline-link:hover,a.inline-link:focus-visible{color:#60491f;background-color:rgba(125,96,46,.09);text-decoration-color:#60491f;outline:none}
+a.inline-link:focus-visible{box-shadow:0 0 0 2px rgba(125,96,46,.35)}
+a.inline-link-dark{position:relative;z-index:2;color:#c5a267;font-weight:600;text-decoration-line:underline;text-decoration-color:rgba(197,162,103,.55);text-decoration-thickness:1.5px;text-underline-offset:.35em;text-decoration-skip-ink:auto;border-radius:.25rem;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .18s ease,background-color .18s ease,text-decoration-color .18s ease}
+a.inline-link-dark:hover,a.inline-link-dark:focus-visible{color:#c8ddd3;background-color:rgba(197,162,103,.18);text-decoration-color:#c8ddd3;outline:none}
+a.inline-link-dark:focus-visible{box-shadow:0 0 0 2px rgba(255,184,108,.45)}
+a.inline-link-dark .material-symbols-outlined,a.inline-link .material-symbols-outlined{text-decoration:none;display:inline-block}
+.card-link-wrap{position:relative;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.card-link-wrap:hover{border-color:rgba(125,96,46,.55);box-shadow:0 10px 24px -12px rgba(30,58,47,.18);transform:translateY(-2px)}
+.card-stretched-link{color:inherit;transition:color .18s ease}
+.card-stretched-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card-link-wrap:hover .card-stretched-link,.card-stretched-link:focus-visible{color:#7d602e;outline:none}
+.card-stretched-link:focus-visible::after{box-shadow:inset 0 0 0 2px #7d602e}
+.card-link-cue{display:inline-flex;align-items:center;gap:.25rem;color:#7d602e;font-weight:600;transition:color .18s ease,transform .18s ease}
+.card-link-wrap:hover .card-link-cue{color:#60491f;transform:translateX(-3px)}
+@media (prefers-reduced-motion:reduce){.card-link-wrap:hover,.card-link-wrap:hover .card-link-cue{transform:none}}
+/* Testimonials, pricing tiers & online cabinet estimator */
+.testimonial-card{position:relative;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.testimonial-card:hover{border-color:#b5945b;box-shadow:0 12px 26px -14px rgba(30,58,47,.18);transform:translateY(-2px)}
+.testimonial-card::before{content:"\201D";position:absolute;top:.75rem;left:1.25rem;font-family:Georgia,serif;font-size:3.5rem;line-height:1;color:rgba(181,148,91,.22);pointer-events:none;user-select:none}
+.testimonial-stars{display:inline-flex;align-items:center;gap:2px;color:#a8874e}
+.testimonial-stars svg{width:18px;height:18px;fill:currentColor}
+.testimonial-avatar{width:44px;height:44px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0}
+.av-a{background-color:#e4ece7;color:#1e3a2f}
+.av-b{background-color:#f2eee6;color:#7d602e}
+.av-c{background-color:#f2eee6;color:#1f2421}
+.plan-card{position:relative;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.plan-card:hover{border-color:#b5945b;box-shadow:0 14px 28px -16px rgba(30,58,47,.18);transform:translateY(-2px)}
+.plan-card-featured{border-width:2px;border-color:#1e3a2f;box-shadow:0 20px 40px -20px rgba(30,58,47,.28)}
+.plan-card-featured:hover{border-color:#1e3a2f;box-shadow:0 24px 44px -18px rgba(30,58,47,.34)}
+.plan-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .75rem;border-radius:9999px;background-color:#1e3a2f;color:#fff;font-size:12px;line-height:16px;font-weight:600}
+.plan-icon{width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background-color:#f2eee6;color:#1e3a2f;flex-shrink:0}
+.plan-icon-featured{background-color:#1e3a2f;color:#fff}
+.plan-price-wrap{background-color:#faf7f2;border:1px solid #f2eee6;border-radius:10px;padding:.875rem 1rem}
+.plan-price-wrap-featured{background-color:#f2eee6;border-color:rgba(30,58,47,.18)}
+.plan-price-num{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:800;line-height:1.35;color:#1f2421;font-variant-numeric:tabular-nums}
+.plan-price-num-featured{color:#1e3a2f}
+.plan-check{width:20px;height:20px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;background-color:rgba(30,58,47,.1);color:#1e3a2f;flex-shrink:0;margin-top:2px}
+.plan-check-featured{background-color:rgba(125,96,46,.12);color:#7d602e}
+.plan-check svg{width:12px;height:12px}
+.plan-btn-outline{border:1px solid #1e3a2f;color:#1e3a2f;background-color:transparent;transition:background-color .18s ease,color .18s ease}
+.plan-btn-outline:hover,.plan-btn-outline:focus-visible{background-color:#1e3a2f;color:#fff}
+.plan-btn-featured{background-color:#1e3a2f;color:#fff;transition:background-color .18s ease}
+.plan-btn-featured:hover,.plan-btn-featured:focus-visible{background-color:#142820}
+.estimator-panel{background:linear-gradient(135deg,#1e3a2f 0%,#142820 100%);color:#fff}
+.estimator-result{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;color:#fff}
+.estimator-range{width:100%;height:8px;accent-color:#a8874e;cursor:pointer}
+.estimator-divider{padding-top:3rem;border-top:1px solid #ded4c3}
+@media (prefers-reduced-motion:reduce){.testimonial-card:hover,.plan-card:hover{transform:none}}
+/* Desktop magazine layout utilities: keep the category rail at the RTL inline-start. */
+@media (min-width:1024px){.lg\:col-span-9{grid-column:span 9/span 9}}
+/* Palette utilities used by the forest-green and matte-gold theme refresh. */
+.hover\:bg-light-primary-container:hover{--tw-bg-opacity:1;background-color:rgb(20 40 32/var(--tw-bg-opacity,1))}
+.hover\:text-light-on-secondary-container:hover{--tw-text-opacity:1;color:rgb(30 42 35/var(--tw-text-opacity,1))}
+/* Keep the Tailwind Forms chevron at inline-end for RTL single selects. */
+select:dir(rtl):not([multiple]):not([size]:not([size="1"])) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-position: left 16px center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  padding-inline: 18px 44px;
+  min-width: 0;
+}
+
+/* Preserve the exact legacy RGBA values used by the previous compiled build. */
+.bg-light-secondary-container\/20.bg-light-secondary-container\/20 { background-color: rgba(197, 162, 103, .2); }
+.border-light-outline-variant\/60.border-light-outline-variant\/60 { border-color: rgba(222, 212, 195, .6); }

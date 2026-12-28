@@ -357,6 +357,16 @@
       var isSubmitting = false;
       var successText = textEl ? textEl.textContent.trim() : '';
       var phoneField = form.querySelector('[name="phone"]');
+      var submissionId = '';
+
+      function getSubmissionId() {
+        if (!submissionId) {
+          submissionId = window.crypto && typeof window.crypto.randomUUID === 'function'
+            ? window.crypto.randomUUID()
+            : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+        }
+        return submissionId;
+      }
 
       /* ارقام فارسی و عربی شماره تلفن با کیبورد فارسی رایج‌اند و اگر خام ذخیره
          شوند، در ایمیل و لینک واتساپ قابل تماس و کپی نیستند */
@@ -396,11 +406,11 @@
 
       function showStatus(type, message) {
         if (icon) {
-          icon.textContent = type === 'error' ? 'error' : (type === 'pending' ? 'hourglass_empty' : 'check_circle');
-          icon.style.color = type === 'error' ? '#b91c1c' : '';
+          icon.textContent = type === 'error' ? 'error' : (type === 'pending' ? 'hourglass_empty' : (type === 'warning' ? 'warning' : 'check_circle'));
+          icon.style.color = type === 'error' ? '#b91c1c' : (type === 'warning' ? '#b45309' : '');
         }
         if (textEl) textEl.textContent = message;
-        status.style.borderColor = type === 'error' ? '#b91c1c' : '';
+        status.style.borderColor = type === 'error' ? '#b91c1c' : (type === 'warning' ? '#b45309' : '');
         status.removeAttribute('hidden');
       }
 
@@ -425,7 +435,8 @@
           preferredChannel: fieldValue('preferredChannel'),
           message: fieldValue('message'),
           botcheck: bot && bot.checked ? 'on' : '',
-          source: source ? source.value : ''
+          source: source ? source.value : '',
+          submissionId: getSubmissionId()
         };
       }
 
@@ -450,7 +461,7 @@
         showStatus('pending', 'در حال ارسال درخواست، لطفاً چند لحظه صبر کنید.');
 
         /* text/plain عمداً انتخاب شده تا درخواست از نوع ساده باشد و preflight
-           نداشته باشد. پاسخ Apps Script هم اگر خوانا نبود، بر اساس کد HTTP تصمیم می‌گیریم. */
+           نداشته باشد. موفقیت فقط با پاسخ JSON معتبر و success:true تأیید می‌شود. */
         fetch(action, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -461,21 +472,39 @@
             try {
               data = JSON.parse(raw);
             } catch (parseError) {
-              data = null;
+              return { ok: false, data: null };
             }
             return { ok: res.ok, data: data };
           }).catch(function () {
-            return { ok: res.ok, data: null };
+            return { ok: false, data: null };
           });
         }).then(function (r) {
-          if (r.ok && (!r.data || r.data.success !== false)) {
-            showStatus('success', successText);
-            showFallback(false);
-            form.reset();
-          } else {
-            showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید یا از دکمه واتساپ استفاده کنید.');
-            showFallback(true);
+          var data = r.data;
+          if (r.ok && data && typeof data === 'object' && data.success === true) {
+            if (data.duplicate === true && data.stored === false) {
+              showStatus('success', 'این درخواست قبلاً در دنج نو ثبت شده است؛ نیازی به ارسال دوباره نیست.');
+              showFallback(false);
+              form.reset();
+              submissionId = '';
+              return;
+            }
+            if (data.stored === true && data.notified === true) {
+              showStatus('success', successText);
+              showFallback(false);
+              form.reset();
+              submissionId = '';
+              return;
+            }
+            if (data.stored === true) {
+              // The row exists, but an email was not confirmed. Keep the attempt
+              // ID so a retry is deduplicated instead of creating another row.
+              showStatus('warning', 'درخواست شما ثبت شد، اما تأیید ارسال اطلاع‌رسانی دریافت نشد. لطفاً برای اطمینان از دریافت، پیام را در واتساپ هم بفرستید.');
+              showFallback(true);
+              return;
+            }
           }
+          showStatus('error', 'ارسال درخواست با مشکل مواجه شد یا ثبت آن تأیید نشد. لطفاً دوباره تلاش کنید یا از دکمه واتساپ استفاده کنید.');
+          showFallback(true);
         }).catch(function () {
           showStatus('error', 'ارسال درخواست با مشکل مواجه شد. لطفاً اتصال اینترنت را بررسی کنید یا از دکمه واتساپ استفاده کنید.');
           showFallback(true);

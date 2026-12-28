@@ -1,0 +1,11 @@
+{
+  "preset": [
+    "default",
+    {
+      "colormin": false,
+      "mergeRules": false,
+      "mergeLonghand": false,
+      "cssDeclarationSorter": false
+    }
+  ]
+}
