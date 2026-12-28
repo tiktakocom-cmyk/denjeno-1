@@ -35,10 +35,10 @@
     return;
   }
   const selector = 'figure.rounded-xl, #services a.rounded-xl, #portfolio article, #pricing .rounded-xl, #estimator .rounded-xl, article.rounded-xl, section .rounded-xl';
-  const candidates = [...main.querySelectorAll(selector)].filter(node => !node.closest('form, #contact, #estimator'));
+  const candidates = [...main.querySelectorAll(selector)].filter(node => !node.closest('form, #contact, #estimator, #sec-estimator'));
   const roofs = candidates.filter(node => !candidates.some(other => other !== node && other.contains(node)));
   if (!roofs.length) roofs.push(main.querySelector('section') || main);
-  const quietZones = 'form, #contact, #estimator, #price-estimator';
+  const quietZones = 'form, #contact, #estimator, #sec-estimator, #price-estimator';
   const character = root.querySelector('.grandpa-character');
   const frame = root.querySelector('.grandpa-frame');
   const bubble = root.querySelector('.grandpa-bubble');

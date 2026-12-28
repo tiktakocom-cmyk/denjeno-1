@@ -12,3 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/sync-site-data.py --check
       - run: python3 tests/site-data-sync.py
+      - run: python3 tests/editorial-seo.py
+      - run: python3 tests/static-assets.py
