@@ -2,7 +2,7 @@
  * Prerender — writes the React app's HTML into index.html, so the page content
  * (question headings, answers, prices, FAQ) is in the document itself and can
  * be read by crawlers and answer engines that do not run JavaScript. The
- * browser then hydrates that markup instead of rendering from scratch.
+ * browser enhances that markup with the small DOM entry point.
  *
  *   node scripts/prerender.mjs           update index.html
  *   node scripts/prerender.mjs --check   exit 1 if index.html is out of date
@@ -50,7 +50,7 @@ export function splitAtRoot(html) {
   };
 }
 
-/** No whitespace inside the root: stray text nodes would break hydration. */
+/** Keep the generated root stable across rebuilds. */
 export const wrapRoot = (markup) => `<div id="root">${markup}</div>`;
 
 async function main() {

@@ -45,6 +45,33 @@ const { chromium } = require('playwright');
       await page.keyboard.press('Enter');
       assert.equal(await faq.first().getAttribute('open'), '');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
+      const consult = page.locator('button[aria-controls="consult-menu"]');
+      await consult.click();
+      assert.equal(await consult.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#consult-menu').isVisible(), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await consult.getAttribute('aria-expanded'), 'false');
+      assert.equal(await consult.evaluate(button => document.activeElement === button), true);
+      if (width < 1024) {
+        const mobile = page.locator('button[aria-controls="mobile-menu"]');
+        await mobile.click();
+        assert.equal(await page.locator('#mobile-menu').isVisible(), true);
+        await consult.click();
+        assert.equal(await page.locator('#mobile-menu').isVisible(), false);
+        await page.keyboard.press('Escape');
+      }
+      const projects = page.locator('[data-project-category]');
+      const allProjects = await projects.count();
+      const filter = page.locator('[data-project-filter]:not([data-project-filter="all"])').first();
+      const category = await filter.getAttribute('data-project-filter');
+      await filter.click();
+      assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('[data-project-category]:visible').count(), await page.locator(`[data-project-category="${category}"]`).count());
+      await page.locator('[data-project-filter="all"]').click();
+      assert.equal(await page.locator('[data-project-category]:visible').count(), allProjects);
+      const plan = page.locator('[data-project-type]').last();
+      await plan.click();
+      assert.equal(await page.locator('#home-project').inputValue(), await plan.getAttribute('data-project-type'));
       await page.close();
       console.log(`Homepage UI checks passed at ${width}px.`);
     }

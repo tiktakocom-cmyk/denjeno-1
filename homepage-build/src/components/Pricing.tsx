@@ -1,13 +1,9 @@
-import { OPTIONS, PLANS, QUESTIONS, type Plan, type ProjectTypeValue } from "../content/site";
+import { OPTIONS, PLANS, QUESTIONS, type Plan } from "../content/site";
 import { cn } from "../utils/cn";
 import { ArrowLeft, Check } from "./Icons";
 
-type PricingProps = {
-  /** Pre-selects «نوع پروژه» in the contact form when a plan is chosen. */
-  onPickProjectType: (value: ProjectTypeValue) => void;
-};
 
-function PlanCard({ plan, onPickProjectType }: { plan: Plan } & PricingProps) {
+function PlanCard({ plan }: { plan: Plan }) {
   const featured = plan.featured;
   return (
     <article
@@ -60,9 +56,7 @@ function PlanCard({ plan, onPickProjectType }: { plan: Plan } & PricingProps) {
         <a
           href={`#${QUESTIONS.contact.id}`}
           data-plan={plan.plan}
-          onClick={() => {
-            if (plan.projectType) onPickProjectType(plan.projectType);
-          }}
+          data-project-type={plan.projectType}
           className={cn("btn w-full", featured ? "btn-brass" : "btn-outline")}
         >
           {plan.cta}
@@ -72,7 +66,7 @@ function PlanCard({ plan, onPickProjectType }: { plan: Plan } & PricingProps) {
   );
 }
 
-export function Pricing({ onPickProjectType }: PricingProps) {
+export function Pricing() {
   return (
     <section
       id={QUESTIONS.options.id}
@@ -92,7 +86,7 @@ export function Pricing({ onPickProjectType }: PricingProps) {
         <ul className="mt-10 grid gap-5 lg:grid-cols-3">
           {PLANS.map((plan) => (
             <li key={plan.id} id={plan.id} className="flex">
-              <PlanCard plan={plan} onPickProjectType={onPickProjectType} />
+              <PlanCard plan={plan} />
             </li>
           ))}
         </ul>

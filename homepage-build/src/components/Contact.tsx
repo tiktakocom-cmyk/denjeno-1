@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   ADDRESS,
   CHANNELS,
@@ -9,27 +9,14 @@ import {
   PHONE,
 } from "../content/contact";
 import { CONTACT, PROJECT_TYPES, QUESTIONS, REPLY_CHANNELS, type ProjectTypeValue } from "../content/site";
-import {
-  MESSAGES,
-  NETWORK_FAILURE,
-  buildWhatsAppUrl,
-  interpretResponse,
-  newSubmissionId,
-  validateContact,
-  type ContactFields,
-  type FieldProblem,
-  type FormStatus,
-  type Outcome,
-} from "../lib/contactForm";
-import { toFa, toLatinDigits } from "../lib/format";
-import { useHydrated } from "../lib/hooks";
+import { type FormStatus } from "../lib/contactForm";
+import { toFa } from "../lib/format";
 import { cn } from "../utils/cn";
 import { ArrowLeft, Bale, Check, Mail, MapPin, Phone, Send, Telegram, WhatsApp } from "./Icons";
 import { SiteLink } from "./ui";
 
 type ContactProps = {
   projectType: ProjectTypeValue;
-  onProjectTypeChange: (value: ProjectTypeValue) => void;
 };
 
 const STATUS_STYLES: Record<FormStatus["type"], string> = {
@@ -56,89 +43,8 @@ function Way({ index, title, children }: { index: number; title: string; childre
   );
 }
 
-export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
+export function Contact({ projectType }: ContactProps) {
   const form = CONTACT.form;
-  const hydrated = useHydrated();
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [channel, setChannel] = useState<string>(REPLY_CHANNELS[0].value);
-  const [message, setMessage] = useState("");
-  const [bot, setBot] = useState(false);
-  const [problems, setProblems] = useState<{ name?: FieldProblem; phone?: FieldProblem }>({});
-  const [status, setStatus] = useState<FormStatus | null>(null);
-  const [fallback, setFallback] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const submissionId = useRef("");
-  const nameInput = useRef<HTMLInputElement>(null);
-  const phoneInput = useRef<HTMLInputElement>(null);
-
-  const fields: ContactFields = {
-    name: name.trim(),
-    phone: toLatinDigits(phone).trim(),
-    projectType: PROJECT_TYPES.find((option) => option.value === projectType)?.label ?? "",
-    preferredChannel: REPLY_CHANNELS.find((option) => option.value === channel)?.label ?? "",
-    message: message.trim(),
-  };
-
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (submitting) return;
-
-    setPhone(fields.phone);
-    const found = validateContact(fields);
-    setProblems(found);
-    if (found.name) return nameInput.current?.focus();
-    if (found.phone) return phoneInput.current?.focus();
-
-    if (!submissionId.current) submissionId.current = newSubmissionId();
-    setFallback(false);
-    setSubmitting(true);
-    setStatus({ type: "pending", message: MESSAGES.pending });
-
-    let outcome: Outcome;
-    try {
-      // text/plain keeps this a "simple" request (no CORS preflight), as on the live site.
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          name: fields.name,
-          phone: fields.phone,
-          email: "",
-          projectType: fields.projectType,
-          preferredChannel: fields.preferredChannel,
-          message: fields.message,
-          botcheck: bot ? "on" : "",
-          source: "home",
-          submissionId: submissionId.current,
-        }),
-      });
-      let data: unknown = null;
-      let parsed = true;
-      try {
-        data = JSON.parse(await response.text());
-      } catch {
-        parsed = false;
-      }
-      outcome = interpretResponse(parsed && response.ok, data);
-    } catch {
-      outcome = NETWORK_FAILURE;
-    }
-
-    setStatus(outcome.status);
-    setFallback(outcome.fallback);
-    if (outcome.reset) {
-      setName("");
-      setPhone("");
-      setMessage("");
-      setChannel(REPLY_CHANNELS[0].value);
-      setBot(false);
-      onProjectTypeChange(PROJECT_TYPES[0].value);
-      submissionId.current = "";
-    }
-    setSubmitting(false);
-  }
-
   const messengers = [
     { href: CHANNELS.whatsapp, label: CONTACT.channelLabels.whatsapp, icon: <WhatsApp className="size-5" /> },
     { href: CHANNELS.telegram, label: CONTACT.channelLabels.telegram, icon: <Telegram className="size-5" /> },
@@ -213,8 +119,8 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
             action={FORM_ENDPOINT}
             method="post"
             className="mt-6 grid gap-5"
-            onSubmit={onSubmit}
-            noValidate={hydrated}
+
+
           >
             <input type="hidden" name="source" value="home" />
             <div className="grid gap-5 sm:grid-cols-2">
@@ -223,31 +129,26 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                   {form.name}
                 </label>
                 <input
-                  ref={nameInput}
+
                   id="home-name"
                   name="name"
                   type="text"
                   autoComplete="name"
                   required
                   placeholder={form.namePlaceholder}
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  aria-invalid={problems.name ? true : undefined}
-                  aria-describedby={problems.name ? "home-name-error" : undefined}
+
+
+
+
                   className="field"
                 />
-                {problems.name ? (
-                  <p id="home-name-error" className="mt-1.5 text-sm leading-6 text-[#8f1d17]">
-                    {form.errors[problems.name]}
-                  </p>
-                ) : null}
               </div>
               <div>
                 <label htmlFor="home-phone" className="field-label">
                   {form.phone}
                 </label>
                 <input
-                  ref={phoneInput}
+
                   id="home-phone"
                   name="phone"
                   type="tel"
@@ -256,18 +157,13 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                   dir="ltr"
                   required
                   placeholder={form.phonePlaceholder}
-                  value={phone}
-                  onChange={(event) => setPhone(event.target.value)}
-                  onBlur={() => setPhone((value) => toLatinDigits(value))}
-                  aria-invalid={problems.phone ? true : undefined}
-                  aria-describedby={problems.phone ? "home-phone-error" : undefined}
+
+
+
+
+
                   className="field text-end placeholder:text-end"
                 />
-                {problems.phone ? (
-                  <p id="home-phone-error" className="mt-1.5 text-sm leading-6 text-[#8f1d17]">
-                    {form.errors[problems.phone]}
-                  </p>
-                ) : null}
               </div>
             </div>
 
@@ -278,9 +174,10 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                 </label>
                 <select
                   id="home-project"
+                  defaultValue={projectType}
                   name="projectType"
-                  value={projectType}
-                  onChange={(event) => onProjectTypeChange(event.target.value as ProjectTypeValue)}
+
+
                   className="field"
                 >
                   {PROJECT_TYPES.map((option) => (
@@ -296,9 +193,10 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                 </label>
                 <select
                   id="home-channel"
+                  defaultValue={REPLY_CHANNELS[0].value}
                   name="preferredChannel"
-                  value={channel}
-                  onChange={(event) => setChannel(event.target.value)}
+
+
                   className="field"
                 >
                   {REPLY_CHANNELS.map((option) => (
@@ -319,8 +217,8 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                 name="message"
                 rows={3}
                 placeholder={form.messagePlaceholder}
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
+
+
                 className="field"
               />
             </div>
@@ -332,43 +230,40 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              checked={bot}
-              onChange={(event) => setBot(event.target.checked)}
+
+
               className="absolute -start-[9999px] size-px opacity-0"
             />
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <button type="submit" disabled={submitting} className="btn btn-primary px-6">
+              <button type="submit" className="btn btn-primary px-6">
                 <Send className="size-[1.125rem] -scale-x-100" />
-                {submitting ? form.submitting : form.submit}
+                {form.submit}
               </button>
               <p className="text-sm leading-6 text-ink-soft">{form.note}</p>
             </div>
 
-            <div id="home-contact-status" role="status">
-              {status ? (
-                <p
-                  className={cn(
-                    "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-[0.9375rem] leading-7",
-                    STATUS_STYLES[status.type],
-                  )}
-                >
-                  {status.type === "success" ? <Check className="mt-1 size-5 shrink-0" /> : null}
-                  <span>{status.message}</span>
+            <div id="home-contact-status" role="status"></div>
+            <template id="home-contact-status-template">
+              {Object.entries(STATUS_STYLES).map(([type, style]) => (
+                <p key={type} data-status-type={type} className={cn("flex items-start gap-2.5 rounded-xl border px-4 py-3 text-[0.9375rem] leading-7", style)}>
+                  {type === "success" ? <Check className="mt-1 size-5 shrink-0" /> : null}<span />
                 </p>
-              ) : null}
-            </div>
-
-            {fallback ? (
+              ))}
+            </template>
+            <template id="home-contact-error-template">
+              <p className="mt-1.5 text-sm leading-6 text-[#8f1d17]" />
+            </template>
+            <template id="home-contact-fallback-template">
               <div id="home-contact-fallback" className="rounded-xl border border-line bg-linen p-4">
                 <p className="text-[0.9375rem] leading-7 text-ink">{form.fallbackText}</p>
-                <SiteLink id="home-contact-wa" href={buildWhatsAppUrl(fields)} className="btn btn-primary mt-3">
+                <SiteLink id="home-contact-wa" href={CHANNELS.whatsapp} className="btn btn-primary mt-3">
                   <WhatsApp className="size-5" />
                   {form.fallbackCta}
                 </SiteLink>
                 <p className="mt-3 text-sm leading-6 text-ink-soft">{form.fallbackCall}</p>
               </div>
-            ) : null}
+            </template>
           </form>
           </div>
 

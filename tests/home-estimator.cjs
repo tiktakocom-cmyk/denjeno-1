@@ -120,6 +120,21 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
           unit.bottom > amount.top && unit.top < amount.bottom;
       }), `Currency must fit on the left of the amount at ${width}px`);
     }
+    const touch = await browser.newPage({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
+    await touch.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+    await touch.goto(pathToFileURL(path.resolve('index.html')).href);
+    const touchRange = touch.locator('#est-meters');
+    await touchRange.scrollIntoViewIfNeeded();
+    const box = await touchRange.boundingBox();
+    const cdp = await touch.context().newCDPSession(touch);
+    const point = (meters) => ({ x: box.x + box.width - 12 - (box.width - 24) * (meters - 3) / 17, y: box.y + box.height / 2 });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(8)] });
+    for (const meters of [15, 5]) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(meters)] });
+      await touch.waitForFunction(value => document.querySelector('#est-meters').value === value, String(meters));
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await touch.close();
     console.log('Home estimator and WhatsApp message passed at 8m and 10m and RTL endpoints');
   } finally {
     await browser.close();

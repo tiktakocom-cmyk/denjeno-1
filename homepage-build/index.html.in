@@ -544,7 +544,7 @@
 </head>
   <body>
     <!--prerender:start--><div id="root"></div><!--prerender:end-->
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.ts"></script>
   <div id="winter-grandpa" hidden data-pose="idle">
     <button class="grandpa-character" type="button" aria-label="پیام زمستانی پدربزرگ دنج نو" aria-controls="grandpa-message" aria-expanded="false">
       <img class="grandpa-frame" src="images/winter-grandpa-transparent.webp" alt="" width="192" height="286" decoding="async" fetchpriority="low">
