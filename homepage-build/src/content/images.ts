@@ -3,8 +3,9 @@ export type Photo = { w: number; h: number; remote: string };
 export const PHOTOS = {
   heroAzizi: { w: 1000, h: 563, remote: "images/home-kitchen-neoclassic.webp" },
   cardAzizi: { w: 400, h: 225, remote: "images/home-kitchen-neoclassic.webp" },
-  tileModernKitchen: { w: 512, h: 288, remote: "images/modern-kitchen-project.webp" },
-  tileWardrobe: { w: 512, h: 512, remote: "images/wardrobe-shelves.webp" },
+  // Match the actual photo content: these two legacy filenames are swapped.
+  tileModernKitchen: { w: 512, h: 512, remote: "images/wardrobe-shelves.webp" },
+  tileWardrobe: { w: 512, h: 288, remote: "images/modern-kitchen-project.webp" },
   iranGallery: { w: 400, h: 225, remote: "images/iran-gallery-amt-display.webp" },
   fereshtehBefore1: { w: 640, h: 1138, remote: "images/home-renovation-before.webp" },
   fereshtehAfter1: { w: 640, h: 853, remote: "images/fereshteh-after-1.webp" },
