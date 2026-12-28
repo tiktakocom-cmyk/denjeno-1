@@ -141,10 +141,15 @@ async function check() {
           assert.equal(await page.locator('#sec-7 a').first().getAttribute('href'), 'https://www.denjeno.com/#estimator', label);
           assert.equal(await page.locator('#sec-7 a').last().getAttribute('href'), 'https://www.denjeno.com/cabinet-price/', label);
           assert.equal(await page.locator('a[rel="author"]:not([aria-hidden])').textContent(), 'مهندس حامد بغیری', label);
-          for (const selector of ['img[src$="cabinet-measurement-cover.webp"]', '#sec-2 img', '#sec-3 img']) {
+          for (const selector of ['img[src$="cabinet-measurement-cover.webp"]']) {
             const image = page.locator(selector);
             await image.evaluate(node => node.decode());
             assert.equal(await image.count(), 1, label);
+          }
+          for (const selector of ['#sec-2 svg[role="img"]', '#sec-3 svg[role="img"]']) {
+            const diagram = page.locator(selector);
+            assert.equal(await diagram.count(), 1, label);
+            assert((await diagram.boundingBox()).width > 0, label);
           }
           assert(await page.locator('.mag-contents nav a').evaluateAll(links => links.every(link => document.getElementById(link.hash.slice(1)))), label);
         }
