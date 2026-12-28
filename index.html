@@ -675,6 +675,14 @@
                 <span>مشاهده نمونه کارها</span>
               </a>
             </div>
+            <nav aria-label="پاسخ سه پرسش پرتکرار، در همین صفحه" class="border-t border-light-outline-variant pt-3">
+              <p class="font-label text-label-sm text-light-secondary">پاسخ سه پرسش پرتکرار، در همین صفحه</p>
+              <ul class="font-body text-body-md">
+                <li class="py-2 border-b border-light-outline-variant"><a href="#pricing" class="inline-link flex items-center justify-between gap-gutter-xs text-light-primary"><span>برای مشاوره و سفارش کابینت چه گزینه‌هایی دارم؟</span><span aria-hidden="true">↓</span></a></li>
+                <li class="py-2 border-b border-light-outline-variant"><a href="#estimator" class="inline-link flex items-center justify-between gap-gutter-xs text-light-primary"><span>متراژ و هزینهٔ کابینت را چطور برآورد کنم؟</span><span aria-hidden="true">↓</span></a></li>
+                <li class="py-2 border-b border-light-outline-variant"><a href="#contact" class="inline-link flex items-center justify-between gap-gutter-xs text-light-primary"><span>برای مشاوره چطور با دنج نو تماس بگیرم؟</span><span aria-hidden="true">↓</span></a></li>
+              </ul>
+            </nav>
           </div>
 
           <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
@@ -1032,12 +1040,13 @@
       </section>
 
       <!-- Pricing & Collaboration Tiers -->
-      <section id="pricing" class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
+      <section id="pricing" class="scroll-mt-24 py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
         <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-xs text-center max-w-2xl mx-auto">
             <span class="font-label text-label-lg text-light-secondary">مسیر همکاری و تعرفه</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">برای مشاوره و سفارش کابینت چه گزینه‌هایی دارم؟</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">سه مسیر همکاری دارید: مشاورهٔ اولیهٔ رایگان، طراحی و اجرای کامل کابینت، یا همکاری حرفه‌ای برای طراحان داخلی و معماران. هر پروژه منحصربه‌فرد است؛ اما همیشه از همان ابتدا می‌دانید چه چیزی دریافت می‌کنید و هزینه‌ها چگونه محاسبه می‌شود.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">سه مسیر دارید: مشاورهٔ اولیهٔ رایگان (حضوری یا آنلاین)، طراحی و اجرای کامل با برآورد اولیهٔ ۴۵ تا ۶۰ میلیون تومان به‌ازای هر متر طول، و همکاری حرفه‌ای با شرایط ویژه برای طراحان داخلی و معماران.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">هر پروژه منحصربه‌فرد است؛ اما همیشه از همان ابتدا می‌دانید چه چیزی دریافت می‌کنید و هزینه‌ها چگونه محاسبه می‌شود.</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
@@ -1094,35 +1103,37 @@
       </section>
 
       <!-- Online Cost Estimator -->
-      <section id="estimator" class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface-container-low">
+      <section id="estimator" class="scroll-mt-24 py-12 md:py-section border-b border-light-outline-variant bg-light-surface-container-low">
         <div class="max-w-[1000px] mx-auto px-gutter-md md:px-page-margin">
           <div class="bg-light-surface-container-lowest border border-light-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
             <div class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-light-secondary">ابزار محاسبه سریع</span>
-              <h2 class="font-headline text-headline-md text-light-on-surface">چطور متراژ و هزینهٔ کابینت را برآورد کنم؟</h2>
+              <span class="font-label text-label-sm text-light-secondary">برآوردگر آنلاین متراژ و هزینه کابینت</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">متراژ و هزینهٔ کابینت را چطور برآورد کنم؟</h2>
               <p class="font-body text-body-md text-light-on-surface-variant">بازهٔ اولیهٔ دنج نو ۴۵ تا ۶۰ میلیون تومان به‌ازای هر متر طول است. متراژ را وارد کنید؛ انتخاب متریال و یراق فقط برای پیام استعلام است. برای جزئیات، راهنمای <a href="cabinet-price/" class="inline-link text-light-secondary font-semibold underline underline-offset-4 transition-colors">قیمت کابینت ۱۴۰۵</a> را بخوانید.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
               <div class="lg:col-span-7 flex flex-col gap-gutter-md">
                 <div class="flex flex-col gap-1.5">
-                  <label for="est-material" class="font-label text-label-lg text-light-on-surface">۱. سبک و متریال</label>
+                  <div class="flex items-center justify-between">
+                    <label for="est-meters" class="font-label text-label-lg text-light-on-surface">۱. متراژ تقریبی (متر طول)</label>
+                    <span id="est-meters-val" class="font-mono text-title-md text-light-primary">۸ متر</span>
+                  </div>
+                  <input aria-describedby="est-linear-meter-help" id="est-meters" data-rate-min="45" data-rate-max="60" type="range" dir="ltr" style="direction:ltr;transform:scaleX(-1)" min="3" max="20" value="8" class="w-full accent-light-primary cursor-pointer">
+                  <div dir="rtl" class="flex justify-between font-label text-label-sm text-light-on-surface-variant"><span>۳ متر</span><span>۲۰ متر</span></div>
+                  <p id="est-linear-meter-help" class="font-body text-body-md text-light-on-surface-variant">متر طول، طول کابینت اجراشده را نشان می‌دهد و با مساحت کف آشپزخانه یکی نیست.</p>
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant"><strong class="block text-light-on-surface">برای پیام استعلام</strong>این دو انتخاب فقط در پیام استعلام می‌آید و عدد برآورد را تغییر نمی‌دهد.</p>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="est-material" class="font-label text-label-lg text-light-on-surface">۲. سبک و متریال</label>
                   <select id="est-material" class="home-select rounded-lg border border-light-outline-variant bg-light-surface py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
                     <option value="supermat">فوق‌مات / سوپرمات ضدلک (مدرن گرم)</option>
                     <option value="highgloss">هایگلاس روشن با نوار PVC ضخیم</option>
                     <option value="membrane">ممبران نئوکلاسیک (ابزار CNC وکیوم)</option>
                     <option value="polyurethane">رنگ پلی‌اورتان مات (نئوکلاسیک لوکس)</option>
                   </select>
-                </div>
-
-                <div class="flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between">
-                    <label for="est-meters" class="font-label text-label-lg text-light-on-surface">۲. متراژ تقریبی (متر طول)</label>
-                    <span id="est-meters-val" class="font-mono text-title-md text-light-primary">۸ متر</span>
-                  </div>
-                  <input aria-describedby="est-linear-meter-help" id="est-meters" data-rate-min="45" data-rate-max="60" type="range" dir="ltr" style="direction:ltr;transform:scaleX(-1)" min="3" max="20" value="8" class="w-full accent-light-primary cursor-pointer">
-                  <div dir="rtl" class="flex justify-between font-label text-label-sm text-light-on-surface-variant"><span>۳ متر</span><span>۲۰ متر</span></div>
-                  <p id="est-linear-meter-help" class="font-body text-body-md text-light-on-surface-variant">متر طول، طول کابینت اجراشده را نشان می‌دهد و با مساحت کف آشپزخانه یکی نیست.</p>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
@@ -1143,13 +1154,13 @@
             </div>
 
             <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
-              <h3 class="font-title text-title-md text-light-on-surface">برای استعلام دقیق‌تر چه اطلاعاتی بفرستم؟</h3>
+              <h3 class="font-title text-title-md text-light-on-surface">برای برآورد دقیق‌تر، همراه پیام بفرستید</h3>
               <ul class="mt-2 font-body text-body-md text-light-on-surface-variant">
                 <li>• چند عکس از آشپزخانه</li>
-                <li>• طول تقریبی دیوارها و ارتفاع سقف</li>
+                <li>• طول تقریبی دیوارها</li>
+                <li>• ارتفاع سقف</li>
                 <li>• محل سینک و اجاق</li>
                 <li>• وجود جزیره یا کمد قدی</li>
-                <li>• سبک یا متریال دلخواه و محدودهٔ پروژه</li>
               </ul>
             </div>
           </div>
@@ -1214,7 +1225,9 @@
       <section id="home-faq" aria-labelledby="home-faq-title" class="py-12 md:py-section border-b border-light-outline-variant bg-light-surface">
         <div class="site-container">
           <div class="max-w-3xl mx-auto flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary">پرسش و پاسخ</span>
             <h2 id="home-faq-title" class="font-headline text-headline-md text-light-on-surface mb-4">سؤالات متداول پیش از سفارش کابینت</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">پرسش دیگری دارید؟ <a class="inline-link" href="#contact">از ما بپرسید</a></p>
             <details class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3">
               <summary class="cursor-pointer font-title text-title-md text-light-primary"><h3 class="inline">طراحی و اجرای کابینت چقدر زمان می‌برد؟</h3></summary>
               <p class="mt-2 font-body text-body-md text-light-on-surface-variant">مدت اجرا به متراژ، متریال و آماده بودن محل نصب بستگی دارد. پس از بررسی پروژه، زمان‌بندی ساخت و نصب در پیش‌فاکتور مشخص می‌شود.</p>
@@ -1244,8 +1257,8 @@
           <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-lg text-light-secondary">شروع گفت‌وگو با دنج نو</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">چطور برای مشاوره با دنج نو تماس بگیرم؟</h2>
-              <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">شنبه تا پنجشنبه از ساعت ۱۰ صبح تا ۱۹ پاسخگوی شما هستیم. همچنین می‌توانید از طریق فرم روبه‌رو یا پیام‌رسان‌ها مشخصات پروژه خود را ارسال کنید.</p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">برای مشاوره چطور با دنج نو تماس بگیرم؟</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">سه راه دارید: تماس تلفنی با <a class="inline-link" href="tel:+982147006700"><bdi dir="ltr">021-47006700</bdi></a>، پیام در واتساپ، تلگرام یا بله، یا ثبت فرم درخواست مشاوره. شنبه تا پنجشنبه از ساعت ۱۰ صبح تا ۱۹ پاسخگوی شما هستیم.</p>
               <p class="font-body text-body-md text-light-on-surface-variant">امتیاز دنج نو در گوگل: ۵ از ۵، بر پایهٔ ۳۶ رأی.</p>
             </div>
 
