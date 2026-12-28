@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory() as directory:
 
     generated = 'denjeno-homepage-build' in (temp / 'index.html').read_text()
     if generated:
+        shutil.copyfile(root / 'data/footer.json', temp / 'data/footer.json')
         shutil.copytree(root / 'homepage-build', temp / 'homepage-build',
                         ignore=shutil.ignore_patterns('node_modules', 'dist'))
         (temp / 'homepage-build/node_modules').symlink_to((root / 'homepage-build/node_modules').resolve(), target_is_directory=True)
