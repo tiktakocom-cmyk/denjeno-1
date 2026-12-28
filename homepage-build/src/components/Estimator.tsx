@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import {
   MATERIALS,
   METERS,
@@ -97,6 +97,16 @@ export function Estimator() {
   const tierLabel = TIERS.find((option) => option.value === tier)?.label ?? TIERS[0].label;
   const metersText = `${toFa(meters)} ${ESTIMATOR.metersUnit}`;
 
+  const moveFromPointer = (event: PointerEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const { right, width } = input.getBoundingClientRect();
+    // Read the same thumb width used by the ticks and marker (including rem scaling).
+    const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const thumbWidth = parseFloat(getComputedStyle(input).getPropertyValue("--thumb")) * rootFont;
+    const fraction = (right - event.clientX - thumbWidth / 2) / Math.max(1, width - thumbWidth);
+    setMeters(clampMeters(Math.round(METERS.min + fraction * SPAN)));
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
@@ -168,7 +178,7 @@ export function Estimator() {
               </div>
             </div>
 
-            <div className="tape mt-4" style={{ "--f": (meters - METERS.min) / SPAN } as CSSProperties}>
+            <div dir="rtl" className="tape mt-4" style={{ "--f": (meters - METERS.min) / SPAN } as CSSProperties}>
               <div className="tape-fill" />
               <div aria-hidden="true">
                 {TICKS.map((value) => (
@@ -195,6 +205,16 @@ export function Estimator() {
                 step={1}
                 value={meters}
                 onChange={(event) => setMeters(clampMeters(Number(event.target.value)))}
+                onPointerDown={(event) => {
+                  if (!event.isPrimary || event.button !== 0) return;
+                  event.preventDefault();
+                  event.currentTarget.focus({ preventScroll: true });
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  moveFromPointer(event);
+                }}
+                onPointerMove={(event) => {
+                  if (event.currentTarget.hasPointerCapture(event.pointerId)) moveFromPointer(event);
+                }}
                 onKeyDown={onKeyDown}
                 aria-valuetext={metersText}
                 aria-describedby="est-meters-hint"

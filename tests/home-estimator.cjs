@@ -79,6 +79,18 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
       await range.click({ position: { x: 2, y: box.height / 2 } });
       assert.equal(await range.inputValue(), '20', `Maximum must be on the left at ${width}px`);
       assert.match(await message(), new RegExp(expected(20)));
+      const marker = page.locator('.tape-marker');
+      const at = (meters) => box.x + box.width - 12 - (box.width - 24) * (meters - 3) / 17;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(at(20), y);
+      await page.mouse.down();
+      for (const meters of [15, 8, 4, 12, 19]) {
+        await page.mouse.move(at(meters), y, { steps: 4 });
+        assert.equal(await range.inputValue(), String(meters));
+        assert.ok(Math.abs((await marker.boundingBox()).x - at(meters)) < 2);
+        assert.match(await message(), new RegExp(expected(meters)));
+      }
+      await page.mouse.up();
     }
     const resultBox = result.locator('..');
     const material = page.locator('input[name=est-material]');
