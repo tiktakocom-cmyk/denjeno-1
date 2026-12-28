@@ -32,6 +32,8 @@ const { chromium } = require('playwright');
       assert.equal(newsUrl.origin + newsUrl.pathname, 'https://www.google.com/search');
       assert.equal(newsUrl.searchParams.get('q'), 'site:denjeno.com');
       assert.equal(newsUrl.searchParams.get('tbm'), 'nws');
+      assert.equal(await page.getByText("امتیاز دنج نو در گوگل: ۵ از ۵، بر پایهٔ ۳۶ رأی", { exact: true }).count(), 1);
+      assert.equal(await page.locator("#contact").getByText(/امتیاز دنج نو در گوگل/).count(), 0);
       const selects = await page.locator('#home-contact-form select').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).direction === 'rtl' && node.clientWidth > 0));
       assert.deepEqual(selects, [true, true]);
       assert.equal(await page.locator('#estimator input[type=radio]').count(), 6);

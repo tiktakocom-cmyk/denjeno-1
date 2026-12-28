@@ -3,7 +3,6 @@ import {
   ADDRESS,
   CHANNELS,
   FORM_ENDPOINT,
-  GOOGLE_RATING,
   HOURS_SENTENCE,
   HOURS_SHORT,
   MAP_URL,
@@ -383,7 +382,6 @@ export function Contact({ projectType, onProjectTypeChange }: ContactProps) {
                 {CONTACT.map}
                 <ArrowLeft className="size-4" />
               </SiteLink>
-              <p className="mt-1 text-sm leading-6 text-ink-soft">{GOOGLE_RATING}.</p>
             </div>
           </div>
         </div>
