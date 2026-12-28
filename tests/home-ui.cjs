@@ -23,11 +23,9 @@ const { chromium } = require('playwright');
         return getComputedStyle(image).objectPosition === '100% 100%' &&
           figure.querySelector('figcaption').getBoundingClientRect().top >= image.getBoundingClientRect().bottom;
       }), true);
-      const selects = await page.locator('.home-select').evaluateAll(nodes => nodes.map(node => {
-        const css = getComputedStyle(node);
-        return css.appearance === 'none' && css.backgroundImage.startsWith('url("data:image/svg+xml');
-      }));
-      assert.deepEqual(selects, [true, true, true, true]);
+      const selects = await page.locator('#home-contact-form select').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).direction === 'rtl' && node.clientWidth > 0));
+      assert.deepEqual(selects, [true, true]);
+      assert.equal(await page.locator('#estimator input[type=radio]').count(), 6);
       assert.equal(await page.locator('#winter-grandpa').evaluate(node => getComputedStyle(node).display === 'none'), width < 1024);
       assert.equal(await page.locator('.home-winter-note').isVisible(), width < 1024);
       const faq = page.locator('#home-faq details');

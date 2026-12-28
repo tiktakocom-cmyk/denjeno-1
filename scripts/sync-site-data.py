@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from html import unescape
 from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,33 @@ FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 RANGE = r'[۰-۹0-9]+\s+تا\s+[۰-۹0-9]+'
 
 
-def sync(root, write=False):
+def check_generated_homepage(text, low, high):
+    """Validate the prerendered homepage without patching its hydrated bundle."""
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    price = f'{low} تا {high}'.translate(FA)
+    total = f'{8 * low} تا {8 * high}'.translate(FA)
+    fields = {
+        'schema': (r'"priceRange":\s*"([^"]+)"', f'{price} میلیون تومان به‌ازای هر متر طول کابینت'),
+        'summary': (rf'طراحی و اجرای کامل با برآورد اولیهٔ ({RANGE}) میلیون تومان', price),
+        'pricing card': (rf'<span\b[^>]*data-price-role="plan"[^>]*>({RANGE})</span>', price),
+        'estimator copy': (rf'بازهٔ اولیهٔ دنج نو ({RANGE}) میلیون تومان به‌ازای هر متر طول است\.', price),
+        'estimator formula': (rf'۸ متر طول\s*×\s*({RANGE}) میلیون تومان', price),
+        'initial estimate': (rf'<span\b[^>]*id="est-amount"[^>]*>({RANGE})</span>', total),
+        'slider bounds and default': (r'<input\b(?=[^>]*\bid="est-meters")(?=[^>]*\bmin="3")(?=[^>]*\bmax="20")[^>]*\bvalue="([^"]+)"', '8'),
+        'estimator rate source': (r'<input\b(?=[^>]*\bid="est-meters")[^>]*data-rate-min="(\d+)"\s+data-rate-max="(\d+)"', (str(low), str(high))),
+    }
+    errors = [name for name, (pattern, expected) in fields.items()
+              if re.findall(pattern, text) != [expected]]
+    links = re.findall(r'<a\b(?=[^>]*\bid="est-wa-link")[^>]*\bhref="https://wa\.me/989224011362\?text=([^"]+)"', text)
+    if len(links) != 1 or not unquote(unescape(links[0])).endswith(
+            f'\nبازه برآورد اولیه: {8 * low} تا {8 * high} میلیون تومان'):
+        errors.append('WhatsApp fallback')
+    if errors:
+        raise ValueError('generated homepage price drift or missing fields: ' + ', '.join(errors)
+                         + '; rebuild from data/cabinet-pricing.json')
+
+
+def sync(root, write=False, generated_homepage=None):
     rate = json.loads((root / 'data/cabinet-pricing.json').read_text())
     low, high = rate['minimum'], rate['maximum']
     if (type(low) is not int or type(high) is not int or not 0 < low <= high
@@ -67,6 +94,14 @@ def sync(root, write=False):
             amount('بازهٔ برآورد اولیه\n\n', 8, ' میلیون تومان'),
         ],
     }
+    if generated_homepage is not None:
+        check_generated_homepage(generated_homepage.read_text(), low, high)
+    # Once installed as index.html, the generated HTML is validated, not patched;
+    # patching SSR text alone would leave browser-side calculations stale.
+    homepage = (root / 'index.html').read_text()
+    if '<meta name="denjeno-homepage-build" content="reference">' in homepage:
+        check_generated_homepage(homepage, low, high)
+        del rules['index.html']
     updates = {}
     for filename, replacements in rules.items():
         path = root / filename
@@ -95,9 +130,10 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--write', action='store_true')
+    parser.add_argument("--generated-homepage", type=Path, help="also validate a prerendered homepage candidate")
     args = parser.parse_args()
     try:
-        if not sync(ROOT, args.write):
+        if not sync(ROOT, args.write, args.generated_homepage):
             sys.exit('Run: python3 scripts/sync-site-data.py --write')
     except (OSError, ValueError, KeyError) as error:
         sys.exit(f'Site data: {error}')
