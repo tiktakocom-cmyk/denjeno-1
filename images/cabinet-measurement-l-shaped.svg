@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="434" viewBox="0 0 600 434" role="img" aria-labelledby="title desc">
+<title id="title">پلان آموزشی فرضی کابینت ال شکل، زمینی و دیواری</title><desc id="desc">دو دیوار ۳ و ۲٫۴ مترند. کسر هم‌پوشانی ۰٫۶ متری طول زمینی را به ۴٫۸ متر و کسر ۰٫۳۵ متری طول دیواری را به ۵٫۰۵ متر می‌رساند.</desc>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ead9b8"/><path d="M0 0v8" stroke="#9b773c" stroke-width="3"/></pattern></defs>
+<rect width="600" height="434" rx="20" fill="#f7f3eb"/>
+<g font-family="Vazirmatn, Tahoma, sans-serif" font-size="23" text-anchor="middle" fill="#213b30">
+<text x="300" y="39" font-weight="700">پلان گوشه‌دار · مثال فرضی</text>
+<text x="450" y="89" font-weight="700">ردیف زمینی</text><text x="150" y="89" font-weight="700">ردیف دیواری</text>
+<g stroke="#3a6a56" stroke-width="2" fill="#d7e7dd"><path d="M358 137h180v144h-36V173H358z"/><path d="M58 137h180v144h-21V158H58z"/></g>
+<g fill="url(#hatch)" stroke="#9b773c"><rect x="502" y="137" width="36" height="36"/><rect x="217" y="137" width="21" height="21"/></g>
+<text x="448" y="127">۳ متر</text><text x="148" y="127">۳ متر</text>
+<text x="482" y="241" text-anchor="end">۲٫۴ متر</text><text x="198" y="241" text-anchor="end">۲٫۴ متر</text>
+<text x="450" y="325">کسر کنج: ۰٫۶ متر</text><text x="150" y="325">کسر کنج: ۰٫۳۵ متر</text>
+<text x="450" y="363" font-weight="700">مجموع: ۴٫۸ متر</text><text x="150" y="363" font-weight="700">مجموع: ۵٫۰۵ متر</text>
+<text x="300" y="412" font-size="19">هاشور: ناحیهٔ مشترک که فقط یک‌بار حساب می‌شود</text>
+</g></svg>
