@@ -2,7 +2,7 @@
 
 وب‌سایت استاتیک فارسی و راست‌به‌چپ «دنجِ نو» — طراحی و اجرای کابینت آشپزخانه، کمد دیواری، کلوزت روم، دیوار تلویزیون و بازسازی خانه در تهران و کرج.
 
-این نسخه بر پایه طرح ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Estedad، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
+این نسخه بر پایه طرح اولیه ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است؛ فهرست فعلی سایت ۲۳ آدرس canonical دارد. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Estedad، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
 
 ## صفحه‌ها
 
@@ -11,7 +11,9 @@
 - `portfolio/index.html` — نمونه‌کارها
 - `magazine/index.html` — مجله (با فیلتر موضوعی و جست‌وجو)
 - `about/index.html` — درباره ما
-- مقالات مجله (۱۴ صفحه):
+- `cabinet-price/index.html` — قیمت کابینت و برآوردگر آنلاین
+- `image-licenses/index.html` — حقوق استفاده از تصاویر
+- مقالات مجله (۱۶ صفحه):
   - `magazine/closet-room-vs-wardrobe/`
   - `magazine/membrane-vs-highgloss-cabinet/`
   - `magazine/modern-iranian-kitchen/`
@@ -26,6 +28,8 @@
   - `magazine/colour-matching/`
   - `magazine/wall-cabinet-height/`
   - `magazine/ducted-vs-recirculating-hood/`
+  - `magazine/top-cabinet-makers-iran/`
+  - `magazine/pencil-behind-ear-cabinet-industry/`
 
 ## ساختار پوشه‌ها
 
@@ -37,7 +41,7 @@
 - `image-licenses/` — سیاست حقوق تصاویر اختصاصی دنج نو و درخواست اجازهٔ استفاده
 - `favicon-green.svg` — آیکن برداری سایت با نشان سبز جنگلی و نقطه طلایی روی زمینه عاجی
 - `favicon-green.ico` (۱۶/۳۲/۴۸)، `favicon-32x32-green.png`، `apple-touch-icon-green.png`
-- `robots.txt`، `sitemap.xml` (۲۰ آدرس)، `.nojekyll`
+- `robots.txt`، `sitemap.xml` (۲۳ آدرس)، `.nojekyll`
 
 ## اجرا
 

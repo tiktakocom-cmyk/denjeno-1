@@ -40,7 +40,7 @@ function doPost(e) {
 
     // هانی‌پات: ربات تیک می‌زند، آدم نمی‌بیند. پاسخ موفق می‌دهیم تا ربات نفهمد.
     if (isFilled_(payload.botcheck)) {
-      return respond_({ success: true, stored: false });
+      return respond_({ success: true, stored: false, duplicate: false, notified: false });
     }
 
     var lead = validate_(payload);
@@ -49,10 +49,20 @@ function doPost(e) {
     }
 
     lock.waitLock(15000);
-    appendLead_(lead);
-    sendNotification_(lead);
+    if (lead.submissionId && hasSubmissionId_(lead.submissionId)) {
+      return respond_({ success: true, stored: false, duplicate: true, notified: false });
+    }
 
-    return respond_({ success: true, stored: true });
+    appendLead_(lead);
+    var notified = false;
+    try {
+      notified = sendNotification_(lead);
+    } catch (notificationError) {
+      // ذخیرهٔ سرنخ موفق است؛ خطای اطلاع‌رسانی نباید کاربر را به ارسال مجدد و duplicate بکشاند.
+      try { console.error('Notification failed after storage: ' + notificationError); } catch (ignoreNotification) {}
+    }
+
+    return respond_({ success: true, stored: true, notified: notified === true });
   } catch (err) {
     try { console.error('doPost failed: ' + err); } catch (ignore) {}
     return respond_({ success: false, message: 'خطا در ثبت درخواست' });
@@ -152,6 +162,7 @@ function validate_(payload) {
   var preferredChannel = clean_(payload.preferredChannel, 40);
   var message = cleanMultiline_(payload.message, CONFIG.MAX_MESSAGE_LENGTH);
   var source = clean_(payload.source, 40);
+  var submissionId = clean_(payload.submissionId, 100);
 
   var digits = phone.replace(/[^0-9]/g, '');
 
@@ -159,7 +170,7 @@ function validate_(payload) {
   if (digits.length < 8) return { error: 'شماره تماس معتبر نیست.' };
   if (email && email.indexOf('@') === -1) return { error: 'ایمیل معتبر نیست.' };
 
-  return {
+  var lead = {
     timestamp: Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy/MM/dd HH:mm:ss'),
     name: name,
     phone: phone,
@@ -168,28 +179,48 @@ function validate_(payload) {
     projectType: projectType,
     preferredChannel: preferredChannel,
     message: message,
-    source: source
+    source: source,
+    submissionId: submissionId
   };
+
+  // Direct form/no-JavaScript retries do not have a browser-generated ID.
+  // Deduplicate an identical inquiry for the same Tehran day without blocking
+  // a genuinely new inquiry on a later day. Explicit IDs always take priority.
+  if (!lead.submissionId) lead.submissionId = legacySubmissionId_(lead);
+  return lead;
+}
+
+function legacySubmissionId_(lead) {
+  var parts = [
+    lead.timestamp.slice(0, 10), lead.phoneDigits, lead.name, lead.email,
+    lead.projectType, lead.preferredChannel, lead.message, lead.source
+  ];
+  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, parts.join('\n'));
+  return 'legacy-' + Utilities.base64Encode(digest);
 }
 
 /* ---------- ذخیره‌سازی ---------- */
 
 function getSheet_() {
+  var headers = ['تاریخ', 'نام', 'تلفن', 'ایمیل', 'نوع پروژه', 'روش تماس', 'توضیحات', 'منبع', 'شناسه ارسال'];
   var ss = CONFIG.SPREADSHEET_ID
     ? SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID)
     : SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(CONFIG.SHEET_NAME);
-    sheet.appendRow(['تاریخ', 'نام', 'تلفن', 'ایمیل', 'نوع پروژه', 'روش تماس', 'توضیحات', 'منبع']);
+    sheet.appendRow(headers);
     sheet.setRightToLeft(true);
-    sheet.getRange(1, 1, 1, 8).setFontWeight('bold');
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sheet.setFrozenRows(1);
   } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['تاریخ', 'نام', 'تلفن', 'ایمیل', 'نوع پروژه', 'روش تماس', 'توضیحات', 'منبع']);
+    sheet.appendRow(headers);
     sheet.setRightToLeft(true);
-    sheet.getRange(1, 1, 1, 8).setFontWeight('bold');
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    // شیت‌های قدیمی هشت ستون دارند؛ ستون جدید فقط شناسهٔ ارسال را نگه می‌دارد.
+    sheet.getRange(1, headers.length).setValue(headers[headers.length - 1]);
   }
   return sheet;
 }
@@ -203,14 +234,26 @@ function appendLead_(lead) {
     lead.projectType,
     lead.preferredChannel,
     lead.message,
-    lead.source
+    lead.source,
+    lead.submissionId || ''
   ]);
+}
+
+function hasSubmissionId_(submissionId) {
+  var sheet = getSheet_();
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return false;
+  var values = sheet.getRange(2, 9, lastRow - 1, 1).getValues();
+  for (var i = 0; i < values.length; i++) {
+    if (String(values[i][0]) === submissionId) return true;
+  }
+  return false;
 }
 
 /* ---------- ایمیل اطلاع‌رسانی ---------- */
 
 function sendNotification_(lead) {
-  if (!CONFIG.NOTIFY_EMAIL || CONFIG.NOTIFY_EMAIL.indexOf('YOUR_EMAIL') === 0) return;
+  if (!CONFIG.NOTIFY_EMAIL || CONFIG.NOTIFY_EMAIL.indexOf('YOUR_EMAIL') === 0) return false;
 
   var subject = 'درخواست مشاوره جدید' + (lead.name ? ': ' + lead.name : '');
   var rows = [
@@ -251,6 +294,7 @@ function sendNotification_(lead) {
     options.replyTo = lead.email;
   }
   MailApp.sendEmail(options);
+  return true;
 }
 
 function escapeHtml_(value) {

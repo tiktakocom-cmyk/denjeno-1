@@ -22,15 +22,23 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
     assert.match(new URL(await noScript.locator('#est-wa-link').getAttribute('href')).searchParams.get('text'), new RegExp(expected(8)));
     await noScript.goto(cabinetUrl);
     assert.equal(await noScript.locator('#est-range').textContent(), expected(8, faGrouped));
+    const noScriptCabinetMessage = new URL(await noScript.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
+    assert.match(noScriptCabinetMessage, /متراژ تقریبی: 8 متر طول/);
+    assert.match(noScriptCabinetMessage, new RegExp(expected(8)));
     await noScript.close();
     const cabinet = await browser.newPage();
     await cabinet.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
     await cabinet.goto(cabinetUrl);
+    const cabinetMessage = async () => new URL(await cabinet.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
+    assert.match(await cabinetMessage(), /متراژ تقریبی: 8 متر طول/);
+    assert.match(await cabinetMessage(), new RegExp(expected(8)));
     for (const width of [390, 1440]) {
       await cabinet.setViewportSize({ width, height: 900 });
       for (const meters of [3, 8, 20]) {
         await cabinet.locator('#est-meters').fill(String(meters));
         assert.equal(await cabinet.locator('#est-range').textContent(), expected(meters, faGrouped));
+        assert.match(await cabinetMessage(), new RegExp(`متراژ تقریبی: ${meters} متر طول`));
+        assert.match(await cabinetMessage(), new RegExp(expected(meters)));
       }
     }
     await cabinet.close();
