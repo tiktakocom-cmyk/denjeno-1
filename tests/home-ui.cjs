@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
         name: new URL(img.currentSrc).pathname.split('/').pop(), loading: img.loading, loaded: img.complete && img.naturalWidth > 0,
       })));
       assert.equal(images.length, 4);
-      for (const [i, name] of ['home-kitchen-neoclassic', 'modern-kitchen-project', 'wardrobe-shelves', 'iran-gallery-amt-display'].entries()) {
+      for (const [i, name] of ['home-kitchen-neoclassic', 'wardrobe-shelves', 'modern-kitchen-project', 'iran-gallery-amt-display'].entries()) {
         assert.ok(images[i].name.startsWith(name) && images[i].loaded && images[i].loading === 'eager');
       }
       assert.equal(await hero.locator('figure:first-of-type').first().evaluate(figure => {
