@@ -1,15 +1,12 @@
-import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import type { CSSProperties } from "react";
 import {
   MATERIALS,
   METERS,
   RATE_RANGE_TEXT,
   RATE_PER_METER,
   TIERS,
-  clampMeters,
   estimate,
   estimateWhatsAppUrl,
-  type MaterialValue,
-  type TierValue,
 } from "../content/pricing";
 import { ESTIMATOR, QUESTIONS } from "../content/site";
 import { toFa } from "../lib/format";
@@ -20,16 +17,6 @@ import { SiteLink } from "./ui";
 const SPAN = METERS.max - METERS.min;
 const TICKS = Array.from({ length: SPAN + 1 }, (_, index) => METERS.min + index);
 const MAJOR_TICKS = new Set<number>([METERS.min, 5, 10, 15, METERS.max]);
-
-/** The tape reads right-to-left, so "left" means more metres. */
-const KEY_STEPS: Record<string, number> = {
-  ArrowLeft: 1,
-  ArrowUp: 1,
-  ArrowRight: -1,
-  ArrowDown: -1,
-  PageUp: 5,
-  PageDown: -5,
-};
 
 const stepButton =
   "grid size-11 place-items-center rounded-full border border-line bg-paper text-forest transition-colors hover:border-forest hover:bg-linen disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-paper";
@@ -45,11 +32,10 @@ type ChoiceGroupProps<T extends string> = {
   name: string;
   options: readonly { value: T; label: string }[];
   value: T;
-  onChange: (value: T) => void;
 };
 
 /** Radio cards: every option stays fully readable on a phone (no clipped <select>). */
-function ChoiceGroup<T extends string>({ legend, name, options, value, onChange }: ChoiceGroupProps<T>) {
+function ChoiceGroup<T extends string>({ legend, name, options, value }: ChoiceGroupProps<T>) {
   return (
     <fieldset>
       <legend className="field-label">{legend}</legend>
@@ -65,8 +51,7 @@ function ChoiceGroup<T extends string>({ legend, name, options, value, onChange 
                 type="radio"
                 name={name}
                 value={option.value}
-                checked={value === option.value}
-                onChange={() => onChange(option.value)}
+                defaultChecked={value === option.value}
                 className="peer sr-only"
               />
               <span
@@ -88,36 +73,14 @@ function ChoiceGroup<T extends string>({ legend, name, options, value, onChange 
 }
 
 export function Estimator() {
-  const [meters, setMeters] = useState<number>(METERS.initial);
-  const [material, setMaterial] = useState<MaterialValue>(MATERIALS[0].value);
-  const [tier, setTier] = useState<TierValue>(TIERS[0].value);
+  const meters = METERS.initial;
+  const material = MATERIALS[0].value;
+  const tier = TIERS[0].value;
 
   const { low, high } = estimate(meters);
   const materialLabel = MATERIALS.find((option) => option.value === material)?.label ?? MATERIALS[0].label;
   const tierLabel = TIERS.find((option) => option.value === tier)?.label ?? TIERS[0].label;
   const metersText = `${toFa(meters)} ${ESTIMATOR.metersUnit}`;
-
-  const moveFromPointer = (event: PointerEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const { right, width } = input.getBoundingClientRect();
-    // Read the same thumb width used by the ticks and marker (including rem scaling).
-    const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const thumbWidth = parseFloat(getComputedStyle(input).getPropertyValue("--thumb")) * rootFont;
-    const fraction = (right - event.clientX - thumbWidth / 2) / Math.max(1, width - thumbWidth);
-    setMeters(clampMeters(Math.round(METERS.min + fraction * SPAN)));
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      setMeters(event.key === "Home" ? METERS.min : METERS.max);
-      return;
-    }
-    const step = KEY_STEPS[event.key];
-    if (step === undefined) return;
-    event.preventDefault();
-    setMeters((value) => clampMeters(value + step));
-  };
 
   return (
     <section
@@ -155,7 +118,7 @@ export function Estimator() {
                   type="button"
                   aria-label={ESTIMATOR.decrease}
                   disabled={meters <= METERS.min}
-                  onClick={() => setMeters((value) => clampMeters(value - 1))}
+                  data-meter-step="-1"
                   className={stepButton}
                 >
                   <Minus className="size-4" />
@@ -170,7 +133,7 @@ export function Estimator() {
                   type="button"
                   aria-label={ESTIMATOR.increase}
                   disabled={meters >= METERS.max}
-                  onClick={() => setMeters((value) => clampMeters(value + 1))}
+                  data-meter-step="1"
                   className={stepButton}
                 >
                   <Plus className="size-4" />
@@ -203,19 +166,7 @@ export function Estimator() {
                 min={METERS.min}
                 max={METERS.max}
                 step={1}
-                value={meters}
-                onChange={(event) => setMeters(clampMeters(Number(event.target.value)))}
-                onPointerDown={(event) => {
-                  if (!event.isPrimary || event.button !== 0) return;
-                  event.preventDefault();
-                  event.currentTarget.focus({ preventScroll: true });
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                  moveFromPointer(event);
-                }}
-                onPointerMove={(event) => {
-                  if (event.currentTarget.hasPointerCapture(event.pointerId)) moveFromPointer(event);
-                }}
-                onKeyDown={onKeyDown}
+                defaultValue={meters}
                 aria-valuetext={metersText}
                 aria-describedby="est-meters-hint"
               />
@@ -235,14 +186,12 @@ export function Estimator() {
                   name="est-material"
                   options={MATERIALS}
                   value={material}
-                  onChange={setMaterial}
                 />
                 <ChoiceGroup
                   legend={ESTIMATOR.tierLabel}
                   name="est-tier"
                   options={TIERS}
                   value={tier}
-                  onChange={setTier}
                 />
               </div>
             </div>
@@ -262,7 +211,7 @@ export function Estimator() {
                   </span>{" "}
                   <span className="text-sm sm:text-lg font-semibold whitespace-nowrap">{ESTIMATOR.unit}</span>
                 </p>
-                <p className="mt-3 text-sm leading-6 text-mist">
+                <p id="est-formula" className="mt-3 text-sm leading-6 text-mist">
                   {metersText} × {RATE_RANGE_TEXT}
                 </p>
               </div>

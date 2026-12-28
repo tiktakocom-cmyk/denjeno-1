@@ -1,11 +1,8 @@
-import { useState } from "react";
 import {
   FEATURED_PROJECTS,
   PORTFOLIO,
   PROJECT_CARDS,
-  type Category,
   type FeaturedProject,
-  type Filter,
 } from "../content/site";
 import { toFa } from "../lib/format";
 import { cn } from "../utils/cn";
@@ -15,7 +12,7 @@ import { Over, Picture, SectionIntro, SiteLink } from "./ui";
 function BeforeAfterCase({ project }: { project: FeaturedProject }) {
   const ratio = project.shape === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]";
   return (
-    <article className="mt-8 overflow-hidden rounded-2xl border border-line bg-paper">
+    <article data-project-category={project.category} className="mt-8 overflow-hidden rounded-2xl border border-line bg-paper">
       <div className="flex flex-col gap-4 p-6 md:flex-row md:items-end md:justify-between md:gap-10 md:p-8">
         <div className="max-w-2xl">
           <Over>{project.over}</Over>
@@ -62,12 +59,9 @@ function BeforeAfterCase({ project }: { project: FeaturedProject }) {
 }
 
 export function Portfolio() {
-  const [filter, setFilter] = useState<Filter>("all");
-  const matches = (category: Category) => filter === "all" || category === filter;
-
-  const cards = PROJECT_CARDS.filter((project) => matches(project.category));
+  const cards = PROJECT_CARDS;
   const [first, second] = FEATURED_PROJECTS;
-  const shown = cards.length + FEATURED_PROJECTS.filter((project) => matches(project.category)).length;
+  const shown = cards.length + FEATURED_PROJECTS.length;
 
   return (
     <section id="portfolio" aria-labelledby="portfolio-title" className="border-b border-line bg-linen py-14 md:py-20">
@@ -80,13 +74,13 @@ export function Portfolio() {
             className="flex flex-wrap gap-2 lg:shrink-0 lg:flex-nowrap"
           >
             {PORTFOLIO.filters.map((option) => {
-              const active = filter === option.value;
+              const active = option.value === "all";
               return (
                 <button
                   key={option.value}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setFilter(option.value)}
+                  data-project-filter={option.value}
                   className={cn(
                     "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors",
                     active
@@ -104,11 +98,11 @@ export function Portfolio() {
           {`نمایش ${toFa(shown)} پروژه منتخب`}
         </p>
 
-        {matches(first.category) ? <BeforeAfterCase project={first} /> : null}
+        <BeforeAfterCase project={first} />
 
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((project) => (
-            <li key={project.id}>
+            <li key={project.id} data-project-category={project.category}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper transition-colors hover:border-brass-line has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-forest">
                 <Picture
                   photo={project.photo}
@@ -134,7 +128,7 @@ export function Portfolio() {
           ))}
         </ul>
 
-        {matches(second.category) ? <BeforeAfterCase project={second} /> : null}
+        <BeforeAfterCase project={second} />
 
         <div className="mt-10 flex justify-center">
           <SiteLink href={PORTFOLIO.archive.href} className="btn btn-outline px-6">

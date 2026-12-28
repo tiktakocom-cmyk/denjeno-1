@@ -1,6 +1,6 @@
 # دنج نو — صفحهٔ اصلی
 
-بازسازی صفحهٔ اصلی denjeno.com با React، Vite و Tailwind. خروجی بیلد یک فایل است: `dist/index.html`.
+صفحهٔ اصلی denjeno.com با Vite و Tailwind ساخته می‌شود. React فقط در زمان ساخت، HTML را پیش‌رندر می‌کند؛ کد `src/main.ts` با APIهای مرورگر منو، فیلتر پروژه‌ها، برآوردگر و فرم را فعال می‌کند. بیلد اگر React وارد بستهٔ مرورگر شود، خطا می‌دهد. خروجی بیلد یک فایل است: `dist/index.html`.
 
 ## محتوا کجاست؟
 
@@ -17,9 +17,8 @@
 ## پس از هر تغییر
 
 ```bash
-node scripts/prerender.mjs    # HTML ایستای صفحه را در index.html به‌روز می‌کند
-node scripts/check-home.mjs   # تطابق FAQ با اسکیما، قیمت با برآوردگر، ساختار تیترها
-npm run build
+cd ..
+bash scripts/build-homepage.sh  # پیش‌رندر، بیلد، اعتبارسنجی و به‌روزرسانی index.html انتشار
 ```
 
 `prerender` متن صفحه را داخل خود `index.html` می‌نویسد تا خزنده‌ها و موتورهای پاسخی که

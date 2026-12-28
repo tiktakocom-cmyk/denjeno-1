@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { CHANNELS, PHONE } from "../content/contact";
 import { BRAND, HEADER, NAV } from "../content/site";
-import { useDisclosure } from "../lib/hooks";
 import { cn } from "../utils/cn";
 import { Bale, ChevronDown, Close, LogoMark, Mail, Menu, Phone, Telegram, WhatsApp } from "./Icons";
 import { SiteLink } from "./ui";
@@ -12,9 +11,6 @@ const row =
   "flex min-h-12 items-center gap-3 rounded-xl px-3 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-linen hover:text-forest";
 
 export function Header() {
-  const consult = useDisclosure<HTMLDivElement>();
-  const menu = useDisclosure<HTMLDivElement>();
-
   const channels: { href: string; label: string; icon: ReactNode; detail?: ReactNode }[] = [
     {
       href: PHONE.href,
@@ -81,23 +77,19 @@ export function Header() {
             <bdi dir="ltr">{PHONE.display}</bdi>
           </a>
 
-          <div ref={consult.ref} className="relative">
+          <div className="relative">
             <button
               type="button"
               className="btn btn-primary min-h-11 px-4 py-2 sm:px-5"
-              aria-expanded={consult.open}
+              aria-expanded={false}
               aria-controls="consult-menu"
-              onClick={() => {
-                consult.setOpen((open) => !open);
-                menu.setOpen(false);
-              }}
             >
               {HEADER.cta}
-              <ChevronDown className={cn("size-4 transition-transform", consult.open && "rotate-180")} />
+              <ChevronDown className="size-4 transition-transform" />
             </button>
             <div
               id="consult-menu"
-              hidden={!consult.open}
+              hidden
               className={cn(panel, "fixed inset-x-3 top-[4.75rem] sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-80")}
             >
               <div className="flex items-center justify-between gap-2 py-1 ps-3 pe-1">
@@ -105,7 +97,6 @@ export function Header() {
                 <button
                   type="button"
                   aria-label={HEADER.close}
-                  onClick={() => consult.setOpen(false)}
                   className="grid size-10 place-items-center rounded-full text-ink-soft transition-colors hover:bg-linen hover:text-forest"
                 >
                   <Close className="size-4" />
@@ -114,7 +105,7 @@ export function Header() {
               <ul>
                 {channels.map((channel) => (
                   <li key={channel.label}>
-                    <SiteLink href={channel.href} className={row} onClick={() => consult.setOpen(false)}>
+                    <SiteLink href={channel.href} className={row}>
                       {channel.icon}
                       <span>{channel.label}</span>
                       {channel.detail ? <span className="ms-auto">{channel.detail}</span> : null}
@@ -125,24 +116,21 @@ export function Header() {
             </div>
           </div>
 
-          <div ref={menu.ref} className="relative lg:hidden">
+          <div className="relative lg:hidden">
             <button
               type="button"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 text-[0.9375rem] font-semibold text-forest transition-colors hover:border-forest"
-              aria-expanded={menu.open}
+              aria-expanded={false}
               aria-controls="mobile-menu"
-              onClick={() => {
-                menu.setOpen((open) => !open);
-                consult.setOpen(false);
-              }}
             >
-              {menu.open ? <Close className="size-[1.125rem]" /> : <Menu className="size-[1.125rem]" />}
+              <Menu className="size-[1.125rem]" />
+              <template id="mobile-menu-close-icon"><Close className="size-[1.125rem]" /></template>
               <span>{HEADER.menu}</span>
             </button>
             <nav
               id="mobile-menu"
               aria-label={HEADER.mobileNav}
-              hidden={!menu.open}
+              hidden
               className={cn(panel, "absolute end-0 top-full mt-2 w-64 max-w-[calc(100vw-1.5rem)]")}
             >
               <ul>
@@ -152,7 +140,6 @@ export function Header() {
                       href={item.href}
                       aria-current={item.current ? "page" : undefined}
                       className={cn(row, item.current && "font-semibold text-forest")}
-                      onClick={() => menu.setOpen(false)}
                     >
                       {item.label}
                     </SiteLink>

@@ -1,7 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { SITE_URL } from "../content/contact";
 import type { Photo } from "../content/images";
-import { useIsPreview } from "../lib/hooks";
 import { cn } from "../utils/cn";
 
 type SiteLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
@@ -14,10 +13,9 @@ type SiteLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
  *   and in a new tab when this build is viewed as a preview elsewhere.
  */
 export function SiteLink({ href, children, ...rest }: SiteLinkProps) {
-  const preview = useIsPreview();
   const isSitePage = href.startsWith(SITE_URL);
   const isThirdParty = /^https?:/i.test(href) && !isSitePage;
-  const newTab = isThirdParty || (isSitePage && preview);
+  const newTab = isThirdParty;
   return (
     <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : null)} {...rest}>
       {children}
