@@ -1,3 +1,4 @@
+import { links as footerLinks } from "../../../data/footer.json";
 /**
  * Homepage copy. Everything here is taken verbatim from the live homepage,
  * except the three question headings in QUESTIONS and the short direct answers
@@ -497,28 +498,28 @@ export const FOOTER = {
     {
       title: "خدمات تخصصی",
       links: [
-        { label: "کابینت آشپزخانه", href: page("services/#kitchen") },
-        { label: "کمد دیواری و کلوزت روم", href: page("services/#wardrobe-closet") },
-        { label: "تی‌وی وال، پارتیشن و آرک", href: page("services/#tv-wall-arch") },
-        { label: "بازسازی و دکوراسیون یکپارچه", href: page("services/#renovation") },
-        { label: "همکاری با معماران (B2B)", href: page("services/#architects") },
+        { label: "کابینت آشپزخانه", href: page(footerLinks.kitchen.slice(1)) },
+        { label: "کمد دیواری و کلوزت روم", href: page(footerLinks.wardrobe.slice(1)) },
+        { label: "تی‌وی وال، پارتیشن و آرک", href: page(footerLinks.commercial.slice(1)) },
+        { label: "بازسازی و دکوراسیون یکپارچه", href: page(footerLinks.renovation.slice(1)) },
+        { label: "همکاری با معماران (B2B)", href: page(footerLinks.architects.slice(1)) },
       ],
     },
     {
       title: "دسترسی سریع",
       links: [
         { label: "صفحه اصلی", href: "#top" },
-        { label: "نمونه‌کارهای اجراشده", href: page("portfolio/") },
-        { label: "مجله تخصصی دنج نو", href: page("magazine/") },
-        { label: "درباره ما و کارگاه کن", href: page("about/") },
-        { label: "فرآیند پیش‌فاکتور و ضمانت", href: page("about/#process") },
+        { label: "نمونه‌کارهای اجراشده", href: page(footerLinks.portfolio.slice(1)) },
+        { label: "مجله تخصصی دنج نو", href: page(footerLinks.magazine.slice(1)) },
+        { label: "درباره ما و کارگاه کن", href: page(footerLinks.about.slice(1)) },
+        { label: "فرآیند پیش‌فاکتور و ضمانت", href: page(footerLinks.process.slice(1)) },
       ],
     },
   ],
   contactTitle: "ارتباط و مشاوره",
   cta: "درخواست مشاوره رایگان",
   copyright: "© ۱۴۰۵ دنج نو | ۱۸ سال تجربه طراحی و اجرا با ضمانت یک‌ساله و پیش‌فاکتور شفاف",
-  imageRights: { label: "حقوق تصاویر", href: page("image-licenses/") },
+  imageRights: { label: "حقوق تصاویر", href: page(footerLinks.rights.slice(1)) },
   region: "تهران و کرج",
   toTop: "بازگشت به بالا",
 } as const;
