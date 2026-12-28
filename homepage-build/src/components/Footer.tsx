@@ -1,3 +1,4 @@
+import footerData from "../../../data/footer.json";
 import { ADDRESS, CHANNELS, EMAIL, HOURS_SHORT, PHONE } from "../content/contact";
 import { BRAND, FOOTER, QUESTIONS } from "../content/site";
 import { ArrowLeft, ArrowUp, Bale, LogoMark, Mail, Phone, Telegram, WhatsApp } from "./Icons";
@@ -40,10 +41,14 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <SiteLink href="https://www.google.com/search?sca_esv=7f404297ef90e719&sxsrf=AKL5yDhrQiVwVT6kvdUhh29eoHfxykVMgg:1798489329866&q=site:denjeno.com&tbm=nws&source=lnms&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_koHVe5RLSnJlTH2QYaq_YVfnwA0k4pzZ9d-ZbRA0e6tx_bOCeM8fujsSep3JnvBLpsc0hOB26zURjrhjv9fCML2Ylgfx6_BB2xzA_HAv7iKr6s_xO76SdWcWRRF2jja9rM_0JFa8mgabTFJyZRAmkCy-T4pSAXkWcqCODUiMQFqz9leWJ&sa=X&ved=2ahUKEwiO2Y3t9vaYAxWb1AIHHSm-PS4Q0pQJegQIGRAB&cshid=1798489374194&biw=1396&bih=639&dpr=1.38" className={`${footerLink} mt-4 gap-2`}>
-              <img src="images/google-news.svg" alt="" width="20" height="20" />
-              دنج نو در Google News
-            </SiteLink>
+            <div className="mt-3 flex flex-wrap gap-x-4" data-footer-google>
+              {footerData.google.map((item) => (
+                <SiteLink key={item.id} href={item.href} className={`${footerLink} gap-2`}>
+                  <img src={item.icon} alt="" width="20" height="20" />
+                  <span>{item.label}{item.badge ? <> <bdi>{item.badge}</bdi></> : null}</span>
+                </SiteLink>
+              ))}
+            </div>
           </div>
 
           {FOOTER.columns.map((column) => (

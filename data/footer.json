@@ -1,0 +1,48 @@
+{
+  "info": {
+    "office": "دفتر: تهران، منطقهٔ ۲۲، شهرک شهید خرازی، برج A12، سمت چپ برج، دفتر دنج نو (با هماهنگی قبلی)",
+    "officeShort": "دفتر: منطقهٔ ۲۲، شهرک شهید خرازی، برج A12، سمت چپ برج، دفتر دنج نو",
+    "workshop": "کارگاه: تهران، محدوده کن",
+    "workshopShort": "کارگاه اختصاصی: تهران، محدوده کن",
+    "phone": "021-47006700",
+    "email": "denjno@gmail.com",
+    "hours": "شنبه تا پنجشنبه • ۱۰:۰۰ تا ۱۹:۰۰"
+  },
+  "links": {
+    "phone": "tel:+982147006700",
+    "email": "mailto:denjno@gmail.com",
+    "whatsapp": "https://wa.me/989224011362",
+    "telegram": "https://t.me/+989224011362",
+    "bale": "https://beta.bale.ai/+989224011362",
+    "map": "https://nshn.ir/157bvSaENxFTc8",
+    "home": "/",
+    "contact": "/#contact",
+    "rights": "/image-licenses/",
+    "services": "/services/",
+    "portfolio": "/portfolio/",
+    "magazine": "/magazine/",
+    "about": "/about/",
+    "process": "/about/#process",
+    "kitchen": "/services/#kitchen",
+    "wardrobe": "/services/#wardrobe-closet",
+    "commercial": "/services/#tv-wall-arch",
+    "renovation": "/services/#renovation",
+    "architects": "/services/#architects",
+    "top": "#top"
+  },
+  "google": [
+    {
+      "id": "favorites",
+      "href": "https://www.google.com/preferences/favorites?q=denjeno.com",
+      "label": "منبع برگزیده در گوگل",
+      "icon": "images/google-favorites.svg",
+      "badge": "Favorites"
+    },
+    {
+      "id": "news",
+      "href": "https://www.google.com/search?sca_esv=7f404297ef90e719&sxsrf=AKL5yDhrQiVwVT6kvdUhh29eoHfxykVMgg:1798489329866&q=site:denjeno.com&tbm=nws&source=lnms&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_koHVe5RLSnJlTH2QYaq_YVfnwA0k4pzZ9d-ZbRA0e6tx_bOCeM8fujsSep3JnvBLpsc0hOB26zURjrhjv9fCML2Ylgfx6_BB2xzA_HAv7iKr6s_xO76SdWcWRRF2jja9rM_0JFa8mgabTFJyZRAmkCy-T4pSAXkWcqCODUiMQFqz9leWJ&sa=X&ved=2ahUKEwiO2Y3t9vaYAxWb1AIHHSm-PS4Q0pQJegQIGRAB&cshid=1798489374194&biw=1396&bih=639&dpr=1.38",
+      "label": "دنج نو در Google News",
+      "icon": "images/google-news.svg"
+    }
+  ]
+}
