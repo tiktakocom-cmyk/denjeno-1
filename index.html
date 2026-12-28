@@ -1037,7 +1037,7 @@
           <div class="flex flex-col gap-gutter-xs text-center max-w-2xl mx-auto">
             <span class="font-label text-label-lg text-light-secondary">مسیر همکاری و تعرفه</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">برای مشاوره و سفارش کابینت چه گزینه‌هایی دارم؟</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant">هر پروژه منحصربه‌فرد است؛ اما همیشه از همان ابتدا می‌دانید چه چیزی دریافت می‌کنید و هزینه‌ها چگونه محاسبه می‌شود.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">سه مسیر همکاری دارید: مشاورهٔ اولیهٔ رایگان، طراحی و اجرای کامل کابینت، یا همکاری حرفه‌ای برای طراحان داخلی و معماران. هر پروژه منحصربه‌فرد است؛ اما همیشه از همان ابتدا می‌دانید چه چیزی دریافت می‌کنید و هزینه‌ها چگونه محاسبه می‌شود.</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
@@ -1120,8 +1120,9 @@
                     <label for="est-meters" class="font-label text-label-lg text-light-on-surface">۲. متراژ تقریبی (متر طول)</label>
                     <span id="est-meters-val" class="font-mono text-title-md text-light-primary">۸ متر</span>
                   </div>
-                  <input id="est-meters" data-rate-min="45" data-rate-max="60" type="range" dir="ltr" style="direction:ltr;transform:scaleX(-1)" min="3" max="20" value="8" class="w-full accent-light-primary cursor-pointer">
+                  <input aria-describedby="est-linear-meter-help" id="est-meters" data-rate-min="45" data-rate-max="60" type="range" dir="ltr" style="direction:ltr;transform:scaleX(-1)" min="3" max="20" value="8" class="w-full accent-light-primary cursor-pointer">
                   <div dir="rtl" class="flex justify-between font-label text-label-sm text-light-on-surface-variant"><span>۳ متر</span><span>۲۰ متر</span></div>
+                  <p id="est-linear-meter-help" class="font-body text-body-md text-light-on-surface-variant">متر طول، طول کابینت اجراشده را نشان می‌دهد و با مساحت کف آشپزخانه یکی نیست.</p>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
@@ -1139,6 +1140,17 @@
                 <p class="font-body text-body-md text-light-on-primary/80">این عدد برآورد اولیه است، نه پیش‌فاکتور. نرخ متریال و شمول حمل و نصب پس از استعلام مشخص می‌شود.</p>
                 <a id="est-wa-link" href="https://wa.me/989224011362?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A7%D8%B2%20%D8%A8%D8%B1%D8%A2%D9%88%D8%B1%D8%AF%DA%AF%D8%B1%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D8%AF%D9%86%D8%AC%20%D9%86%D9%88%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85%3A%0A%D9%85%D8%AA%D8%B1%DB%8C%D8%A7%D9%84%3A%20%D9%81%D9%88%D9%82%E2%80%8C%D9%85%D8%A7%D8%AA%20%2F%20%D8%B3%D9%88%D9%BE%D8%B1%D9%85%D8%A7%D8%AA%20%D8%B6%D8%AF%D9%84%DA%A9%20%28%D9%85%D8%AF%D8%B1%D9%86%20%DA%AF%D8%B1%D9%85%29%0A%D9%85%D8%AA%D8%B1%D8%A7%DA%98%20%D8%AA%D9%82%D8%B1%DB%8C%D8%A8%DB%8C%3A%208%20%D9%85%D8%AA%D8%B1%20%D8%B7%D9%88%D9%84%0A%D8%B3%D8%B7%D8%AD%20%DB%8C%D8%B1%D8%A7%D9%82%20%D9%88%20%D8%B5%D9%81%D8%AD%D9%87%3A%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%20%28%DB%8C%D8%B1%D8%A7%D9%82%20%D8%A2%D8%B1%D8%A7%D9%85%E2%80%8C%D8%A8%D9%86%D8%AF%20%2B%20%D8%B5%D9%81%D8%AD%D9%87%20HPL%20%D8%B6%D8%AF%D8%A2%D8%A8%29%0A%D8%A8%D8%A7%D8%B2%D9%87%20%D8%A8%D8%B1%D8%A2%D9%88%D8%B1%D8%AF%20%D8%A7%D9%88%D9%84%DB%8C%D9%87%3A%20360%20%D8%AA%D8%A7%20480%20%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86%20%D8%AA%D9%88%D9%85%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:opacity-95 text-center font-label text-label-lg transition-opacity">ارسال همین برآورد به واتساپ</a>
               </div>
+            </div>
+
+            <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">برای استعلام دقیق‌تر چه اطلاعاتی بفرستم؟</h3>
+              <ul class="mt-2 font-body text-body-md text-light-on-surface-variant">
+                <li>• چند عکس از آشپزخانه</li>
+                <li>• طول تقریبی دیوارها و ارتفاع سقف</li>
+                <li>• محل سینک و اجاق</li>
+                <li>• وجود جزیره یا کمد قدی</li>
+                <li>• سبک یا متریال دلخواه و محدودهٔ پروژه</li>
+              </ul>
             </div>
           </div>
         </div>
