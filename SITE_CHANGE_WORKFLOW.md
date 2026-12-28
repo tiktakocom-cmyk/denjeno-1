@@ -22,8 +22,10 @@ Add other shared data (contact details, Neshan, ratings, payment/warranty) as se
 
 ## Shared footer
 
-Edit `data/footer.json` for shared footer contact facts and link destinations. Run
-`bash scripts/build-homepage.sh` and `python3 scripts/sync-footer.py`, then commit the
-rendered HTML with the data change. CI checks for drift. Existing page layouts
-remain in their own HTML; footer data is resolved before deployment, not fetched
-by the browser. Redirect stubs do not have a footer; the actual 404 page does.
+The homepage's `homepage-build/src/components/Footer.tsx` is the template for
+all content pages. Edit it for markup or `data/footer.json` for shared facts and
+link destinations. Run `bash scripts/build-homepage.sh` followed by
+`python3 scripts/sync-footer.py`. The sync copies the rendered template, adapts
+local links, and exports a namespaced stylesheet for internal pages. Commit the
+generated HTML and CSS; CI checks for drift and verifies desktop/mobile layout.
+Redirect stubs are excluded; the content-bearing 404 page is included.
