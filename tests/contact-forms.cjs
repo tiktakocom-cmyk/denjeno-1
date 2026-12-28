@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
             return route.fulfill({
               status: scenario === 'http-error' ? 503 : 200,
               headers: { 'access-control-allow-origin': '*' },
-              json: { success: scenario !== 'rejected' },
+              json: { success: scenario !== 'rejected', stored: true, notified: true },
             });
           });
           await page.goto(pathToFileURL(path.resolve(file)).href);
@@ -35,11 +35,12 @@ const { chromium } = require('playwright');
           const name = form.locator('[name=name]');
           const phone = form.locator('[name=phone]');
           const notes = form.locator('[name=message]');
-          const successText = (await status.locator('p').textContent()).trim();
+          const successText = source === 'home' ? 'درخواست شما با موفقیت ثبت شد. تیم دنج نو از طریق روش انتخابی با شما تماس می‌گیرد.' : (await status.locator('p').textContent()).trim();
           await name.fill('نمونهٔ آزمایشی');
           await phone.fill('۰۹۱۲۰۰۰۰۰۰۰');
           await notes.fill('توضیحات آزمایشی');
           await button.click();
+          await status.getByText(/در حال ارسال/).waitFor();
           assert(await button.isDisabled());
           assert.match(await status.innerText(), /در حال ارسال/);
           // Exercise duplicate submit events while the first request is pending.

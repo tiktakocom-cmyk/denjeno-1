@@ -36,15 +36,13 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
     await cabinet.close();
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const id of ['est-material', 'est-tier']) {
-        await page.locator(`#${id}`).evaluate(select => {
-          const style = getComputedStyle(select);
-          if (style.direction !== 'rtl' || style.appearance !== 'none' ||
-              !['16px 50%', 'left 16px 50%'].includes(style.backgroundPosition) || style.backgroundImage === 'none' ||
-              parseFloat(style.paddingLeft) < 44 || parseFloat(style.paddingRight) !== 18) {
-            throw new Error(`Unexpected RTL dropdown styles for ${select.id}: ${[style.direction,style.appearance,style.backgroundPosition,style.backgroundImage,style.paddingLeft,style.paddingRight]}`);
-          }
-        });
+      for (const [name, count] of [['est-material', 4], ['est-tier', 2]]) {
+        const cards = page.locator(`input[name="${name}"]`);
+        assert.equal(await cards.count(), count);
+        assert(await cards.evaluateAll(nodes => nodes.every(node => {
+          const card = node.closest('label');
+          return card && getComputedStyle(card).direction === 'rtl' && card.clientWidth > 0 && card.scrollWidth <= card.clientWidth;
+        })));
       }
       if (width !== 320 && process.env.ESTIMATOR_SCREENSHOT_DIR) {
         await page.locator('#estimator').screenshot({ path: path.join(process.env.ESTIMATOR_SCREENSHOT_DIR, `estimator-rtl-${width}.png`) });
@@ -75,8 +73,8 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
       assert.match(await message(), new RegExp(expected(20)));
     }
     const resultBox = result.locator('..');
-    const material = page.locator('#est-material');
-    const tier = page.locator('#est-tier');
+    const material = page.locator('input[name=est-material]');
+    const tier = page.locator('input[name=est-tier]');
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => document.fonts.ready);
@@ -88,16 +86,16 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
       for (const amount of ['3', '6', '8', '10', '20']) {
         await range.fill(amount);
         for (const materialIndex of [0, 3]) {
-          await material.selectOption({ index: materialIndex });
+          await material.nth(materialIndex).locator('..').click();
           for (const tierIndex of [0, 1]) {
-            await tier.selectOption({ index: tierIndex });
+            await tier.nth(tierIndex).locator('..').click();
             assert.match(await message(), new RegExp(expected(Number(amount))));
             assert.deepEqual(await size(), initial, `Result box resized at ${width}px and ${amount}m`);
           }
         }
       }
       assert(await result.evaluate(el => {
-        const [amount, unit] = [...el.children].map(node => node.getBoundingClientRect());
+        const [amount, unit] = [...el.querySelector('p').children].map(node => node.getBoundingClientRect());
         return el.scrollWidth <= el.clientWidth && unit.right <= amount.left &&
           unit.bottom > amount.top && unit.top < amount.bottom;
       }), `Currency must fit on the left of the amount at ${width}px`);
