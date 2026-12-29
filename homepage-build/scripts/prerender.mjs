@@ -50,8 +50,14 @@ export function splitAtRoot(html) {
   };
 }
 
+/** React SSR emits these prop names; serialize HTML attributes in standard form. */
+const normalizeHtmlAttributes = (markup) => markup.replace(
+  /\b(imageSrcSet|imageSizes|fetchPriority)=/g,
+  (_, name) => `${name.toLowerCase()}=`,
+);
+
 /** Keep the generated root stable across rebuilds. */
-export const wrapRoot = (markup) => `<div id="root">${markup}</div>`;
+export const wrapRoot = (markup) => `<div id="root">${normalizeHtmlAttributes(markup)}</div>`;
 
 async function main() {
   const checkOnly = process.argv.includes("--check");
