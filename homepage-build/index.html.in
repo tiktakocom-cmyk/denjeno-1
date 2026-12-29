@@ -67,11 +67,6 @@
           "url": "https://www.denjeno.com/images/denjeno-logo-512-green-gold.png",
           "width": 512,
           "height": 512,
-          "creator": [{"@type": "Organization", "name": "دنج نو (DENJENO)"}, {"@type": "Person", "name": "حامد بغیری"}],
-          "license": "https://www.denjeno.com/image-licenses/",
-          "acquireLicensePage": "https://www.denjeno.com/image-licenses/",
-          "creditText": "دنج نو (DENJENO)",
-          "copyrightNotice": "© دنج نو (DENJENO) — همهٔ حقوق محفوظ است",
           "caption": "لوگوی دنج نو"
         },
         "image": [
@@ -204,12 +199,7 @@
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://www.denjeno.com/images/home-kitchen-neoclassic.webp",
-          "creator": [{"@type": "Organization", "name": "دنج نو (DENJENO)"}, {"@type": "Person", "name": "حامد بغیری"}],
-          "license": "https://www.denjeno.com/image-licenses/",
-          "acquireLicensePage": "https://www.denjeno.com/image-licenses/",
-          "creditText": "دنج نو (DENJENO)",
-          "copyrightNotice": "© دنج نو (DENJENO) — همهٔ حقوق محفوظ است"
+          "url": "https://www.denjeno.com/images/home-kitchen-neoclassic.webp"
         }
       }
     ]
@@ -487,7 +477,7 @@
   ]
 }
 </script>
-  <script src="assets/js/analytics.js?v=2" defer data-delay-after-load="4000" data-clarity="ztngv6swno"></script>
+  <script src="assets/js/analytics.js?v=2" defer data-delay-after-load="50" data-clarity="ztngv6swno"></script>
   <link rel="stylesheet" href="assets/css/winter-grandpa.css?v=2">
 
   <script type="application/ld+json">
