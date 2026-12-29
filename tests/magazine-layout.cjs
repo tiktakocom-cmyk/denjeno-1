@@ -153,6 +153,16 @@ async function check() {
           }
           assert(await page.locator('.mag-contents nav a').evaluateAll(links => links.every(link => document.getElementById(link.hash.slice(1)))), label);
         }
+        if (path.basename(path.dirname(file)) === 'osta-edar-and-voroojak') {
+          const photos = page.locator('main img');
+          assert.equal(await photos.count(), 6, label);
+          const sources = await photos.evaluateAll(async images => {
+            for (const image of images) image.loading = "eager";
+            await Promise.all(images.map(image => image.decode()));
+            return images.map(image => image.getAttribute('src'));
+          });
+          assert.equal(new Set(sources).size, sources.length, label);
+        }
         assert(layout.validOrder, `${label}: component CSS must follow site.css`);
         assert.deepEqual(layout.competingClasses, [], label);
         assert(!layout.overflow && layout.sideScroll <= 1, `${label}: horizontal overflow`);
