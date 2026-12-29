@@ -24,8 +24,8 @@ DC_CREATOR = '{http://purl.org/dc/elements/1.1/}creator'
 CORE_PATHS = ['index.html', 'about/index.html', 'portfolio/index.html',
               'services/index.html', 'magazine/index.html']
 REFERENCE_PATHS = ['cabinet-price/index.html', 'image-licenses/index.html']
-EXPECTED_ARTICLES = 17
-EXPECTED_SITEMAP_URLS = 24
+EXPECTED_ARTICLES = 18
+EXPECTED_SITEMAP_URLS = 25
 PERSIAN_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 JALALI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
                  'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
@@ -305,7 +305,7 @@ def check_magazine_index(markup, canonical, nodes, articles, errors):
             errors.append(f'magazine: ItemList title differs for {url}')
     reset = re.search(r'<button\b[^>]*id="journal-reset-btn"[^>]*>(.*?)</button\s*>',
                       markup, re.S | re.I)
-    if not reset or '۱۷' not in text_content(reset.group(1)):
+    if not reset or '۱۸' not in text_content(reset.group(1)):
         errors.append('magazine: reset label must show all 17 articles')
 
 
