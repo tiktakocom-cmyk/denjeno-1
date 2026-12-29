@@ -2,6 +2,7 @@
   const root = document.querySelector('#winter-grandpa');
   const main = document.querySelector('main');
   if (!root || !main) return;
+  if (root.hasAttribute('data-grandpa-disabled')) return;
   if (main.classList.contains('mag-page')) {
     const button = root.querySelector('.grandpa-character');
     const bubble = root.querySelector('.grandpa-bubble');
