@@ -155,7 +155,11 @@ async function check() {
         }
         if (path.basename(path.dirname(file)) === 'osta-edar-and-voroojak') {
           const photos = page.locator('main img');
-          assert.equal(await photos.count(), 6, label);
+          assert.equal(await photos.count(), 4, label);
+          const player = page.locator('#sec-reels video[controls][playsinline][preload="none"]');
+          assert.equal(await player.count(), 1, label);
+          assert.match(await player.locator('source').getAttribute('src'), /osta-voroojak-first-meeting\.mp4$/, label);
+          assert.equal(await page.locator('#sec-reels iframe, #sec-reels a[href*="aparat"]').count(), 0, label);
           const sources = await photos.evaluateAll(async images => {
             for (const image of images) image.loading = "eager";
             await Promise.all(images.map(image => image.decode()));
