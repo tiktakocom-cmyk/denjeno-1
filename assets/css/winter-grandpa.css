@@ -1,6 +1,6 @@
 #winter-grandpa { position:absolute; z-index:24; left:0; top:0; width:0; height:0; direction:rtl; }
 #winter-grandpa[hidden], #winter-grandpa [hidden] { display:none; }
-.grandpa-frame { position:absolute; inset:0; width:100%; height:100%; }
+.grandpa-frame { pointer-events: none; position:absolute; inset:0; width:100%; height:100%; }
 .grandpa-character { position:absolute; bottom:0; left:0; transform:translateX(-50%); height:clamp(88px,13vw,116px); aspect-ratio:192/286; border:0; padding:0; background:none; cursor:pointer; }
 #winter-grandpa[data-pose="peek"] .grandpa-character { clip-path:inset(0 0 var(--grandpa-clip, 70%) 0); }
 #winter-grandpa[data-pose="offer"] .grandpa-frame { animation:grandpa-laugh .55s ease-in-out 3; transform-origin:50% 100%; }
@@ -20,6 +20,7 @@
   transform-origin: center bottom;
   transform: translateY(var(--grandpa-bob, 0px)) rotate(var(--grandpa-lean, 0deg)) scaleX(var(--grandpa-facing, 1));
 }
+#winter-grandpa:not(.grandpa-article):is([data-pose="peek"], [data-pose="walk"], [data-pose="jump"]) .grandpa-character { pointer-events: none; cursor: default; }
 
 /* Article-only entrance: peek around the left edge, then reveal the greeting. */
 #winter-grandpa.grandpa-article { position: fixed; left: 12px; top: var(--grandpa-article-top, 132px); }
