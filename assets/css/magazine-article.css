@@ -112,4 +112,5 @@
 @media (min-width: 1024px) {
   .mag-page > section:first-of-type > div { align-items: center; }
   .mag-page > section:first-of-type .max-w-4xl { width: 100%; }
+  .mag-page > section:first-of-type .mag-cover { width: 100%; }
 }
