@@ -107,3 +107,9 @@
 .mag-copyable { border-inline-start: 3px solid #d9bf83; background: #f3ecdd; border-radius: .75rem; padding: 1rem 1.25rem; }
 .mag-copy-btn { align-self: flex-start; padding: .375rem 1rem; border-radius: 999px; border: 1px solid #a8874e; color: #1e3a2f; font-size: .875rem; font-weight: 700; cursor: pointer; background: transparent; }
 .mag-copy-btn:hover { background: #e9e0cb; }
+/* Desktop article hero: center the headline block instead of leaving
+   the sidebar-width column empty beside it. Text stays right-aligned. */
+@media (min-width: 1024px) {
+  .mag-page > section:first-of-type > div { align-items: center; }
+  .mag-page > section:first-of-type .max-w-4xl { width: 100%; }
+}
