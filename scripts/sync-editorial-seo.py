@@ -24,8 +24,6 @@ DC_CREATOR = '{http://purl.org/dc/elements/1.1/}creator'
 CORE_PATHS = ['index.html', 'about/index.html', 'portfolio/index.html',
               'services/index.html', 'magazine/index.html']
 REFERENCE_PATHS = ['cabinet-price/index.html', 'image-licenses/index.html']
-EXPECTED_ARTICLES = 19
-EXPECTED_SITEMAP_URLS = 26
 PERSIAN_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 JALALI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
                  'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
@@ -288,16 +286,16 @@ def check_magazine_index(markup, canonical, nodes, articles, errors):
             errors.append(f'magazine: archive card title differs for {url}')
     lists = [node for node in nodes if isinstance(node, dict)
              and node.get('@type') == 'ItemList' and node.get('itemListElement')]
-    if cards != EXPECTED_ARTICLES:
-        errors.append(f'magazine: expected {EXPECTED_ARTICLES} visible cards, found {cards}')
+    if cards != len(article_urls):
+        errors.append(f'magazine: expected {len(article_urls)} visible cards, found {cards}')
     if len(lists) != 1 or not isinstance(lists[0].get('itemListElement'), list):
         errors.append('magazine: expected one article ItemList')
         return
     entries = lists[0]['itemListElement']
     urls = [entry.get('url') for entry in entries]
-    if len(entries) != EXPECTED_ARTICLES or set(urls) != set(article_urls):
+    if len(entries) != len(article_urls) or set(urls) != set(article_urls):
         errors.append('magazine: ItemList does not contain exactly the article inventory')
-    if [entry.get('position') for entry in entries] != list(range(1, EXPECTED_ARTICLES + 1)):
+    if [entry.get('position') for entry in entries] != list(range(1, len(entries) + 1)):
         errors.append('magazine: ItemList positions must be consecutive')
     for entry in entries:
         url = entry.get('url')
@@ -305,8 +303,8 @@ def check_magazine_index(markup, canonical, nodes, articles, errors):
             errors.append(f'magazine: ItemList title differs for {url}')
     reset = re.search(r'<button\b[^>]*id="journal-reset-btn"[^>]*>(.*?)</button\s*>',
                       markup, re.S | re.I)
-    if not reset or str(EXPECTED_ARTICLES).translate(PERSIAN_DIGITS) not in text_content(reset.group(1)):
-        errors.append(f'magazine: reset label must show all {EXPECTED_ARTICLES} articles')
+    if not reset or str(len(article_urls)).translate(PERSIAN_DIGITS) not in text_content(reset.group(1)):
+        errors.append(f'magazine: reset label must show all {len(article_urls)} articles')
 
 
 def check_feed(posts, errors):
@@ -406,8 +404,6 @@ def main():
     core_files = [ROOT / path for path in CORE_PATHS]
     reference_files = [ROOT / path for path in REFERENCE_PATHS]
     files = core_files + article_files + reference_files
-    if len(article_files) != EXPECTED_ARTICLES:
-        raise SystemExit(f'Expected {EXPECTED_ARTICLES} magazine articles, found {len(article_files)}')
     dates = json.loads((ROOT / 'scripts/editorial-page-dates.json').read_text())
     errors = []
     posts = {}
@@ -464,8 +460,8 @@ def main():
     seen = [row.findtext('s:loc', namespaces=NS) for row in rows]
     if len(seen) != len(set(seen)):
         errors.append('sitemap: duplicate URLs')
-    if len(seen) != EXPECTED_SITEMAP_URLS:
-        errors.append(f'sitemap: expected {EXPECTED_SITEMAP_URLS} URLs, found {len(seen)}')
+    if len(seen) != len(page_records):
+        errors.append(f'sitemap: expected {len(page_records)} URLs, found {len(seen)}')
     expected_urls = set(page_records)
     if set(seen) != expected_urls:
         errors.append(f'sitemap: URL inventory differs (missing={sorted(expected_urls-set(seen))}, extra={sorted(set(seen)-expected_urls)})')

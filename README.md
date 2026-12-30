@@ -14,6 +14,7 @@
 - `cabinet-price/index.html` — قیمت کابینت و برآوردگر آنلاین
 - `image-licenses/index.html` — حقوق استفاده از تصاویر
 - مقالات مجله (۱۹ صفحه):
+<!-- GENERATED:MAGAZINE-ARTICLES:START -->
   - `magazine/closet-room-vs-wardrobe/`
   - `magazine/membrane-vs-highgloss-cabinet/`
   - `magazine/modern-iranian-kitchen/`
@@ -30,7 +31,10 @@
   - `magazine/ducted-vs-recirculating-hood/`
   - `magazine/top-cabinet-makers-iran/`
   - `magazine/pencil-behind-ear-cabinet-industry/`
-
+  - `magazine/compare-cabinet-quotes/`
+  - `magazine/osta-edar-and-voroojak/`
+  - `magazine/cabinet-measurement-guide/`
+<!-- GENERATED:MAGAZINE-ARTICLES:END -->
 ## ساختار پوشه‌ها
 
 - `tailwind.config.js` — توکن‌های رنگی پالت سبز جنگلی و طلایی مات
