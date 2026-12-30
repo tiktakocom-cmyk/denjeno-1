@@ -11,7 +11,9 @@ async function check() {
     const directories = fs.readdirSync('magazine', { withFileTypes: true });
     const articles = directories.filter(entry => entry.isDirectory())
       .map(entry => path.resolve('magazine', entry.name, 'index.html'))
-      .filter(file => fs.existsSync(file));
+      .filter(file => fs.existsSync(file))
+      // Redirect alias directories are not articles.
+      .filter(file => !fs.readFileSync(file, 'utf8').includes('http-equiv="refresh"'));
     assert(articles.length > 0);
     const archiveUrl = pathToFileURL(path.resolve('magazine/index.html')).href;
     for (const width of [390, 1440]) {
