@@ -66,7 +66,7 @@ export function Hero() {
           <div className="grid grid-cols-3 gap-3">
             {HERO.tiles.map((tile) => (
               <figure key={tile.caption} className="overflow-hidden rounded-xl border border-line bg-paper">
-                <Picture photo={tile.photo} alt={tile.alt} ratio="aspect-[4/3]" eager />
+                <Picture photo={tile.photo} alt={tile.alt} ratio="aspect-[4/3]" />
                 <figcaption className="border-t border-line px-2 py-2 text-center text-xs leading-5 font-medium text-ink">
                   {tile.caption}
                 </figcaption>
