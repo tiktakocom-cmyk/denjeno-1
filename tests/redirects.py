@@ -26,6 +26,11 @@ EXPECTED_ALIASES = {
     'magazine/kitchen-worktop-height.html',
     'magazine/round-tablecloth-shape.html',
     'magazine/wall-cabinet-height.html',
+    'magazine/modern-cabinet-design/index.html',
+    'magazine/cabinet-contract-checklist/index.html',
+    'magazine/air-fryer-cabinet-design/index.html',
+    'magazine/wall-cabinet-design/index.html',
+    'magazine/round-cabinet-design/index.html',
 }
 
 
@@ -66,6 +71,7 @@ def main():
         if 'post' in path.relative_to(ROOT).parts
         or path.parent == ROOT and path.name in {'about.html', 'journal.html', 'projects.html', 'services.html'}
         or path.parent == ROOT / 'magazine' and path.name != 'index.html'
+        or path.parent.parent == ROOT / 'magazine' and path.name == 'index.html' and 'http-equiv="refresh"' in path.read_text()
     }
     missing = EXPECTED_ALIASES - aliases.keys()
     if missing:

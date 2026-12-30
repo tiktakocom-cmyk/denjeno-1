@@ -55,6 +55,7 @@
         "name": "دنج نو",
         "alternateName": [
           "دنجِ نو",
+          "دنجنو",
           "DENJENO",
           "Denjeno",
           "Dengno"
@@ -178,7 +179,7 @@
         "@id": "https://www.denjeno.com/#website",
         "url": "https://www.denjeno.com/",
         "name": "دنج نو",
-        "alternateName": "DENJENO",
+        "alternateName": ["دنجنو", "DENJENO", "Denjeno"],
         "inLanguage": "fa-IR",
         "publisher": {
           "@id": "https://www.denjeno.com/#organization"
