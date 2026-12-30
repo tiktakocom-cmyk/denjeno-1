@@ -76,16 +76,33 @@ def load_articles():
         for path in sorted(content_dir.glob("*.json")):
             article = json.loads(path.read_text())
             slug = article.get("slug") or path.stem
+            status = article.get("status", "draft")
+            if status not in ("draft", "published", "render-test"):
+                raise SystemExit(f"{slug}: unknown status {status!r}")
+            # render-test converts an existing legacy article for renderer
+            # testing only: it never enters public outputs and is the one
+            # case allowed to share a slug with the legacy inventory.
+            if status == "render-test":
+                continue
             if slug in seen:
                 raise SystemExit(
                     f"duplicate slug {slug}: in {seen[slug]} and {path.relative_to(ROOT)}")
             seen[slug] = str(path.relative_to(ROOT))
-            status = article.get("status", "draft")
             if status == "draft":
                 continue
-            if status != "published":
-                raise SystemExit(f"{slug}: unknown status {status!r}")
             article["slug"] = slug
+            # Managed articles reference author_id; resolve the display
+            # name from the registry instead of duplicating it.
+            if article.get("author_id"):
+                authors = json.loads(
+                    (ROOT / "magazine/templates/authors.json").read_text())
+                author = authors.get(article["author_id"])
+                if not author:
+                    raise SystemExit(f"{slug}: author_id not in registry")
+                article["author"] = author["name"]
+            cover = article.get("cover") or {}
+            if cover.get("src") and not cover.get("url"):
+                cover["url"] = ORIGIN + cover["src"]
             articles[slug] = article
     for slug, article in articles.items():
         for field in ("title", "description", "category", "author",

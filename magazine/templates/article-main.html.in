@@ -45,7 +45,7 @@
                 <span class="font-label text-label-sm text-light-on-surface-variant">نویسندهٔ مقاله</span>
               </div>
             </div>
-            <a href="https://www.denjeno.com/#contact" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-lg text-light-on-surface transition-colors">
+            <a href="https://www.denjeno.com/#contact" class="mag-author-cta inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-lg text-light-on-surface transition-colors">
               <span>درخواست مشاوره کابینت</span>
               <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_back</span>
             </a>

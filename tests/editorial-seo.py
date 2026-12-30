@@ -20,7 +20,8 @@ def run(root):
 # outputs must reconcile independently. Site consistency CI runs this file,
 # so a drifted generator output fails the PR here.
 for command in ([sys.executable, 'scripts/sync-magazine-inventory.py', '--check'],
-                [sys.executable, 'scripts/check-magazine-outputs.py']):
+                [sys.executable, 'scripts/check-magazine-outputs.py'],
+                [sys.executable, 'tests/magazine-render-parity.py']):
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     print(result.stdout.strip())

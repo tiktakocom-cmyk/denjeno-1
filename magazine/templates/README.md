@@ -2,7 +2,7 @@
 
 ## انتخاب مرجع
 
-هر ۱۸ مقالهٔ موجود بر اساس ساختار HTML بررسی شدند؛ معیار، پوشش مؤلفه‌های قابل استفادهٔ مجدد بود، نه طول متن. همه کارت نویسنده و فهرست مطالب دارند. گروه‌بندی زیر نتیجهٔ بررسی است:
+هر ۱۹ مقالهٔ موجود بر اساس ساختار HTML بررسی شدند؛ معیار، پوشش مؤلفه‌های قابل استفادهٔ مجدد بود، نه طول متن. همه کارت نویسنده و فهرست مطالب دارند. گروه‌بندی زیر نتیجهٔ بررسی است:
 
 | گروه | مقاله‌ها | نتیجه برای قالب |
 |---|---|---|
@@ -15,7 +15,7 @@
 
 ## استفاده
 
-از `example.json` کپی بگیر و عنوان، معرفی، تصویر شاخص و بخش‌ها را جایگزین کن. ورودی HTML نمی‌گیرد. بلوک‌ها: `text`، `figure`، `table`، `tip`، `checklist`، `faq` و `video`. `related` اختیاری است. فایل‌های تصویر و ویدئو باید قبلاً در `images/` و `videos/` قرار گرفته و برای استفاده تأیید شده باشند. اگر فیلد `author` را ندهید، نویسنده مهندس حامد بغیری است. فقط در صورت درخواست صریح کاربر، نویسندهٔ دیگری از `authors.json` انتخاب می‌شود. فعلاً فقط پروفایل تأییدشدهٔ مهندس حامد بغیری در فهرست است؛ برای افزودن فرد دیگر، ابتدا پیوند هویت، تصویر و نقش او را تأیید کن.
+از `example.json` کپی بگیر و عنوان، معرفی، تصویر شاخص و بخش‌ها را جایگزین کن. ورودی HTML نمی‌گیرد. بلوک‌ها: `text`، `figure`، `table`، `tip`، `checklist`، `faq`، `video`، `article_link`، `verdict`، `quote`، `copyable` و `cta`. `related` اختیاری است. فایل‌های تصویر و ویدئو باید قبلاً در `images/` و `videos/` قرار گرفته و برای استفاده تأیید شده باشند. نویسنده با `author_id` از رجیستری `authors.json` انتخاب می‌شود؛ پیش‌فرض `hamed-bogheyri` است. فقط در صورت درخواست صریح کاربر، نویسندهٔ دیگری انتخاب می‌شود. فعلاً فقط پروفایل تأییدشدهٔ مهندس حامد بغیری در فهرست است؛ برای افزودن فرد دیگر، ابتدا پیوند هویت، تصویر و نقش او را تأیید کن.
 
 ```sh
 python3 scripts/render-magazine-preview.py magazine/templates/example.json
@@ -30,3 +30,16 @@ python3 scripts/render-magazine-preview.py magazine/templates/example.json
 - `node tests/magazine-preview.cjs` دو ورودی مستقل را در پنج عرض بررسی می‌کند و در ۳۹۰ و ۱۴۴۰ پیکسل تصویر می‌گیرد. مقالهٔ راهنمای اندازه‌گیری فقط مرجع مقایسهٔ هندسه در آزمون است، نه منبع تولید.
 
 پیش از انتشار، تصمیم هیرو را در QC ثبت کن: انتخاب تصویر موجود پس از بررسی ارتباط، مجوز و تکرار، یا ساخت تصویر تازه با Google Nano Banana 3. هیروی موقت فقط برای پیش‌نمایش است.
+
+## مقالهٔ مدیریت‌شده و انتشار (فاز ۲)
+
+منبع مقالهٔ جدید `magazine/content/<slug>.json` است و اسکیمای آن در `article-schema.json` همین پوشه آمده است. `seo_title` از عنوان H1 جداست. `published_at` تاریخ تأییدشدهٔ انتشار و `modified_at` تاریخ ثبت‌شدهٔ تغییر است؛ تغییر محتوا اول `modified_at` را آگاهانه جلو می‌برد و بعد هش با فرمان زیر تازه می‌شود:
+
+```sh
+python3 scripts/render-magazine-preview.py magazine/content/<slug>.json --hash
+python3 scripts/render-magazine-preview.py magazine/content/<slug>.json --name <slug>
+python3 scripts/render-magazine-preview.py magazine/content/<slug>.json --publish --check
+python3 scripts/render-magazine-preview.py magazine/content/<slug>.json --publish --write
+```
+
+پیش‌نمایش و نسخهٔ نهایی از یک رندرکننده و بدنهٔ یکسان ساخته می‌شوند و فقط در `noindex`، canonical و فرادادهٔ انتشار فرق دارند؛ `tests/magazine-render-parity.py` این را می‌سنجد. فرمان انتشار فقط فایل آمادهٔ بازبینی در شاخهٔ کاری می‌نویسد و commit، push یا استقرار انجام نمی‌دهد؛ اجرای دوم با همان ورودی بدون diff است. وضعیت‌های `draft` و `render-test` هرگز وارد صفحهٔ عمومی، آرشیو، RSS، sitemap یا llms نمی‌شوند. پس از انتشار مقاله، `python3 scripts/sync-magazine-inventory.py --write` فهرست‌ها را از همان منبع به‌روز می‌کند.
