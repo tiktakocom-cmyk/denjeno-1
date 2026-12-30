@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa-IR" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+${robots_meta}
 <title>${page_title}</title>
 ${description_meta}
+${publication_meta}
 <link rel="stylesheet" href="../../assets/css/site.css?v=6">
-<link rel="stylesheet" href="../../assets/css/magazine-article.css?v=6">
+<link rel="stylesheet" href="../../assets/css/magazine-article.css?v=7">
 <link rel="stylesheet" href="../../assets/css/shared-footer.css">
 <style>
 .editorial-article { scroll-padding-top: 7rem; }
@@ -25,6 +26,6 @@ ${description_meta}
 ${header}
 ${main}
 ${footer}
-<script src="../../assets/js/site.js?v=10" defer></script>
+<script src="../../assets/js/site.js?v=14" defer></script>
 </body>
 </html>

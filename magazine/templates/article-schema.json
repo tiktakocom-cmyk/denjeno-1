@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Denjeno managed magazine article",
+  "type": "object",
+  "required": ["slug", "status", "title", "seo_title", "description", "category", "reading_time", "author_id", "intro", "cover", "sections", "published_at", "modified_at", "content_hash"],
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "status": {"enum": ["draft", "published", "render-test"]},
+    "title": {"type": "string", "description": "Visible H1; separate from seo_title."},
+    "seo_title": {"type": "string", "description": "HTML/OG title; never derived from title."},
+    "description": {"type": "string"},
+    "category": {"type": "string"},
+    "reading_time": {"type": "string"},
+    "author_id": {"type": "string", "description": "Key in magazine/templates/authors.json."},
+    "published_at": {"type": "string", "format": "date-time", "description": "Approved publication date, recorded deliberately."},
+    "modified_at": {"type": "string", "format": "date-time", "description": "Explicit recorded date; a content_hash change requires updating it deliberately."},
+    "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of meaningful content fields; refresh with renderer --hash."},
+    "speakable_intro_index": {"type": "integer", "minimum": 0},
+    "intro": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "cover": {"type": "object", "required": ["src", "width", "height", "alt"]},
+    "sections": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["title", "blocks"], "properties": {"blocks": {"type": "array", "items": {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["text", "figure", "table", "tip", "checklist", "faq", "video", "article_link", "verdict", "quote", "copyable", "cta"]}}}}}}},
+    "related": {"type": "array", "items": {"type": "object", "required": ["slug", "title"]}}
+  },
+  "not": {"required": ["author"]}
+}
