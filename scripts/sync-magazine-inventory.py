@@ -125,6 +125,16 @@ def resolve_orders(inventory, articles):
             raise SystemExit(f"orders.{name}: unknown or unpublished slug {unknown}")
         order += [s for s in articles if s not in order]
         orders[name] = order
+    # Archive cards and their ItemList are newest-first by recorded
+    # publication date, so a newly published article leads the archive
+    # instead of being appended last. The sort is stable: articles
+    # sharing a publication date keep their inventory order. Featured
+    # editor cards live outside the archive grid and are untouched.
+    for name in ("archive", "itemlist"):
+        orders[name] = sorted(
+            orders[name],
+            key=lambda s: parse_dt(articles[s]["published_at"], s, "published_at"),
+            reverse=True)
     sitemap = list(inventory["orders"]["sitemap"])
     if len(sitemap) != len(set(sitemap)):
         raise SystemExit("orders.sitemap: duplicate URL")
