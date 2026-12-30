@@ -44,7 +44,7 @@ export function Footer() {
             <div className="mt-3 flex flex-wrap gap-x-4" data-footer-google>
               {footerData.google.map((item) => (
                 <SiteLink key={item.id} href={item.href} className={`${footerLink} gap-2`}>
-                  <img src={item.icon} alt="" width="20" height="20" />
+                  <img src={item.icon} alt="" width="20" height="20" loading="lazy" />
                   <span>{item.label}{item.badge ? <> <bdi>{item.badge}</bdi></> : null}</span>
                 </SiteLink>
               ))}
