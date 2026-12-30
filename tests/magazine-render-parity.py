@@ -81,10 +81,15 @@ except ValueError as error:
 else:
     raise AssertionError('hash mismatch accepted')
 
-# Inventory: render-test excluded, article count stays at legacy set.
+# Inventory: render-test excluded; published managed articles included.
 _, articles = inventory.load_articles()
 legacy = json.loads((ROOT / 'data/magazine-inventory.json').read_text())
-assert set(articles) == {a['slug'] for a in legacy['articles']}
+managed_published = {
+    json.loads(path.read_text())['slug']
+    for path in (ROOT / 'magazine/content').glob('*.json')
+    if json.loads(path.read_text()).get('status') == 'published'
+}
+assert set(articles) == {a['slug'] for a in legacy['articles']} | managed_published
 
 # Draft exclusion + duplicate slug hard error, via a temporary source.
 draft_path = ROOT / 'magazine/content/phase2-parity-draft.json'

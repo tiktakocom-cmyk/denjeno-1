@@ -42,7 +42,7 @@
                 <span class="font-title text-title-md text-light-on-surface">
                   <a href="${author_url}" rel="author" class="hover:text-light-primary transition-colors underline decoration-light-outline-variant underline-offset-4">${author_name}</a> — ${author_role}
                 </span>
-                <span class="font-label text-label-sm text-light-on-surface-variant">نویسندهٔ مقاله</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">نویسندهٔ مقاله · ${visible_dates}</span>
               </div>
             </div>
             <a href="https://www.denjeno.com/#contact" class="mag-author-cta inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-lg text-light-on-surface transition-colors">
@@ -56,6 +56,7 @@
             <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-low">
               ${cover}
             </div>
+            ${cover_caption}
           </figure>
         </div>
       </section>

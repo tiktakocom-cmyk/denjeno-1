@@ -36,6 +36,50 @@ BLOCK_TYPES = {'text', 'figure', 'table', 'tip', 'checklist', 'faq', 'video',
                'article_link', 'verdict', 'quote', 'copyable', 'cta'}
 
 
+JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند']
+PERSIAN_DIGITS = str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
+
+
+def gregorian_to_jalali(year, month, day):
+    """Small dependency-free conversion for the dates used by the templates."""
+    gregorian_months = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    jalali_months = [31] * 6 + [30] * 5 + [29]
+    gy, gm = year - 1600, month - 1
+    days = (365 * gy + (gy + 3) // 4 - (gy + 99) // 100
+            + (gy + 399) // 400 + day - 1 - 79 + sum(gregorian_months[:gm]))
+    if gm > 1 and ((gy % 4 == 0 and gy % 100 != 0) or gy % 400 == 0):
+        days += 1
+    cycles, days = divmod(days, 12053)
+    jy = 979 + 33 * cycles + 4 * (days // 1461)
+    days %= 1461
+    if days >= 366:
+        days -= 1
+        jy += days // 365
+        days %= 365
+    for index in range(11):
+        if days < jalali_months[index]:
+            index -= 1
+            break
+        days -= jalali_months[index]
+    return jy, index + 2, days + 1
+
+def jalali_label(value):
+    parsed = datetime.fromisoformat(value)
+    year, month, day = gregorian_to_jalali(parsed.year, parsed.month, parsed.day)
+    return f'{day} {JALALI_MONTHS[month - 1]} {year}'.translate(PERSIAN_DIGITS)
+
+
+def visible_dates(data):
+    if not data.get('published_at'):
+        return ''
+    published, modified = data['published_at'], data['modified_at']
+    if published[:10] == modified[:10]:
+        return (f'<time data-editorial-date="published modified" datetime="{published[:10]}">'
+                f'انتشار و آخرین ویرایش: {jalali_label(published)}</time>')
+    return (f'<time data-editorial-date="published" datetime="{published[:10]}">انتشار: {jalali_label(published)}</time>'
+            f' · <time data-editorial-date="modified" datetime="{modified[:10]}">به‌روزرسانی: {jalali_label(modified)}</time>')
+
+
 def content_hash(data):
     payload = {field: data.get(field) for field in HASH_FIELDS}
     canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True,
@@ -306,7 +350,8 @@ def render(data, mode='preview'):
       </div></section>''' if related else ''
     main = Template((TEMPLATES / 'article-main.html.in').read_text()).substitute(
         title=title, category=escape(data['category']), reading_time=escape(data['reading_time']),
-        intro=intro, cover=picture(data['cover']), toc='\n'.join(toc), body='\n'.join(body), related=related_section, author_name=escape(author_name), author_role=escape(author['role']),
+        intro=intro, cover=picture(data['cover']),
+        visible_dates=visible_dates(data), cover_caption=(f'<figcaption>{escape(data["cover"]["caption"])}</figcaption>' if data['cover'].get('caption') else ''), toc='\n'.join(toc), body='\n'.join(body), related=related_section, author_name=escape(author_name), author_role=escape(author['role']),
         author_url=escape(author['href']), author_image=asset(author['image'], 'images'),
         author_width=int(author['width']), author_height=int(author['height']),
     )
