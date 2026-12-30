@@ -1,0 +1,98 @@
+<main id="top" class="mag-page mag-reference editorial-article flex-1">
+
+      <!-- Editorial Article Hero -->
+      <section class="pt-8 pb-10 md:pt-12 md:pb-12 border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+
+          <nav aria-label="مسیر راهنما" class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+            <a href="../../" class="hover:text-light-primary transition-colors">خانه</a>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+            <a href="../../magazine/" class="hover:text-light-primary transition-colors">مجله</a>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+            <span class="text-light-on-surface font-semibold">${title}</span>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-light-secondary-container/20 border border-light-secondary/30 font-label text-label-sm text-light-secondary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">straighten</span>
+              <span>${category}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+              <span>تهران و کرج</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">schedule</span>
+              <span>${reading_time}</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md max-w-4xl">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">${title}</h1>
+            ${intro}
+          </div>
+
+          <!-- Author + Action Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <a href="${author_url}" rel="author" tabindex="-1" aria-hidden="true" class="shrink-0 rounded-xl">
+                <img width="${author_width}" height="${author_height}" src="${author_image}" alt="${author_name}" class="w-12 h-12 rounded-xl object-cover object-[center_25%] border border-light-outline-variant hover:border-light-primary transition-colors">
+              </a>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-light-on-surface">
+                  <a href="${author_url}" rel="author" class="hover:text-light-primary transition-colors underline decoration-light-outline-variant underline-offset-4">${author_name}</a> — ${author_role}
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">نویسندهٔ مقاله</span>
+              </div>
+            </div>
+            <a href="https://www.denjeno.com/#contact" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary font-label text-label-lg text-light-on-surface transition-colors">
+              <span>درخواست مشاوره کابینت</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+
+          <!-- Article Cover Image -->
+          <figure class="mag-cover mt-gutter-xs">
+            <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-low">
+              ${cover}
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Article Layout: Sticky TOC Sidebar + Body -->
+      <section class="py-12 md:py-section bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin mag-layout gap-gutter-xl items-start">
+
+          <!-- Sidebar TOC & CTA -->
+          <aside class="mag-contents flex flex-col gap-gutter-lg min-w-0">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 id="mag-contents-title" class="font-title text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">در این یادداشت</h2>
+              <nav aria-labelledby="mag-contents-title" class="flex flex-col gap-1 font-body text-body-md">${toc}</nav>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm text-light-secondary">مشاوره اختصاصی دنجِ نو</span>
+              <h3 class="font-title text-title-lg text-light-on-surface text-balance">برای پروژه‌ات راهنمایی می‌خوای؟</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                عکس آشپزخانه یا برگهٔ اندازه‌برداری را بفرستید تا برآورد دقیق و نقشه پیشنهادی را آماده کنیم.
+              </p>
+              <a href="https://wa.me/989224011362" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-full px-gutter-md py-3 bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors">
+                <span>درخواست مشاوره رایگان</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="../../magazine/" class="font-label text-label-lg text-light-primary hover:text-light-secondary underline underline-offset-4 transition-colors text-center">
+                بازگشت به آرشیو مجله
+              </a>
+            </div>
+          </aside>
+
+          <!-- Main Article Content -->
+          <article class="mag-body min-w-0 flex flex-col gap-gutter-xl font-body text-body-lg text-light-on-surface leading-relaxed">${body}</article>
+        </div>
+      </section>
+
+      <!-- Related Articles -->
+      ${related}
+
+    </main>
