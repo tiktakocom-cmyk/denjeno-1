@@ -42,7 +42,7 @@ def block(item):
           <img src="{asset('images/cabinet-measurement-osta.webp', 'images')}" width="320" height="239" loading="lazy" decoding="async" alt="تصویرسازی اوستا اِدِر و شاگردش در کارگاه نجاری" class="w-16 h-16 rounded-xl object-cover border border-light-outline shrink-0">
           <div class="flex flex-col gap-1"><div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 font-label text-label-sm">حرف اوستا</span>
-            <span class="font-title text-title-md text-light-on-surface">اوستا اِدِر • {heading}</span>
+            <span class="font-title text-title-md text-light-on-surface">{heading}</span>
           </div><p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">{escape(item['text'])}</p></div>
         </aside>'''
     if kind == 'checklist':

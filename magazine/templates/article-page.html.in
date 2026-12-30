@@ -11,6 +11,7 @@ ${description_meta}
 <link rel="stylesheet" href="../../assets/css/shared-footer.css">
 <style>
 .editorial-article { scroll-padding-top: 7rem; }
+.editorial-article .mag-contents { position: static; max-height: none; overflow-y: visible; }
 .editorial-article .mag-cover img { width: 100%; height: clamp(14rem, 36vw, 26.25rem); object-fit: cover; }
 .editorial-article figure svg { display: block; width: 100%; height: auto; }
 .editorial-tip > img { width: 4rem; height: 4rem; object-fit: cover; flex: none; }
