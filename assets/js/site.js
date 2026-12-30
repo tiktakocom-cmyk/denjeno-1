@@ -586,4 +586,40 @@
     });
     updateEstimator();
   })();
+
+  /* ---------- حالت فعال فهرست مطالب مقاله و دکمه کپی پیام آماده ---------- */
+  (function () {
+    var links = document.querySelectorAll('.mag-contents nav a[href^="#"]');
+    if (links.length && 'IntersectionObserver' in window) {
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[e.target.id];
+            if (a) a.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    }
+    document.querySelectorAll('.mag-copyable').forEach(function (el) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mag-copy-btn';
+      btn.textContent = 'کپی پیام';
+      btn.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+          btn.textContent = 'کپی شد!';
+          setTimeout(function () { btn.textContent = 'کپی پیام'; }, 1800);
+        });
+      });
+      el.after(btn);
+    });
+  })();
 })();

@@ -95,3 +95,42 @@
 @media (min-width: 768px) {
   .mag-reference .mag-cover img { height: 420px; }
 }
+
+/* Quick-fix sample: reading scale, sidebar, table and detail polish. */
+/* Lead: same measure as the article column, larger than body text. */
+.mag-page p.max-w-3xl { text-align: start; max-width: 44rem; font-size: 1.1875rem; line-height: 1.9; color: #40534a; }
+/* Body: 17.5px on a capped measure (about 65-75 characters per line). */
+.mag-body { font-size: 1.09375rem; line-height: 1.9; overflow-wrap: break-word; }
+.mag-body h2 { font-size: 1.625rem; line-height: 1.5; }
+@media (min-width: 1024px) { .mag-body :is(p, li) { max-width: 44rem; } }
+/* Sidebar: never clip under the sticky header; only the TOC list scrolls. */
+@media (min-width: 1024px) and (min-height: 540px) {
+  .mag-contents { top: 5.5rem; max-height: calc(100dvh - 6.5rem); }
+  .mag-contents > div:first-child { flex: 1 1 auto; }
+}
+.mag-contents nav a { border-inline-start: 3px solid transparent; }
+.mag-contents nav a.is-active { background: #e9e0cb; color: #1e3a2f; font-weight: 700; border-inline-start-color: #a8874e; }
+/* Tables: no mid-word breaking, readable size, emphasized total row. */
+.mag-body table { font-size: 1rem; }
+.mag-body table :is(th, td) { overflow-wrap: normal; word-break: normal; }
+.mag-body table caption { caption-side: top; text-align: start; }
+.mag-body tr.mag-total-row { background: #e9e0cb; font-weight: 800; }
+.mag-body tr.mag-total-row :is(th, td) { border-top: 2px solid #a8874e; }
+/* Checklist numbering: custom RTL-safe counters instead of ".1". */
+.mag-body ol { list-style: none; counter-reset: mag-item; padding-inline-start: 0; }
+.mag-body ol > li { counter-increment: mag-item; position: relative; padding-inline-start: 2.375rem; }
+.mag-body ol > li::before { content: counter(mag-item); position: absolute; inset-inline-start: 0; top: .2em; width: 1.625rem; height: 1.625rem; border-radius: 999px; background: #d9bf83; color: #1e3a2f; font-size: .875rem; font-weight: 700; line-height: 1.625rem; text-align: center; }
+/* Author-row consultation CTA duplicates header/sidebar/end CTAs. */
+.mag-author-cta { display: none; }
+/* Meta contrast: darker gold for small labels on cream. */
+.mag-page .text-light-tertiary { color: #7a5c2e; }
+.mag-page .text-label-sm { font-size: .8125rem; }
+/* FAQ affordance and caption styling. */
+.mag-body details > summary { list-style: none; }
+.mag-body details > summary::after { content: "⌄"; flex: none; font-size: 1.25rem; line-height: 1; color: #7a5c2e; transition: transform .2s ease; }
+.mag-body details[open] > summary::after { transform: rotate(180deg); }
+.mag-page figcaption { margin-top: .625rem; padding-inline-start: .75rem; border-inline-start: 3px solid #d9bf83; color: #40534a; font-size: .875rem; line-height: 1.8; }
+/* Ready-to-send message: quote frame with copy button injected by site.js. */
+.mag-copyable { border-inline-start: 3px solid #d9bf83; background: #f3ecdd; border-radius: .75rem; padding: 1rem 1.25rem; }
+.mag-copy-btn { align-self: flex-start; padding: .375rem 1rem; border-radius: 999px; border: 1px solid #a8874e; color: #1e3a2f; font-size: .875rem; font-weight: 700; cursor: pointer; background: transparent; }
+.mag-copy-btn:hover { background: #e9e0cb; }
