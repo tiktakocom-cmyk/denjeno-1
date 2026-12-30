@@ -51,7 +51,7 @@
         {
           "type": "article_link",
           "slug": "cabinet-measurement-guide",
-          "text": "راهنمای اندازه‌گیری کابینت با پلان"
+          "text": "اندازه‌گیری کابینت قبل از سفارش"
         }
       ]
     },
@@ -328,7 +328,7 @@
       "title": "طراحی آشپزخانهٔ کوچک"
     }
   ],
-  "content_hash": "2078c840805a9c0d64aecea9a3de73f594aef13795e4c4a4c2632884b8bd020f",
+  "content_hash": "f96d8f4772b6c2fc52724269482eeddd26ba4d1b2d635b1f7265f5867bc96185",
   "card": {
     "data_category": "guidance",
     "data_topic_group": "guidance",
