@@ -85,6 +85,40 @@ async function check() {
       await page.unroute('**/*');
       console.log(`Magazine archive search, filters, images and metadata passed at ${width}px`);
     }
+    // The consultation must stay visible even when the contents need their own scroll.
+    for (const [width, height] of [[1568, 702], [1366, 600]]) {
+      await page.setViewportSize({ width, height });
+      await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+      for (const file of articles) {
+        const label = `${path.basename(path.dirname(file))} sidebar at ${width}×${height}`;
+        await page.goto(pathToFileURL(file).href);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          const top = document.querySelector('.mag-layout').getBoundingClientRect().top + scrollY;
+          scrollTo({ top: top + 160, behavior: 'instant' });
+        });
+        const sidebar = page.locator('.mag-contents');
+        const toc = sidebar.locator('nav');
+        const cta = sidebar.locator('a[href*="wa.me"]').or(sidebar.getByRole('link', { name: /درخواست مشاوره/ })).first();
+        const initial = await sidebar.boundingBox();
+        await page.evaluate(() => scrollBy({ top: 100, behavior: 'instant' }));
+        assert.equal(await sidebar.evaluate(el => getComputedStyle(el).position), 'sticky', label);
+        assert(Math.abs((await sidebar.boundingBox()).y - initial.y) < 2, label);
+        assert.equal(await sidebar.evaluate(el => getComputedStyle(el).overflowY), 'visible', label);
+        const button = await cta.boundingBox();
+        assert(button && button.y >= 0 && button.y + button.height <= height, `${label}: clipped consultation link`);
+        await toc.locator('a').last().focus();
+        assert(await toc.evaluate(nav => {
+          const link = document.activeElement.getBoundingClientRect();
+          const bounds = nav.getBoundingClientRect();
+          return link.top >= bounds.top - 1 && link.bottom <= bounds.bottom + 1;
+        }), `${label}: final section link is not visible on focus`);
+        await page.keyboard.press('Tab');
+        assert(await cta.evaluate(el => el === document.activeElement), `${label}: consultation is not next in keyboard order`);
+      }
+      await page.unroute('**/*');
+      console.log(`${articles.length} sticky sidebars passed at ${width}×${height}`);
+    }
     // Test the breakpoint itself as well as narrow mobile and wide desktop.
     for (const width of [320, 768, 1023, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
