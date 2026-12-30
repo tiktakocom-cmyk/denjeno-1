@@ -399,10 +399,10 @@ export const MAGAZINE = {
       href: page("magazine/cabinet-contract-tips/"),
     },
     {
-      over: "کمد و کلوزت • ۵ دقیقه",
-      title: "انتخاب بین کمد دیواری تمام‌قد و کلوزت روم",
-      text: "بررسی حداقل عرض، چیدمان خطی تا U شکل و ترکیب با تخت تاشو و نورپردازی مخفی.",
-      href: page("magazine/closet-room-vs-wardrobe/"),
+      over: "اندازه‌گیری و برآورد • ۴ دقیقه",
+      title: "چگونه کابینت آشپزخانه را متر کنیم؟ راهنمای اندازه‌گیری با پلان",
+      text: "با پلان خطی و L‌شکل، طول کابینت زمینی و دیواری را جداگانه اندازه بگیرید و برگهٔ استعلام را آماده کنید.",
+      href: page("magazine/cabinet-measurement-guide/"),
     },
   ],
 } as const;
