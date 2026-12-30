@@ -2,7 +2,7 @@
 
 وب‌سایت استاتیک فارسی و راست‌به‌چپ «دنجِ نو» — طراحی و اجرای کابینت آشپزخانه، کمد دیواری، کلوزت روم، دیوار تلویزیون و بازسازی خانه در تهران و کرج.
 
-این نسخه بر پایه طرح اولیه ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است؛ فهرست فعلی سایت ۲۶ آدرس canonical دارد. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Estedad، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
+این نسخه بر پایه طرح اولیه ۱۹ صفحه‌ای Stitch (فایل `ZIP_DESIGN.zip` در گوگل درایو) ساخته شده است؛ فهرست فعلی سایت ۲۷ آدرس canonical دارد. استایل‌ها با **Tailwind CSS به‌صورت بیلد محلی** در `assets/css/site.css` قرار دارند (بدون CDN) و فونت‌ها (Vazirmatn، Estedad، JetBrains Mono و آیکن‌های Material Symbols) به‌صورت محلی در `assets/fonts/` میزبانی می‌شوند.
 
 ## صفحه‌ها
 
@@ -34,6 +34,7 @@
   - `magazine/compare-cabinet-quotes/`
   - `magazine/osta-edar-and-voroojak/`
   - `magazine/cabinet-measurement-guide/`
+  - `magazine/corner-kitchen-cabinet/`
 <!-- GENERATED:MAGAZINE-ARTICLES:END -->
 ## ساختار پوشه‌ها
 
@@ -45,7 +46,7 @@
 - `image-licenses/` — سیاست حقوق تصاویر اختصاصی دنج نو و درخواست اجازهٔ استفاده
 - `favicon-green.svg` — آیکن برداری سایت با نشان سبز جنگلی و نقطه طلایی روی زمینه عاجی
 - `favicon-green.ico` (۱۶/۳۲/۴۸)، `favicon-32x32-green.png`، `apple-touch-icon-green.png`
-- `robots.txt`، `sitemap.xml` (۲۶ آدرس)، `.nojekyll`
+- `robots.txt`، `sitemap.xml` (۲۷ آدرس)، `.nojekyll`
 
 ## اجرا
 

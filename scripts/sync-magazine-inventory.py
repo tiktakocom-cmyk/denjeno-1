@@ -215,7 +215,7 @@ def card_html(article):
         '                <div class="p-gutter-lg flex flex-col gap-gutter-xs">',
         '                  <div class="flex items-center justify-between font-label text-label-sm">',
         f'                    <span class="text-light-secondary">{esc(card.get("category_label") or article["category"])}</span>',
-        f'                    <span class="text-light-on-surface-variant">{esc(card.get("reading_time", ""))}</span>',
+        f'                    <span class="text-light-on-surface-variant">{esc(card.get("reading_time") or article.get("reading_time", ""))}</span>',
         "                  </div>",
         f'                  <h3 class="font-title text-title-lg text-light-on-surface text-balance"><a href="{slug}/">{esc(article["title"])}</a></h3>',
         f'                  <p class="font-body text-body-md text-light-on-surface-variant">{esc(card.get("description") or article["description"])}</p>',

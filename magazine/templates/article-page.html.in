@@ -21,6 +21,7 @@ ${publication_meta}
 .editorial-article [dir="ltr"] { text-align: right; }
 .editorial-article summary::-webkit-details-marker { display: none; }
 </style>
+  <link rel="stylesheet" href="../../assets/css/shared-footer.css" data-shared-footer-css>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
 ${header}

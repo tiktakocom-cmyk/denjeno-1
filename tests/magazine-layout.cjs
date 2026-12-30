@@ -64,9 +64,9 @@ async function check() {
         };
       });
       assert(!layout.overflow, `Magazine archive overflows at ${width}px`);
-      assert.equal(layout.images, 23);
+      assert.equal(layout.images, articles.length + 4);
       assert.deepEqual(layout.schemaOrder, layout.visibleOrder);
-      assert.deepEqual(layout.schemaPositions, Array.from({length: 19}, (_, i) => i + 1));
+      assert.deepEqual(layout.schemaPositions, Array.from({length: articles.length}, (_, i) => i + 1));
       await page.locator('.journal-tab[data-filter="materials"]').click();
       assert.equal(await page.locator('.journal-card:visible').count(), 4);
       await page.locator('.hot-tag[data-search-term="رنگ"]').click();
@@ -75,7 +75,7 @@ async function check() {
       await page.locator('#journal-search-input').fill('not-a-real-query-10');
       assert(await page.locator('#journal-empty').isVisible());
       await page.locator('#journal-reset-btn').click();
-      assert.equal(await page.locator('.journal-card:visible').count(), 19);
+      assert.equal(await page.locator('.journal-card:visible').count(), articles.length);
       if (width === 390) {
         await page.locator('#magazine-mobile-menu summary').click();
         await page.locator('#magazine-mobile-menu [data-topic="pricing"]').click();
