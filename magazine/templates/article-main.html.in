@@ -35,7 +35,7 @@
           <!-- Author + Action Strip -->
           <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
             <div class="flex items-center gap-gutter-md">
-              <a href="${author_url}" rel="author" tabindex="-1" aria-hidden="true" class="shrink-0 rounded-xl">
+              <a href="${author_url}" rel="author" tabindex="-1" aria-label="${author_name}" class="shrink-0 rounded-xl">
                 <img width="${author_width}" height="${author_height}" src="${author_image}" alt="${author_name}" class="w-12 h-12 rounded-xl object-cover object-[center_25%] border border-light-outline-variant hover:border-light-primary transition-colors">
               </a>
               <div class="flex flex-col gap-0.5">
@@ -68,13 +68,13 @@
           <!-- Sidebar TOC & CTA -->
           <aside class="mag-contents flex flex-col gap-gutter-lg min-w-0">
             <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
-              <h2 id="mag-contents-title" class="font-title text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">در این یادداشت</h2>
+              <p id="mag-contents-title" class="font-title text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant">در این یادداشت</p>
               <nav aria-labelledby="mag-contents-title" class="flex flex-col gap-1 font-body text-body-md">${toc}</nav>
             </div>
 
             <div class="bg-light-surface-container-lowest border border-light-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
               <span class="font-label text-label-sm text-light-secondary">مشاوره اختصاصی دنجِ نو</span>
-              <h3 class="font-title text-title-lg text-light-on-surface text-balance">برای پروژه‌ات راهنمایی می‌خوای؟</h3>
+              <p class="font-title text-title-lg text-light-on-surface text-balance">برای پروژه‌ات راهنمایی می‌خوای؟</p>
               <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
                 عکس آشپزخانه یا برگهٔ اندازه‌برداری را بفرستید تا برآورد دقیق و نقشه پیشنهادی را آماده کنیم.
               </p>

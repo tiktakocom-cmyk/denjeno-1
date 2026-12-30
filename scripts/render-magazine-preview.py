@@ -112,11 +112,13 @@ def asset(path, kind):
     return '../../' + escape(path, quote=True)
 
 
-def picture(item):
+def picture(item, priority=False):
     width, height = item['width'], item['height']
     if any(type(n) is not int or n <= 0 for n in (width, height)):
         raise ValueError('Image dimensions must be positive integers')
-    return f'<img class="block w-full h-auto rounded-xl" src="{asset(item["src"], "images")}" width="{width}" height="{height}" alt="{escape(item["alt"])}">'
+    loading = ('fetchpriority="high" decoding="async"' if priority
+               else 'loading="lazy" decoding="async"')
+    return f'<img class="block w-full h-auto rounded-xl" src="{asset(item["src"], "images")}" width="{width}" height="{height}" {loading} alt="{escape(item["alt"])}">'
 
 
 def block(item):
@@ -253,7 +255,10 @@ def publication_meta(data, author):
     graph = [
         {'@type': 'Organization', '@id': f'{ORIGIN}/#organization',
          'name': 'دنج نو', 'alternateName': ['دنجنو', 'Denjeno'],
-         'url': f'{ORIGIN}/'},
+         'url': f'{ORIGIN}/',
+         'logo': {'@type': 'ImageObject', '@id': f'{ORIGIN}/#logo',
+                  'url': f'{ORIGIN}/images/denjeno-logo-512-green-gold.png',
+                  'width': 512, 'height': 512, 'caption': 'لوگوی دنج نو'}},
         {'@type': 'WebSite', '@id': f'{ORIGIN}/#website', 'name': 'دنج نو',
          'url': f'{ORIGIN}/', 'inLanguage': 'fa-IR'},
         {'@type': 'BlogPosting', '@id': f'{url}#article',
@@ -265,7 +270,10 @@ def publication_meta(data, author):
          'author': {'@type': 'Person', '@id': author_url,
                     'name': author['name'], 'url': author_url},
          'publisher': {'@id': f'{ORIGIN}/#organization'},
-         'image': og_image, 'mainEntityOfPage': url},
+         'image': {'@type': 'ImageObject', 'url': og_image,
+                   'width': og_w, 'height': og_h,
+                   'caption': cover['alt']},
+         'mainEntityOfPage': url},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'خانه',
              'item': f'{ORIGIN}/'},
@@ -288,6 +296,7 @@ def publication_meta(data, author):
     lines = [
         f'<link rel="canonical" href="{url}">',
         f'<link rel="alternate" hreflang="fa-IR" href="{url}">',
+        f'<link rel="alternate" hreflang="x-default" href="{url}">',
         f'<link rel="alternate" type="application/rss+xml" href="{ORIGIN}/feed.xml" title="مجله دنج نو">',
         '<meta property="og:locale" content="fa_IR">',
         '<meta property="og:type" content="article">',
@@ -353,7 +362,7 @@ def render(data, mode='preview'):
       </div></section>''' if related else ''
     main = Template((TEMPLATES / 'article-main.html.in').read_text()).substitute(
         title=title, category=escape(data['category']), reading_time=escape(data['reading_time']),
-        intro=intro, cover=picture(data['cover']),
+        intro=intro, cover=picture(data['cover'], priority=True),
         visible_dates=visible_dates(data), cover_caption=(f'<figcaption>{escape(data["cover"]["caption"])}</figcaption>' if data['cover'].get('caption') else ''), toc='\n'.join(toc), body='\n'.join(body), related=related_section, author_name=escape(author_name), author_role=escape(author['role']),
         author_url=escape(author['href']), author_image=asset(author['image'], 'images'),
         author_width=int(author['width']), author_height=int(author['height']),

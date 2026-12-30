@@ -101,7 +101,8 @@ def visible_author(markup):
     for match in re.finditer(r'<a\b([^>]*)>(.*?)</a\s*>', markup, re.S | re.I):
         attrs = attributes('<a ' + match.group(1) + '>')
         if ('author' in attrs.get('rel', '').lower().split()
-                and attrs.get('aria-hidden', '').lower() != 'true'):
+                and attrs.get('aria-hidden', '').lower() != 'true'
+                and text_content(match.group(2))):
             return text_content(match.group(2)), attrs.get('href', '')
     return None, None
 

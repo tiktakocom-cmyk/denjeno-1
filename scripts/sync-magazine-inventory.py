@@ -125,12 +125,12 @@ def resolve_orders(inventory, articles):
             raise SystemExit(f"orders.{name}: unknown or unpublished slug {unknown}")
         order += [s for s in articles if s not in order]
         orders[name] = order
-    # Archive cards and their ItemList are newest-first by recorded
+    # Archive cards, their ItemList and the RSS feed are newest-first by recorded
     # publication date, so a newly published article leads the archive
     # instead of being appended last. The sort is stable: articles
     # sharing a publication date keep their inventory order. Featured
     # editor cards live outside the archive grid and are untouched.
-    for name in ("archive", "itemlist"):
+    for name in ("archive", "itemlist", "feed"):
         orders[name] = sorted(
             orders[name],
             key=lambda s: parse_dt(articles[s]["published_at"], s, "published_at"),
@@ -304,7 +304,16 @@ def build_sitemap(text, articles, orders):
                 raise SystemExit(f"sitemap order: unknown article {slug}")
             lines.append(sitemap_line(articles[slug]))
         elif url in static:
-            lines.append(static[url])
+            line = static[url]
+            if url == f"{ORIGIN}magazine/":
+                # Archive lastmod tracks the newest recorded article change.
+                latest = max(parse_dt(a["modified_at"], a["slug"], "modified_at")
+                             for a in articles.values())
+                line, n = re.subn(r"<lastmod>[^<]+</lastmod>",
+                                  f"<lastmod>{latest.date().isoformat()}</lastmod>", line)
+                if n != 1:
+                    raise SystemExit("sitemap.xml: magazine lastmod not found exactly once")
+            lines.append(line)
         else:
             raise SystemExit(f"sitemap order: static URL not in current sitemap: {url}")
     body = "\n".join(lines)
