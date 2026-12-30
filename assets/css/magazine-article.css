@@ -9,7 +9,6 @@
 .mag-quote-mark, .mag-gold-button { background: #d9bf83; color: #1e3a2f; }
 .mag-quote-mark { padding: .125em .35em; border-radius: .25rem; }
 .mag-cover img { display: block; width: 100%; height: auto; max-height: 38rem; object-fit: contain; }
-.mag-header .material-symbols-outlined[aria-hidden="true"], .mag-page .material-symbols-outlined[aria-hidden="true"] { font-size: 0; }
 .mag-header #consult-dropdown-close { font-size: 1.5rem; line-height: 1; }
 .mag-header #consult-dropdown-menu { width: min(16rem, calc(100vw - 2rem)); }
 .mag-page :is([id]):target { scroll-margin-top: 6rem; }
