@@ -36,7 +36,7 @@ async function check() {
         assert(await page.locator('.mag-contents nav a').evaluateAll(links => links.length && links.every(link => document.getElementById(link.hash.slice(1)))), label);
         await page.locator('main img').evaluateAll(images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); })));
         assert.equal(await page.locator('.mag-body table, .mag-body video, .mag-body details, .mag-body figure, .mag-body aside').count(), name === 'editorial-technical' ? 5 : 0, label);
-        assert.equal(await page.locator('main a[rel="author"]:not([aria-hidden])').textContent(), 'مهندس حامد بغیری');
+        assert.equal(await page.locator('main a[rel="author"]:not([aria-hidden]):not([tabindex="-1"])').textContent(), 'مهندس حامد بغیری');
         assert.equal(await page.locator('.editorial-tip img[src$="cabinet-measurement-osta.webp"]').count(), name === 'editorial-technical' ? 1 : 0);
         if (name === "editorial-technical") assert.equal(Math.round((await page.locator(".editorial-tip img").boundingBox()).width), 64, label);
         const actual = await geometry();
