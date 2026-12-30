@@ -400,7 +400,10 @@ def main():
     parser.add_argument('--write-sitemap', action='store_true',
                         help='Only update lastmod values, never article dates.')
     args = parser.parse_args()
-    article_files = sorted((ROOT / 'magazine').glob('*/index.html'))
+    article_files = [
+        page for page in sorted((ROOT / 'magazine').glob('*/index.html'))
+        if 'http-equiv="refresh"' not in page.read_text()
+    ]
     core_files = [ROOT / path for path in CORE_PATHS]
     reference_files = [ROOT / path for path in REFERENCE_PATHS]
     files = core_files + article_files + reference_files

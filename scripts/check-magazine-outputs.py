@@ -30,8 +30,12 @@ def main():
 
     # Real article pages and their canonical URLs.
     pages = []
+    dir_aliases = []
     for page in sorted((ROOT / "magazine").glob("*/index.html")):
         markup = page.read_text()
+        if 'http-equiv="refresh"' in markup:
+            dir_aliases.append(page)
+            continue
         match = re.search(r'<link rel="canonical" href="([^"]+)"', markup)
         if not match:
             errors.append(f"{page.relative_to(ROOT)}: missing canonical")
@@ -59,6 +63,13 @@ def main():
         if 'http-equiv="refresh"' not in markup:
             errors.append(f"{alias.relative_to(ROOT)}: alias has no refresh redirect")
         aliases.append(alias.name)
+    for alias in dir_aliases:
+        markup = alias.read_text()
+        match = re.search(r'<link rel="canonical" href="([^"]+)"', markup)
+        target = match.group(1) if match else None
+        if target not in real:
+            errors.append(f"{alias.relative_to(ROOT)}: alias target not an article: {target}")
+        aliases.append(alias.parent.name + "/")
 
     index = (ROOT / "magazine/index.html").read_text()
 
