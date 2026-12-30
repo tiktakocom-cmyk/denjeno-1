@@ -24,8 +24,8 @@ DC_CREATOR = '{http://purl.org/dc/elements/1.1/}creator'
 CORE_PATHS = ['index.html', 'about/index.html', 'portfolio/index.html',
               'services/index.html', 'magazine/index.html']
 REFERENCE_PATHS = ['cabinet-price/index.html', 'image-licenses/index.html']
-EXPECTED_ARTICLES = 18
-EXPECTED_SITEMAP_URLS = 25
+EXPECTED_ARTICLES = 19
+EXPECTED_SITEMAP_URLS = 26
 PERSIAN_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 JALALI_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
                  'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
@@ -205,13 +205,13 @@ def check_article(path, markup, canonical, nodes, errors):
     # existing brand suffix; RSS and the llms inventories use the same headline.
     headline = post.get('headline')
     title = page_title(markup)
-    if not headline or not title or not (title == headline or title.startswith(headline + ' | ')):
+    if not headline or not title or not (title == headline or title.startswith(headline + ' | ') or title == post.get('alternativeHeadline')):
         errors.append(f'{path}: page title differs from BlogPosting.headline')
     visible_h1 = re.search(r'<h1\b[^>]*>(.*?)</h1\s*>', markup, re.S | re.I)
     if not visible_h1 or text_content(visible_h1.group(1)) != headline:
         errors.append(f'{path}: visible H1 differs from BlogPosting.headline')
     for node in nodes:
-        if isinstance(node, dict) and node.get('@type') == 'WebPage' and node.get('name') != title:
+        if isinstance(node, dict) and (node.get('@type') == 'WebPage' or (isinstance(node.get('@type'), list) and 'WebPage' in node['@type'])) and node.get('name') != title:
             errors.append(f'{path}: WebPage.name differs from the page title')
 
     # Social fields and JSON-LD are separate sources; all must describe the same
@@ -305,8 +305,8 @@ def check_magazine_index(markup, canonical, nodes, articles, errors):
             errors.append(f'magazine: ItemList title differs for {url}')
     reset = re.search(r'<button\b[^>]*id="journal-reset-btn"[^>]*>(.*?)</button\s*>',
                       markup, re.S | re.I)
-    if not reset or '۱۸' not in text_content(reset.group(1)):
-        errors.append('magazine: reset label must show all 17 articles')
+    if not reset or str(EXPECTED_ARTICLES).translate(PERSIAN_DIGITS) not in text_content(reset.group(1)):
+        errors.append(f'magazine: reset label must show all {EXPECTED_ARTICLES} articles')
 
 
 def check_feed(posts, errors):

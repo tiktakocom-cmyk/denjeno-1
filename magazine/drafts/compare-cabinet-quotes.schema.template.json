@@ -1,0 +1,149 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.denjeno.com/#organization",
+      "name": "دنج نو",
+      "url": "https://www.denjeno.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.denjeno.com/images/denjeno-logo-green-gold.webp"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.denjeno.com/#website",
+      "url": "https://www.denjeno.com/",
+      "name": "دنج نو",
+      "inLanguage": "fa-IR",
+      "publisher": {
+        "@id": "https://www.denjeno.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.denjeno.com/about/#person-hamed-bogheyri",
+      "url": "https://www.denjeno.com/about/#person-hamed-bogheyri",
+      "name": "حامد بغیری",
+      "honorificPrefix": "مهندس"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "{{CANONICAL_URL}}#primaryimage",
+      "url": "https://www.denjeno.com/images/compare-cabinet-quotes-editorial-cover.webp",
+      "contentUrl": "https://www.denjeno.com/images/compare-cabinet-quotes-editorial-cover.webp",
+      "width": 1600,
+      "height": 900,
+      "encodingFormat": "image/webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{CANONICAL_URL}}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://www.denjeno.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "مجله دنج نو",
+          "item": "https://www.denjeno.com/magazine/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "چطور دو پیش‌فاکتور کابینت را مقایسه کنیم؟",
+          "item": "{{CANONICAL_URL}}"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{CANONICAL_URL}}#webpage",
+      "url": "{{CANONICAL_URL}}",
+      "name": "مقایسه پیش‌فاکتور کابینت | مثال عددی و چک‌لیست",
+      "inLanguage": "fa-IR",
+      "isPartOf": {
+        "@id": "https://www.denjeno.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@id": "{{CANONICAL_URL}}#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "{{CANONICAL_URL}}#breadcrumb"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "@id": "{{CANONICAL_URL}}#faq-1",
+          "name": "آیا هزینهٔ صفحه، حمل و نصب در قیمت کابینت حساب شده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از عبارت «قیمت متری» به‌تنهایی نمی‌شود فهمید. بخواهید نوع و متراژ صفحه، برش جای سینک و گاز، حمل و نصب جداگانه در برگه مشخص شوند و وضعیت هرکدام نوشته شود: در مبلغ لحاظ شده یا جداگانه."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "{{CANONICAL_URL}}#faq-2",
+          "name": "می‌شود پیش‌فاکتور متری را با پیش‌فاکتور یونیت‌به‌یونیت مقایسه کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ جمع اجرای یک نقشهٔ یکسان را مقایسه کنید، نه نرخ متری یک پیشنهاد را با جمع پیشنهاد دیگر. از هر دو مجری بخواهید یونیت‌های زمینی، دیواری و قدی، صفحه و خدمات را برای همان نقشه مشخص کنند."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "{{CANONICAL_URL}}#faq-3",
+          "name": "چرا قیمت دو کابینت‌ساز برای یک آشپزخانه فرق دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعداد و ابعاد یونیت‌ها، جنس و ضخامت ورق، مدل ریل و لولا و دامنهٔ نصب ممکن است متفاوت باشد. اگر اختلاف زیاد است، بپرسید کدام ردیف یا مشخصه فرق دارد، نه فقط اینکه چقدر تخفیف می‌دهند."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "{{CANONICAL_URL}}#faq-4",
+          "name": "برآورد اولیه، پیش‌فاکتور و قرارداد کابینت چه فرقی دارند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "برآورد اولیه برای حدود بودجه است. پیش‌فاکتور پیشنهاد کتبی قیمت و اقلام است. در قرارداد، مشخصات تأییدشده، تعهدات، زمان‌بندی و پرداخت را ثبت کنید. اگر اعتبار پیشنهاد تمام شد، پیش از پرداخت نسخهٔ تازه بگیرید و مشخصات را هم دوباره بررسی کنید، نه فقط مبلغ را."
+          }
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#article-summary"
+        ]
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "{{CANONICAL_URL}}#article",
+      "url": "{{CANONICAL_URL}}",
+      "mainEntityOfPage": {
+        "@id": "{{CANONICAL_URL}}#webpage"
+      },
+      "headline": "چطور دو پیش‌فاکتور کابینت را مقایسه کنیم؟",
+      "description": "چطور یک پیش‌فاکتور ۳۵۰ میلیونی به ۴۰۰ میلیون می‌رسد؟ با مقایسه دو پیش‌فاکتور فرضی ببینید هزینه صفحه، حمل و نصب چطور نتیجه را تغییر می‌دهد.",
+      "image": {
+        "@id": "{{CANONICAL_URL}}#primaryimage"
+      },
+      "author": {
+        "@id": "https://www.denjeno.com/about/#person-hamed-bogheyri"
+      },
+      "publisher": {
+        "@id": "https://www.denjeno.com/#organization"
+      },
+      "datePublished": "{{DATE_PUBLISHED_ISO}}",
+      "inLanguage": "fa-IR",
+      "articleSection": "راهنمای کابینت",
+      "wordCount": 865,
+      "isAccessibleForFree": true
+    }
+  ]
+}

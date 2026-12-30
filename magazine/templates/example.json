@@ -1,0 +1,19 @@
+{
+  "title": "نمونهٔ آزمایشی: آماده‌کردن برگهٔ اندازه‌برداری",
+  "author": "مهندس حامد بغیری",
+  "category": "راهنمای کابینت",
+  "reading_time": "۲ دقیقه مطالعه",
+  "intro": ["این صفحه فقط برای بررسی قالب است و مقالهٔ منتشرشده نیست."],
+  "cover": {"src":"images/cabinet-measurement-cover.webp", "width":1632, "height":656, "alt":"متر نواری کنار کابینت"},
+  "sections": [
+    {"title":"ثبت اندازه‌ها", "blocks":[
+      {"type":"text", "text":"برای هر ردیف یک اندازهٔ جداگانه ثبت کنید."},
+      {"type":"table", "caption":"برگهٔ نمونه", "headers":["ردیف", "طول"], "rows":[["زمینی","___ متر"],["دیواری","___ متر"]]},
+      {"type":"figure", "src":"images/cabinet-measurement-linear.svg", "width":600, "height":343, "alt":"پلان فرضی خطی", "caption":"پلان آموزشی فرضی"},
+      {"type":"tip", "text":"جای بازشوها را روی طرح مشخص کنید."}
+    ]},
+    {"title":"سؤال متداول", "blocks":[{"type":"faq", "items":[["آیا این اندازه برای ساخت کافی است؟", "خیر؛ اندازه‌گیری نهایی باید در محل انجام شود."]]}]},
+    {"title":"آزمون بلوک ویدئو", "blocks":[{"type":"video", "label":"نمونهٔ پخش‌کننده", "poster":"images/osta-story-meeting.webp", "src":"videos/osta-voroojak-first-meeting.mp4"}]}
+  ],
+  "related":[{"slug":"cabinet-measurement-guide", "title":"راهنمای اندازه‌گیری کابینت"}]
+}

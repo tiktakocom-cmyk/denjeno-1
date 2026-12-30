@@ -16,6 +16,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node tests/magazine-layout.cjs
+      - run: node tests/magazine-preview.cjs
       - run: node tests/portfolio-layout.cjs
       - run: node tests/services-layout.cjs
       - run: node tests/home-estimator.cjs
