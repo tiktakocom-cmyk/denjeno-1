@@ -58,9 +58,8 @@ def block(item):
         head = ''.join(f'<th scope="col" {cell_class}>{escape(cell)}</th>' for cell in headers)
         rows = ''.join(f'<tr><th scope="row" {cell_class}>{escape(row[0])}</th>' + ''.join(f'<td {cell_class}>{escape(cell)}</td>' for cell in row[1:]) + '</tr>' for row in item['rows'])
         return f'''<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden">
-          <div aria-hidden="true" class="px-gutter-md py-3 bg-light-surface-container font-title text-title-md border-b border-light-outline-variant">{caption}</div>
           <div class="overflow-x-auto"><table class="editorial-table w-full text-right border-collapse font-body text-body-md">
-            <caption class="sr-only">{caption}</caption><thead class="bg-light-surface-container-low border-b border-light-outline-variant"><tr>{head}</tr></thead>
+            <caption class="px-gutter-md py-3 bg-light-surface-container font-title text-title-md border-b border-light-outline-variant">{caption}</caption><thead class="bg-light-surface-container-low border-b border-light-outline-variant"><tr>{head}</tr></thead>
             <tbody class="divide-y divide-light-outline-variant text-light-on-surface-variant">{rows}</tbody>
           </table></div></div>'''
     if kind == 'video':
