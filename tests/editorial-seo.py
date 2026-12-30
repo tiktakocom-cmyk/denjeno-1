@@ -16,6 +16,16 @@ def run(root):
                           cwd=root, capture_output=True, text=True)
 
 
+# The generated magazine lists must stay in step with the inventory, and the
+# outputs must reconcile independently. Site consistency CI runs this file,
+# so a drifted generator output fails the PR here.
+for command in ([sys.executable, 'scripts/sync-magazine-inventory.py', '--check'],
+                [sys.executable, 'scripts/check-magazine-outputs.py']):
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    print(result.stdout.strip())
+
+
 with tempfile.TemporaryDirectory() as directory:
     temp = Path(directory)
     (temp / 'scripts').mkdir()
