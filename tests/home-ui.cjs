@@ -16,8 +16,11 @@ const { chromium } = require('playwright');
       })));
       assert.equal(images.length, 4);
       for (const [i, name] of ['home-kitchen-neoclassic', 'wardrobe-shelves', 'modern-kitchen-project', 'iran-gallery-amt-display'].entries()) {
-        assert.ok(images[i].name.startsWith(name) && images[i].loaded && images[i].loading === 'eager');
+        // Only the main hero image is eager/preloaded; the three tiles below
+        // it are lazy so they do not compete with the hero on first load.
+        assert.ok(images[i].name.startsWith(name) && images[i].loading === (i === 0 ? 'eager' : 'lazy'));
       }
+      assert.ok(images[0].loaded);
       assert.equal(await hero.locator('figure:first-of-type').first().evaluate(figure => {
         const image = figure.querySelector('img');
         return getComputedStyle(image).objectPosition === '100% 100%' &&
