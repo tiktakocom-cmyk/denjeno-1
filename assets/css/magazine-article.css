@@ -50,7 +50,32 @@
 
 @media (min-width: 1024px) {
   .mag-layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .34fr); align-items: start; }
-  .mag-contents { grid-row: 1; grid-column: 2; position: sticky; top: 6rem; max-height: calc(100dvh - 7rem); overflow-y: auto; }
+  .mag-contents { grid-row: 1; grid-column: 2; }
+}
+
+@media (min-width: 1024px) and (min-height: 540px) {
+  .mag-contents { position: sticky; top: 6rem; max-height: calc(100dvh - 7rem); }
+  .mag-contents > div { flex: none; }
+  .mag-contents > div:first-child { flex: 0 1 auto; min-height: 0; }
+  .mag-contents > div:first-child > :not(nav) { flex: none; }
+  .mag-contents nav { min-height: 0; overflow-y: auto; scroll-padding-block: .25rem; }
+  .mag-contents nav > * { flex: none; }
+  .mag-contents nav a:focus-visible { outline-offset: -2px; }
+}
+
+@media (min-width: 1024px) and (min-height: 540px) and (max-height: 850px) {
+  .mag-contents { gap: .75rem; }
+  .mag-contents > div { gap: .5rem; padding: .75rem 1rem; }
+  .mag-contents nav { gap: 0; }
+  .mag-contents nav a { padding-block: .25rem; }
+}
+
+@media (min-width: 1024px) and (min-height: 540px) and (max-height: 650px) {
+  .mag-contents > div { padding-block: .5rem; }
+  .mag-contents nav a { padding-block: .125rem; }
+}
+
+@media (min-width: 1024px) {
   .mag-body { grid-row: 1; grid-column: 1; }
   .mag-header > div { gap: 1rem; }
   .mag-header-phone { display: inline-flex; }

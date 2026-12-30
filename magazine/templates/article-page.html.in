@@ -7,23 +7,10 @@
 <title>${page_title}</title>
 ${description_meta}
 <link rel="stylesheet" href="../../assets/css/site.css?v=6">
-<link rel="stylesheet" href="../../assets/css/magazine-article.css?v=4">
+<link rel="stylesheet" href="../../assets/css/magazine-article.css?v=6">
 <link rel="stylesheet" href="../../assets/css/shared-footer.css">
 <style>
 .editorial-article { scroll-padding-top: 7rem; }
-@media (min-width: 1024px) {
-  .editorial-article .mag-contents { max-height: none; overflow: visible; }
-}
-@media (min-width: 1024px) and (max-height: 850px) {
-  .editorial-article .mag-contents { gap: .75rem; }
-  .editorial-article .mag-contents > div { gap: .5rem; padding: .75rem 1rem; }
-  .editorial-article .mag-contents nav { gap: 0; }
-  .editorial-article .mag-contents nav a { padding-block: .25rem; }
-}
-@media (min-width: 1024px) and (max-height: 650px) {
-  .editorial-article .mag-contents > div { padding-block: .5rem; }
-  .editorial-article .mag-contents nav a { padding-block: .125rem; }
-}
 .editorial-article .mag-cover img { width: 100%; height: clamp(14rem, 36vw, 26.25rem); object-fit: cover; }
 .editorial-article figure svg { display: block; width: 100%; height: auto; }
 .editorial-tip > img { width: 4rem; height: 4rem; object-fit: cover; flex: none; }
