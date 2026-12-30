@@ -246,6 +246,9 @@ def publication_meta(data, author):
     url = f'{ORIGIN}/magazine/{slug}/'
     cover = data['cover']
     image = f"{ORIGIN}/{cover['src']}"
+    og_image = f"{ORIGIN}/{cover.get('og_src', cover['src'])}"
+    og_w = cover.get('og_width', cover['width'])
+    og_h = cover.get('og_height', cover['height'])
     author_url = f"{ORIGIN}/about/#person-{data['author_id']}"
     graph = [
         {'@type': 'Organization', '@id': f'{ORIGIN}/#organization',
@@ -262,7 +265,7 @@ def publication_meta(data, author):
          'author': {'@type': 'Person', '@id': author_url,
                     'name': author['name'], 'url': author_url},
          'publisher': {'@id': f'{ORIGIN}/#organization'},
-         'image': image, 'mainEntityOfPage': url},
+         'image': og_image, 'mainEntityOfPage': url},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'خانه',
              'item': f'{ORIGIN}/'},
@@ -292,16 +295,16 @@ def publication_meta(data, author):
         f'<meta property="og:title" content="{escape(data["seo_title"], quote=True)}">',
         f'<meta property="og:description" content="{escape(data["description"], quote=True)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{image}">',
+        f'<meta property="og:image" content="{og_image}">',
         f'<meta property="og:image:alt" content="{escape(cover["alt"], quote=True)}">',
-        f'<meta property="og:image:width" content="{cover["width"]}">',
-        f'<meta property="og:image:height" content="{cover["height"]}">',
+        f'<meta property="og:image:width" content="{og_w}">',
+        f'<meta property="og:image:height" content="{og_h}">',
         f'<meta property="article:published_time" content="{data["published_at"]}">',
         f'<meta property="article:modified_time" content="{data["modified_at"]}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{escape(data["seo_title"], quote=True)}">',
         f'<meta name="twitter:description" content="{escape(data["description"], quote=True)}">',
-        f'<meta name="twitter:image" content="{image}">',
+        f'<meta name="twitter:image" content="{og_image}">',
         f'<meta name="twitter:image:alt" content="{escape(cover["alt"], quote=True)}">',
         '<script type="application/ld+json">', schema, '</script>',
     ]
