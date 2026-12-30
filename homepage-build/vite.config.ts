@@ -26,7 +26,29 @@ export default defineConfig({
         }
       },
     },
-    viteSingleFile(),
+    viteSingleFile({
+      overrideConfig: {
+        build: {
+          // Keep JS/CSS inlined in the single HTML file, but do not
+          // base64-inline fonts: they already exist in assets/fonts/,
+          // are shared with every other page, and can be cached.
+          // overrideConfig shallow-assigns over the plugin's build
+          // config, so restate the values it would otherwise drop.
+          assetsInlineLimit: (filePath: string) => !filePath.endsWith(".woff2"),
+          cssCodeSplit: false,
+          assetsDir: "",
+          chunkSizeWarningLimit: 100000000,
+          rollupOptions: {
+            output: {
+              assetFileNames: (info: { name?: string }) =>
+                info.name?.endsWith(".woff2")
+                  ? "assets/fonts/[name][extname]"
+                  : "[name][extname]",
+            },
+          },
+        },
+      },
+    }),
   ],
   resolve: {
     alias: {
