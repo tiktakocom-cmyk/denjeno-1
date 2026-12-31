@@ -62,12 +62,22 @@
 .mag-reference .mag-cover img { height: 16rem; }
 .mag-reference .mag-body .text-body-lg.leading-relaxed { line-height: 28px; }
 .mag-reference .mag-reference-icon.text-light-tertiary { color: #a8874e; }
-/* FAQ accordion: question at inline-start, chevron at inline-end (left in RTL). */
-.mag-body details > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; list-style: none; cursor: pointer; text-align: start; }
-.mag-body details > summary::-webkit-details-marker { display: none; }
-.mag-body details > summary:focus-visible { outline: 3px solid #a8874e; outline-offset: 3px; border-radius: .5rem; }
-.mag-body details > summary::after { content: "⌄"; display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; font-size: 1.5rem; line-height: 1; color: #7a5c2e; transition: transform .2s ease; }
-.mag-body details[open] > summary::after { transform: rotate(180deg); }
+/* Article FAQ: homepage visual language, single article column. */
+.mag-body :has(> .mag-faq) { gap: 0; }
+.mag-body :has(> .mag-faq) > h2 { margin-block-end: 1rem; }
+.mag-body .mag-faq { margin: 0; padding: 0; border: 0; border-block-end: 1px solid #ded4c3; border-radius: 0; background: transparent; overflow: visible; transition: background-color .15s ease-out; }
+.mag-body .mag-faq:first-of-type { border-block-start: 1px solid #ded4c3; }
+.mag-body .mag-faq:hover, .mag-body .mag-faq[open] { background: #f2eee6; }
+.mag-body .mag-faq > summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-height: 66px; padding: 18px 4px; border-radius: 6px; list-style: none; cursor: pointer; text-align: start; font-size: 17px; line-height: 30px; font-weight: 700; color: #1e3a2f; }
+.mag-body .mag-faq > summary::-webkit-details-marker { display: none; }
+.mag-body .mag-faq > summary:focus-visible { outline: 2px solid #b5945b; outline-offset: -2px; }
+.mag-body .mag-faq > summary::after { content: ""; flex: none; box-sizing: border-box; width: 30px; height: 30px; border: 1px solid #b5945b; border-radius: 999px; background-image: linear-gradient(#1e3a2f, #1e3a2f), linear-gradient(#1e3a2f, #1e3a2f); background-position: center; background-repeat: no-repeat; background-size: 12px 1.5px, 1.5px 12px; transition: background-size .2s ease-out, background-color .15s ease-out; }
+.mag-body .mag-faq > summary:hover::after, .mag-body .mag-faq[open] > summary::after { background-color: #f2eee6; }
+.mag-body .mag-faq[open] > summary::after { background-size: 12px 1.5px, 1.5px 0; }
+.mag-body .mag-faq > :not(summary) { margin: 0; padding: 0 4px 20px; padding-inline-end: 52px; border: 0; font-size: 16px; line-height: 32px; color: #4a524d; }
+.mag-body .mag-faq::details-content { block-size: 0; overflow: clip; transition: block-size .25s ease-out, content-visibility .25s allow-discrete; }
+.mag-body .mag-faq[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .mag-body .mag-faq, .mag-body .mag-faq > summary::after, .mag-body .mag-faq::details-content { transition: none; } }
 .mag-reference .mag-quote-mark { background: #c5a267; color: #1e2a23; }
 .mag-reference-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: middle; }
 @media (min-width: 768px) {
