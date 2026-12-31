@@ -202,6 +202,13 @@ def llms_line(article):
     return line + ("\n" if article.get("llms_blank_after") else "")
 
 
+def card_date(article):
+    published = parse_dt(article["published_at"], article["slug"], "published_at")
+    return (f'<time datetime="{published.date().isoformat()}" '
+            'class="font-label text-label-sm text-light-on-surface-variant">'
+            f'{jalali_label(published)}</time>')
+
+
 def card_html(article):
     if article.get("card_html"):
         return article["card_html"]
@@ -231,8 +238,9 @@ def card_html(article):
         f'                  <p class="font-body text-body-md text-light-on-surface-variant">{esc(card.get("description") or article["description"])}</p>',
         "                </div>",
         "              </div>",
-        '              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">',
+        '              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between">',
         f'                <a href="{slug}/" class="journal-read-link inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">خواندن مقاله ←</a>',
+        f'                {card_date(article)}',
         "              </div>",
         "            </article>",
     ])
@@ -391,6 +399,16 @@ def validate(outputs, articles):
         r'<article[^>]+class="[^"]*journal-card[^"]*"[^>]*>.*?<a href="([a-z0-9-]+)/"',
         index, re.S)
     check_set("archive cards", [f"{ORIGIN}magazine/{s}/" for s in cards])
+    card_blocks = re.findall(
+        r'<article[^>]+class="[^"]*journal-card[^"]*"[^>]*>.*?</article>',
+        index, re.S)
+    card_dates = []
+    for block, slug in zip(card_blocks, cards):
+        if block.count(card_date(articles[slug])) != 1:
+            raise SystemExit(f"archive card {slug}: publication date missing or wrong")
+        card_dates.append(parse_dt(articles[slug]["published_at"], slug, "published_at"))
+    if card_dates != sorted(card_dates, reverse=True):
+        raise SystemExit("archive cards: not newest-first by publication date")
     itemlist_urls = []
     for payload in re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>',
                               index, re.S):
@@ -399,6 +417,8 @@ def validate(outputs, articles):
             if isinstance(node, dict) and node.get("@type") == "ItemList":
                 itemlist_urls = [e.get("url") for e in node.get("itemListElement", [])]
     check_set("ItemList", itemlist_urls)
+    if itemlist_urls != [f"{ORIGIN}magazine/{s}/" for s in cards]:
+        raise SystemExit("ItemList: order differs from archive cards")
     check_set("README.md", [f"{ORIGIN}magazine/{s}/" for s in
               re.findall(r"^\s*- `magazine/([a-z0-9-]+)/`", outputs["README.md"], re.M)])
     check_set("llms.txt", [f"{ORIGIN}magazine/{s}/" for s in re.findall(
