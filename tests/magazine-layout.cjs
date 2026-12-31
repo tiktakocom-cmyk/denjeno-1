@@ -155,7 +155,7 @@ async function check() {
             const screenshot = document.querySelector('#linkedin figure img');
             return {
               cover: cover.getAttribute('src'),
-              coverHeight: cover.clientHeight,
+              coverHeight: cover.clientHeight, coverWidth: cover.clientWidth,
               fit: getComputedStyle(cover).objectFit,
               screenshot: screenshot.getAttribute('src'),
               outsideCard: !summary.contains(screenshot),
@@ -163,13 +163,13 @@ async function check() {
             };
           });
           assert(note.cover.endsWith('/pencil-behind-ear-article-cover.webp'), label);
-          assert.equal(note.coverHeight, width < 768 ? 256 : 420, label);
-          assert.equal(note.fit, 'contain', label);
+          assert(note.coverWidth <= 720 && Math.abs(note.coverWidth / note.coverHeight - (width < 768 ? 4 / 3 : 16 / 9)) < 0.02, label);
+          assert.equal(note.fit, 'cover', label);
           assert(note.screenshot.endsWith('/pencil-behind-ear-linkedin.webp') && note.outsideCard, label);
           assert.match(note.label, /خلاصهٔ مطلب/, label);
           if (width >= 1024) {
             // Equivalent to an 8/4 split on the reference's 12-track, 32px-gap grid.
-            assert(Math.abs(layout.bodyWidth - (layout.usableWidth * 2 / 3 - 32 / 3)) < 2, label);
+            assert(layout.bodyWidth <= 720.5, label);
           }
         }
         if (path.basename(path.dirname(file)) === 'cabinet-measurement-guide') {
@@ -203,7 +203,7 @@ async function check() {
           });
           assert.equal(new Set(sources).size, sources.length, label);
         }
-        assert(layout.validOrder, `${label}: component CSS must follow site.css`);      assert(layout.faq, `${label}: FAQ summary must be a 48px flex row with chevron at inline-end`);
+        const spec = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('.mag-page h1')).fontSize), body: parseFloat(getComputedStyle(document.querySelector('.mag-body')).fontSize), bodyWidth: document.querySelector('.mag-body').getBoundingClientRect().width })); assert.equal(spec.h1, width < 768 ? 30 : width < 1280 ? 40 : 44, label); assert.equal(spec.body, width < 768 ? 17 : 18, label); assert(spec.bodyWidth <= 720.5, label); assert(layout.validOrder, `${label}: component CSS must follow site.css`);      assert(layout.faq, `${label}: FAQ summary must be a 48px flex row with chevron at inline-end`);
         assert.deepEqual(layout.competingClasses, [], label);
         assert(!layout.overflow && layout.sideScroll <= 1, `${label}: horizontal overflow`);
         if (width >= 1024) {
