@@ -36,9 +36,9 @@ def local_target(file, url):
         return None, 'external'
     if not parsed.path:
         return None, 'fragment/query'
-    if parsed.path.startswith('/'):
+    if parsed.path.startswith('/') and not (parsed.path == '/' and parsed.fragment == 'contact'):
         return None, 'root-relative'
-    target = (file.parent / unquote(parsed.path)).resolve()
+    target = ROOT if parsed.path == '/' else (file.parent / unquote(parsed.path)).resolve()
     try:
         target.relative_to(ROOT)
     except ValueError:
