@@ -127,7 +127,7 @@
 .mag-page h1 { font-size: 30px; line-height: 1.45; font-weight: 800; max-width: 720px; }
 .mag-page p.max-w-3xl, .mag-page h1 + p { font-size: 17px; line-height: 1.9; max-width: 760px; }
 .mag-page > section:first-of-type a[rel="author"]:has(> img) { display: block; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; }
-.mag-page > section:first-of-type a[rel="author"] > img { display: block; width: 44px; height: 44px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 76% 27%; transform: translate(-26%, 8%) scale(2.6); transform-origin: 76% 27%; }
+.mag-page > section:first-of-type a[rel="author"] > img { display: block; width: 44px; height: 44px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 76% 27%; transform: translate(-58%, 8%) scale(2.2); transform-origin: 76% 27%; }
 .mag-page .mag-cover { width: 100%; max-width: 720px; }
 .mag-page section .mag-cover img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; }
 .mag-page figcaption { font-size: 13px; }
