@@ -145,7 +145,7 @@ async function check() {
             beside: sidebar.right <= body.left && Math.abs(sidebar.top - body.top) < 2,
             overflow: document.documentElement.scrollWidth > innerWidth,
             competingClasses: [...grid.classList].filter(name => name.includes('grid-cols-')),
-            validOrder: indexOf('site.css') >= 0 && indexOf('magazine-article.css') > indexOf('site.css'),
+            validOrder: indexOf('site.css') >= 0 && indexOf('magazine-article.css') > indexOf('site.css'),         faq: [...document.querySelectorAll('.mag-body details > summary')].every(summary => { const style = getComputedStyle(summary); const chevron = getComputedStyle(summary, '::after'); return style.display === 'flex' && style.justifyContent === 'space-between' && style.alignItems === 'center' && summary.getBoundingClientRect().height >= 48 && parseFloat(chevron.width) >= 28 && parseFloat(chevron.fontSize) >= 24; }),
           };
         });
         if (path.basename(path.dirname(file)) === 'pencil-behind-ear-cabinet-industry') {
@@ -203,7 +203,7 @@ async function check() {
           });
           assert.equal(new Set(sources).size, sources.length, label);
         }
-        assert(layout.validOrder, `${label}: component CSS must follow site.css`);
+        assert(layout.validOrder, `${label}: component CSS must follow site.css`);      assert(layout.faq, `${label}: FAQ summary must be a 48px flex row with chevron at inline-end`);
         assert.deepEqual(layout.competingClasses, [], label);
         assert(!layout.overflow && layout.sideScroll <= 1, `${label}: horizontal overflow`);
         if (width >= 1024) {
