@@ -62,6 +62,12 @@
 .mag-reference .mag-cover img { height: 16rem; }
 .mag-reference .mag-body .text-body-lg.leading-relaxed { line-height: 28px; }
 .mag-reference .mag-reference-icon.text-light-tertiary { color: #a8874e; }
+/* FAQ accordion: question at inline-start, chevron at inline-end (left in RTL). */
+.mag-body details > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; list-style: none; cursor: pointer; text-align: start; }
+.mag-body details > summary::-webkit-details-marker { display: none; }
+.mag-body details > summary:focus-visible { outline: 3px solid #a8874e; outline-offset: 3px; border-radius: .5rem; }
+.mag-body details > summary::after { content: "⌄"; display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; font-size: 1.5rem; line-height: 1; color: #7a5c2e; transition: transform .2s ease; }
+.mag-body details[open] > summary::after { transform: rotate(180deg); }
 .mag-reference .mag-quote-mark { background: #c5a267; color: #1e2a23; }
 .mag-reference-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: middle; }
 @media (min-width: 768px) {
@@ -97,9 +103,9 @@
 /* Meta contrast: darker gold for small labels on cream. */
 .mag-page .text-light-tertiary { color: #7a5c2e; }
 .mag-page .text-label-sm { font-size: .8125rem; }
-/* FAQ affordance and caption styling. */
-.mag-body details > summary { list-style: none; }
-.mag-body details > summary::after { content: "⌄"; flex: none; font-size: 1.25rem; line-height: 1; color: #7a5c2e; transition: transform .2s ease; }
+/* Caption styling. */
+
+
 .mag-body details[open] > summary::after { transform: rotate(180deg); }
 .mag-page figcaption { margin-top: .625rem; padding-inline-start: .75rem; border-inline-start: 3px solid #d9bf83; color: #40534a; font-size: .875rem; line-height: 1.8; }
 /* Ready-to-send message: quote frame with copy button injected by site.js. */
