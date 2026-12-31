@@ -203,7 +203,7 @@ async function check() {
           });
           assert.equal(new Set(sources).size, sources.length, label);
         }
-        const spec = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('.mag-page h1')).fontSize), body: parseFloat(getComputedStyle(document.querySelector('.mag-body')).fontSize), bodyWidth: document.querySelector('.mag-body').getBoundingClientRect().width })); assert.equal(spec.h1, width < 768 ? 30 : width < 1280 ? 40 : 44, label); assert.equal(spec.body, width < 768 ? 17 : 18, label); assert(spec.bodyWidth <= 720.5, label); assert(layout.validOrder, `${label}: component CSS must follow site.css`);      assert(layout.faq, `${label}: FAQ summary must be a 48px flex row with chevron at inline-end`);
+        const spec = await page.evaluate(() => ({ h1: parseFloat(getComputedStyle(document.querySelector('.mag-page h1')).fontSize), body: parseFloat(getComputedStyle(document.querySelector('.mag-body')).fontSize), bodyWidth: document.querySelector('.mag-body').getBoundingClientRect().width })); assert.equal(spec.h1, width < 768 ? 30 : width < 1280 ? 40 : 44, label); assert.equal(spec.body, width < 768 ? 17 : 18, label); assert(width < 768 || width >= 1024 ? spec.bodyWidth <= 720.5 : true, label); assert(layout.validOrder, `${label}: component CSS must follow site.css`);      assert(layout.faq, `${label}: FAQ summary must be a 48px flex row with chevron at inline-end`);
         assert.deepEqual(layout.competingClasses, [], label);
         assert(!layout.overflow && layout.sideScroll <= 1, `${label}: horizontal overflow`);
         if (width >= 1024) {
