@@ -222,11 +222,12 @@ export function Estimator() {
               <SiteLink
                 id="est-wa-link"
                 href={estimateWhatsAppUrl(meters, materialLabel, tierLabel)}
-                className={cn("btn btn-brass mt-5 w-full")}
+                className={cn("btn btn-brass mt-5 min-h-12 w-full focus-visible:outline-2 focus-visible:outline-offset-2")}
               >
                 <WhatsApp className="size-5" />
                 {ESTIMATOR.cta}
               </SiteLink>
+              <p className="mt-3 text-sm leading-7 text-white/85">{ESTIMATOR.ctaNote}</p>
             </div>
 
             <div className="border-t border-white/15 pt-6">
