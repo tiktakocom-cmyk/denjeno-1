@@ -147,7 +147,7 @@ def block(item):
     if kind == 'checklist':
         return '<ol class="mag-checklist list-decimal pr-6 flex flex-col gap-2 text-light-on-surface-variant">' + ''.join(f'<li>{escape(text)}</li>' for text in item['items']) + '</ol>'
     if kind == 'faq':
-        return ''.join(f'<details class="rounded-xl border border-light-outline-variant p-gutter-md"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in item['items'])
+        return ''.join(f'<details class="mag-faq"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in item['items'])
     if kind == 'table':
         headers = item['headers']
         if not headers or any(len(row) != len(headers) for row in item['rows']):
