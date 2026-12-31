@@ -5,7 +5,7 @@
   "description": "Static Persian RTL website and its local validation tooling",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind-site.css -o assets/css/site.css --minify && tailwindcss -c tailwind.config.js -i assets/css/tailwind-cabinet.css -o assets/css/cabinet-price.css --minify",
-    "test:static": "python3 scripts/sync-site-data.py --check && python3 tests/site-data-sync.py && python3 tests/editorial-seo.py && python3 tests/static-assets.py && python3 tests/redirects.py && node tests/apps-script-contact-form.cjs",
+    "test:static": "python3 scripts/sync-site-data.py --check && python3 tests/site-data-sync.py && python3 tests/editorial-seo.py && python3 tests/page-quality.py && python3 tests/static-assets.py && python3 tests/redirects.py && node tests/apps-script-contact-form.cjs",
     "test:browser": "node tests/home-estimator.cjs && node tests/contact-forms.cjs && node tests/home-ui.cjs && node tests/magazine-layout.cjs && node tests/portfolio-layout.cjs && node tests/services-layout.cjs && node tests/404-layout.cjs",
     "test": "npm run test:static && npm run test:browser"
   },
