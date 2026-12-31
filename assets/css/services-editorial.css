@@ -36,6 +36,9 @@
 .services-editorial .border-light-on-primary\/40 { border-color: rgb(255 255 255 / .4); }
 .services-editorial .text-light-on-primary\/85 { color: rgb(255 255 255 / .85); }
 .services-editorial #comparison table { min-inline-size: 42rem; }
+.services-editorial .services-guide-link { min-height: 48px; }
+.services-editorial .services-guide-link:hover { background-color: rgb(29 56 46 / .1); }
+.services-editorial .services-guide-link:focus-visible { outline: 3px solid rgb(184 158 114); outline-offset: 2px; }
 .services-site-header > div { gap: .75rem; }
 .services-site-header details:not([open]) > nav { display: none; }
 @media (max-width: 639px) {
