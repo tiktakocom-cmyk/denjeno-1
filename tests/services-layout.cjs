@@ -48,7 +48,7 @@ async function check() {
         const targets = [...new Set(layout.links.filter(href => href.startsWith('file:')))];
         for (const href of targets) {
           const link = new URL(href);
-          let file = fileURLToPath(link);
+          let file = link.pathname === '/' ? path.resolve('index.html') : fileURLToPath(link);
           if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
           assert(fs.existsSync(file), `Missing local destination: ${href}`);
           if (link.hash) {
