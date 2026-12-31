@@ -131,7 +131,7 @@
 .mag-page .mag-cover { width: 100%; max-width: 720px; }
 .mag-page section .mag-cover img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; }
 .mag-page figcaption { font-size: 13px; }
-.mag-body { width: 100%; max-width: 720px; justify-self: start; font-size: 17px; line-height: 1.95; gap: 0; }
+.mag-body { width: 100%; justify-self: start; font-size: 17px; line-height: 1.95; gap: 0; }
 .mag-body > * { margin-bottom: 20px; }
 .mag-body > section { gap: 0; margin-bottom: 0; }
 .mag-body > section > * { margin-bottom: 20px; }
@@ -156,6 +156,6 @@
 }
 @media (min-width: 1024px) {
   .mag-page > section:first-of-type > div, .mag-page .mag-layout { max-width: 1080px; margin-inline: auto; }
-  .mag-layout, .mag-reference .mag-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); }
+  .mag-layout, .mag-reference .mag-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); }  .mag-body { max-width: 720px; }
 }
 @media (min-width: 1280px) { .mag-page h1 { font-size: 44px; } }
