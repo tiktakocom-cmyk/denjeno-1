@@ -1,7 +1,7 @@
 export type Photo = { w: number; h: number; remote: string; srcSet?: string; sizes?: string };
 
 export const PHOTOS = {
-  heroAzizi: { w: 1000, h: 563, remote: "images/home-kitchen-neoclassic.webp" },
+  heroMehrshahr: { w: 1008, h: 756, remote: "images/mehrshahr-kitchen-full.webp", srcSet: "images/responsive/mehrshahr-kitchen-full-480.webp 480w, images/mehrshahr-kitchen-full.webp 1008w", sizes: "(min-width: 1200px) 560px, (min-width: 1024px) 47vw, calc(100vw - 32px)" },
   cardAzizi: { w: 400, h: 225, remote: "images/home-kitchen-neoclassic.webp" , srcSet: "images/responsive/home-kitchen-neoclassic-480.webp 480w, images/home-kitchen-neoclassic.webp 1000w", sizes: "(min-width: 1024px) 400px, 92vw" },
   // Match the actual photo content: these two legacy filenames are swapped.
   tileModernKitchen: { w: 512, h: 512, remote: "images/wardrobe-shelves.webp", srcSet: "images/responsive/wardrobe-shelves-480.webp 480w, images/wardrobe-shelves.webp 512w", sizes: "(min-width: 1024px) 180px, 33vw" },

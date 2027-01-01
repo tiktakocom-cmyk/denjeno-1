@@ -58,9 +58,9 @@ export function Workshop() {
                   <figcaption className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="grid size-11 shrink-0 place-items-center rounded-full bg-brass-soft font-display text-xl leading-none text-ink"
+                      className="grid size-11 shrink-0 place-items-center rounded-full border border-brass-line/60 bg-forest text-brass-soft font-display text-lg leading-none text-ink"
                     >
-                      {item.name.charAt(0)}
+                      {item.name.split(/\s+/u).slice(0, 2).map((part) => part.charAt(0)).join("")}
                     </span>
                     <span>
                       <span className="block font-semibold">{item.name}</span>

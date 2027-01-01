@@ -2,7 +2,7 @@ import { MAGAZINE, SERVICES } from "../content/site";
 import { ArrowLeft } from "./Icons";
 import { Over, SectionIntro, SiteLink } from "./ui";
 
-type LinkCard = { over: string; title: string; text: string; href: string };
+type LinkCard = { over: string; title: string; text: string; href: string; image: string };
 
 /**
  * Ruled grid of link cards. The title is the link (stretched over the whole
@@ -16,6 +16,9 @@ function LinkCardGrid({ items, cta }: { items: readonly LinkCard[]; cta: string 
           key={item.title}
           className="group relative flex flex-col bg-paper p-6 transition-colors hover:bg-ivory has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-forest"
         >
+          <div className="mb-4 aspect-[16/10] overflow-hidden rounded-xl bg-linen">
+            <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full object-cover object-center" />
+          </div>
           <Over>{item.over}</Over>
           <h3 className="mt-2 text-xl leading-8 font-bold text-ink">
             <SiteLink href={item.href} className="outline-none after:absolute after:inset-0">

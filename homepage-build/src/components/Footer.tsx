@@ -1,5 +1,5 @@
 import footerData from "../../../data/footer.json";
-import { ADDRESS, CHANNELS, EMAIL, HOURS_SHORT, PHONE } from "../content/contact";
+import { ADDRESS, CHANNELS, HOURS_SHORT, PHONE } from "../content/contact";
 import { BRAND, FOOTER, QUESTIONS } from "../content/site";
 import { ArrowLeft, ArrowUp, Bale, LogoMark, Mail, Phone, Telegram, WhatsApp } from "./Icons";
 import { SiteLink } from "./ui";
@@ -9,9 +9,9 @@ const footerLink =
 
 export function Footer() {
   const social = [
-    { href: CHANNELS.whatsapp, label: FOOTER.social.whatsapp, icon: <WhatsApp className="size-5" /> },
-    { href: CHANNELS.telegram, label: FOOTER.social.telegram, icon: <Telegram className="size-5" /> },
-    { href: CHANNELS.bale, label: FOOTER.social.bale, icon: <Bale className="size-5" /> },
+    { href: CHANNELS.whatsapp, label: FOOTER.social.whatsapp, icon: <WhatsApp monochrome className="size-5" /> },
+    { href: CHANNELS.telegram, label: FOOTER.social.telegram, icon: <Telegram monochrome className="size-5" /> },
+    { href: CHANNELS.bale, label: FOOTER.social.bale, icon: <Bale monochrome className="size-5" /> },
     { href: CHANNELS.email, label: FOOTER.social.email, icon: <Mail className="size-5" /> },
   ];
 
@@ -34,7 +34,7 @@ export function Footer() {
                   <SiteLink
                     href={item.href}
                     aria-label={item.label}
-                    className="grid size-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                    className="grid size-11 place-items-center rounded-full border border-brass-line/50 bg-white/10 text-mist transition-colors hover:bg-white/20 hover:text-white"
                   >
                     {item.icon}
                   </SiteLink>
@@ -81,7 +81,7 @@ export function Footer() {
               <p>{HOURS_SHORT}</p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href={`#${QUESTIONS.contact.id}`} className="btn btn-brass">
+              <a href={`#${QUESTIONS.contact.id}`} className={footerLink}>
                 {FOOTER.cta}
                 <ArrowLeft className="size-[1.125rem]" />
               </a>
@@ -102,8 +102,8 @@ export function Footer() {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>{FOOTER.region}</span>
             <span aria-hidden="true">•</span>
-            <a href={CHANNELS.email} dir="ltr" className="inline-flex min-h-10 items-center hover:text-white">
-              {EMAIL}
+            <a href={CHANNELS.email} className="inline-flex min-h-10 items-center hover:text-white">
+              ایمیل دنج نو
             </a>
             <span aria-hidden="true">•</span>
             <a href="#top" className="inline-flex min-h-10 items-center gap-1.5 hover:text-white">

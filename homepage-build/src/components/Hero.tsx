@@ -57,7 +57,7 @@ export function Hero() {
 
         <div className="grid gap-3">
           <figure className="overflow-hidden rounded-2xl border border-line bg-paper">
-            <Picture photo={HERO.main.photo} alt={HERO.main.alt} ratio="aspect-[16/9]" eager priority imgClassName="object-right-bottom" />
+            <Picture photo={HERO.main.photo} alt={HERO.main.alt} ratio="aspect-[16/9]" eager priority imgClassName="object-top" />
             <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-3">
               <span className="text-[0.9375rem] font-semibold text-ink">{HERO.main.caption}</span>
               <span className="text-sm font-medium text-brass-deep">{HERO.main.tag}</span>

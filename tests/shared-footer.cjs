@@ -40,7 +40,7 @@ const data = require('../data/footer.json');
         if (file !== 'index.html') {
           const links = footer.getByRole('link');
           assert.equal(await links.first().evaluate(a => a.href), pathToFileURL(resolve('.') + '/').href, file);
-          const contact = footer.getByRole('link', { name: 'درخواست مشاوره رایگان' });
+          const contact = footer.getByRole('link', { name: 'راه‌های تماس' });
           assert.equal(await contact.evaluate(a => a.href), pathToFileURL(resolve('.') + '/').href + '#contact', file);
         }
       }
