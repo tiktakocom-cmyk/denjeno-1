@@ -58,7 +58,7 @@ const faGrouped = new Intl.NumberFormat('fa-IR').format;
     }
     const result = page.locator('#est-result');
   const cta = page.locator('#est-wa-link');
-  assert.match(await cta.textContent(), /همین برآورد را برای مشاوره بفرستید/);
+  assert.match(await cta.textContent(), /ارسال این برآورد در واتساپ/);
   assert.match(await cta.evaluate(el => el.nextElementSibling?.textContent ?? ''), /برآورد اولیه است\. قیمت نهایی پس از بررسی عکس و ابعاد مشخص می‌شود\./);
   assert.ok((await cta.boundingBox()).height >= 48, 'Estimator CTA tap target must be at least 48px');
     const message = async () => new URL(await page.locator('#est-wa-link').getAttribute('href')).searchParams.get('text');
