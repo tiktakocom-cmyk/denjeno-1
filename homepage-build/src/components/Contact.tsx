@@ -273,7 +273,7 @@ export function Contact({ projectType }: ContactProps) {
               <p className="font-bold text-ink">{CONTACT.addressTitle}</p>
               <p className="text-ink-soft">{ADDRESS.office}</p>
               <p className="text-ink-soft">{ADDRESS.workshop}</p>
-              <SiteLink href={MAP_URL} className="btn btn-brass mt-2 w-fit">
+              <SiteLink href={MAP_URL} className="btn btn-outline mt-2 w-fit">
                 {CONTACT.map}
                 <ArrowLeft className="size-4" />
               </SiteLink>

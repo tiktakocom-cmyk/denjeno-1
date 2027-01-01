@@ -41,8 +41,8 @@ export function Picture({ photo, alt, ratio, className, imgClassName, eager, pri
     <span className={cn("relative block overflow-hidden bg-linen", ratio, className)}>
       <img src={photo.remote} alt={alt} width={photo.w} height={photo.h}
         loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined}
-        srcSet={priority ? "images/home-responsive/home-kitchen-neoclassic-800-hero.webp 800w, images/home-kitchen-neoclassic.webp 1000w" : photo.srcSet}
-        sizes={priority ? "(min-width:1200px) 560px, (min-width:1024px) 47vw, calc(100vw - 32px)" : photo.sizes}
+        srcSet={photo.srcSet}
+        sizes={photo.sizes}
         decoding="async" className={cn("absolute inset-0 size-full object-cover", imgClassName)} />
     </span>
   );

@@ -80,7 +80,7 @@ export function Header() {
           <div className="relative">
             <button
               type="button"
-              className="btn btn-primary min-h-11 px-4 py-2 sm:px-5"
+              className="btn btn-outline min-h-11 px-4 py-2 sm:px-5"
               aria-expanded={false}
               aria-controls="consult-menu"
             >

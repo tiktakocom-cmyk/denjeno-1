@@ -35,9 +35,9 @@ export const HERO = {
   secondaryCta: { label: "مشاهده نمونه کارها", href: page("portfolio/") },
   questionsLabel: "پاسخ سه پرسش پرتکرار، در همین صفحه",
   main: {
-    photo: PHOTOS.heroAzizi,
-    alt: "کابینت نئوکلاسیک آشپزخانه پروژه آقای عزیزی در یوسف‌آباد تهران",
-    caption: "پروژه آقای عزیزی — یوسف‌آباد",
+    photo: PHOTOS.heroMehrshahr,
+    alt: "آشپزخانه تمام‌چوب پروژه مهرشهر با جزیره و نور گرم",
+    caption: "آشپزخانه تمام‌چوب — مهرشهر",
     tag: "کابینت نئوکلاسیک",
   },
   tiles: [
@@ -76,24 +76,28 @@ export const SERVICES = {
       title: "کابینت آشپزخانه",
       text: "طراحی ارگونومیک، جزیره، متریال درجه‌یک و یراق‌آلات استاندارد با لبه‌چسبان ۸ ایستگاه.",
       href: page("services/#kitchen"),
+      image: "images/neoclassic-kitchen-details.webp",
     },
     {
       over: "نظم‌دهی و بهینه‌سازی فضا",
       title: "کمد دیواری و کلوزت روم",
       text: "ساخت کمدهای ریلی و لولایی، کلوزت روم، تخت تاشو و شلف‌های نورپردازی‌شده متناسب با پلان.",
       href: page("services/#wardrobe-closet"),
+      image: "images/execution-details.webp",
     },
     {
       over: "فروشگاه • کلینیک • دفتر کار",
       title: "دکوراسیون تجاری و اداری",
       text: "اجرای صفر تا صد ویترین، کانتر، لابی چوبی و پارتیشن و آرک دکوراتیو برای برندها و کلینیک‌ها.",
       href: page("services/#tv-wall-arch"),
+      image: "images/iran-gallery-amt-display.webp",
     },
     {
       over: "مدیریت یکپارچه اجرا",
       title: "بازسازی کامل و ویلایی",
       text: "بازسازی اصولی واحدهای مسکونی و خانه‌های ویلایی از گچ‌کاری و نورپردازی تا نجاری نهایی.",
       href: page("services/#renovation"),
+      image: "images/pasdaran-open-after.webp",
     },
   ],
 } as const;
@@ -308,7 +312,7 @@ export const PLANS: Plan[] = [
       "راهنمایی انتخاب متریال و رنگ",
       "برآورد اولیه هزینه پروژه",
     ],
-    cta: "رزرو مشاوره رایگان",
+    cta: "شروع درخواست",
   },
   {
     id: "plan-full",
@@ -328,7 +332,7 @@ export const PLANS: Plan[] = [
       "پیش‌فاکتور شفاف و زمان‌بندی مشخص",
       "ضمانت کتبی کیفیت و پشتیبانی پس از تحویل",
     ],
-    cta: "دریافت پیش‌فاکتور رایگان",
+    cta: "درخواست پیش‌فاکتور",
     projectType: "kitchen",
   },
   {
@@ -368,7 +372,7 @@ export const ESTIMATOR = {
   resultLabel: "بازهٔ برآورد اولیه",
   unit: "میلیون تومان",
   disclaimer: "این عدد برآورد اولیه است، نه پیش‌فاکتور. نرخ متریال و شمول حمل و نصب پس از استعلام مشخص می‌شود.",
-  cta: "همین برآورد را برای مشاوره بفرستید",
+  cta: "ارسال این برآورد در واتساپ",
   ctaNote: "برآورد اولیه است. قیمت نهایی پس از بررسی عکس و ابعاد مشخص می‌شود.",
   // From the price guide: what to send for a more accurate quote.
   sendAlongLabel: "برای برآورد دقیق‌تر، همراه پیام بفرستید",
@@ -386,24 +390,28 @@ export const MAGAZINE = {
       title: "راهنمای آشپزخانه مدرن ایرانی",
       text: "تعادل میان خطوط مینیمال مدرن، بافت گرم چوب و نیازهای واقعی پخت‌وپز ایرانی.",
       href: page("magazine/modern-iranian-kitchen/"),
+      image: "images/modern-kitchen-project.webp",
     },
     {
       over: "متریال و قیمت • ۶ دقیقه",
       title: "راهنمای انتخاب متریال و صفحه کابینت",
       text: "مقایسه مغزی MDF، یونیت ضدآب PVC، روکش‌ها، صفحه سنگ و یراق‌آلات استاندارد بلوم.",
       href: page("magazine/cabinet-materials-guide/"),
+      image: "images/mehrshahr-stove-wall.webp",
     },
     {
       over: "قرارداد و اجرا • ۷ دقیقه",
       title: "۷ نکته طلایی پیش از بستن قرارداد کابینت",
       text: "چک‌لیست پیش‌فاکتور شفاف، نحوه محاسبه متراژ، پرداخت مرحله‌ای و ضمانت کتبی یک‌ساله.",
       href: page("magazine/cabinet-contract-tips/"),
+      image: "images/workshop-production.webp",
     },
     {
       over: "اندازه‌گیری و برآورد • ۴ دقیقه",
       title: "چگونه کابینت آشپزخانه را متر کنیم؟ راهنمای اندازه‌گیری با پلان",
       text: "با پلان خطی و L‌شکل، طول کابینت زمینی و دیواری را جداگانه اندازه بگیرید و برگهٔ استعلام را آماده کنید.",
       href: page("magazine/cabinet-measurement-guide/"),
+      image: "images/cabinet-measurement-cover.webp",
     },
   ],
 } as const;
@@ -472,7 +480,7 @@ export const CONTACT = {
 } as const;
 
 export const HEADER = {
-  cta: "مشاوره رایگان",
+  cta: "راه‌های ارتباط",
   consultTitle: "راه‌های ارتباط و مشاوره فوری",
   close: "بستن منو",
   call: "تماس تلفنی",
@@ -518,7 +526,7 @@ export const FOOTER = {
     },
   ],
   contactTitle: "ارتباط و مشاوره",
-  cta: "درخواست مشاوره رایگان",
+  cta: "راه‌های تماس",
   copyright: "© ۱۴۰۵ دنج نو | ۱۸ سال تجربه طراحی و اجرا با ضمانت یک‌ساله و پیش‌فاکتور شفاف",
   imageRights: { label: "حقوق تصاویر", href: page(footerLinks.rights.slice(1)) },
   region: "تهران و کرج",

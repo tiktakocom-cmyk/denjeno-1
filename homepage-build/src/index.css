@@ -43,7 +43,7 @@
   --color-forest-deep: #142820;
   --color-mist: #c8ddd3;
   --color-brass: #a8874e;
-  --color-brass-deep: #7d602e;
+  --color-brass-deep: #705222;
   --color-brass-soft: #c5a267;
   --color-brass-line: #b5945b;
   --color-line: #ded4c3;
@@ -51,7 +51,7 @@
   --color-linen: #f2eee6;
   --color-paper: #ffffff;
   --color-ink: #1f2421;
-  --color-ink-soft: #4a524d;
+  --color-ink-soft: #414a44;
 }
 
 @layer base {

@@ -15,19 +15,30 @@ const { chromium } = require('playwright');
         name: new URL(img.currentSrc).pathname.split('/').pop(), loading: img.loading, loaded: img.complete && img.naturalWidth > 0,
       })));
       assert.equal(images.length, 4);
-      for (const [i, name] of ['home-kitchen-neoclassic', 'wardrobe-shelves', 'modern-kitchen-project', 'iran-gallery-amt-display'].entries()) {
+      for (const [i, name] of ['mehrshahr-kitchen-full', 'wardrobe-shelves', 'modern-kitchen-project', 'iran-gallery-amt-display'].entries()) {
         // Only the main hero image is eager/preloaded; the three tiles below
         // it are lazy so they do not compete with the hero on first load.
         assert.ok(images[i].name.startsWith(name) && images[i].loading === (i === 0 ? 'eager' : 'lazy'));
       }
       assert.ok(images[0].loaded);
+      for (const section of ['#services', '#magazine']) {
+        const cards = page.locator(`${section} li img`);
+        assert.equal(await cards.count(), 4);
+        for (const card of await cards.all()) {
+          assert.equal(await card.getAttribute('loading'), 'lazy');
+          await card.evaluate(async img => { img.loading = 'eager'; await img.decode(); });
+        }
+      }
+      assert.equal(await page.locator('footer a[href="#contact"].btn').count(), 0);
+      assert.equal(await page.locator('footer svg [fill="#25D366"], footer svg [fill="#229ED9"], footer svg [fill="#13B5A2"]').count(), 0);
+
       assert.equal(await hero.locator('figure:first-of-type').first().evaluate(figure => {
         const image = figure.querySelector('img');
-        return getComputedStyle(image).objectPosition === '100% 100%' &&
+        return getComputedStyle(image).objectPosition === '50% 0%' &&
           figure.querySelector('figcaption').getBoundingClientRect().top >= image.getBoundingClientRect().bottom;
       }), true);
       assert.equal(await page.locator('a[href^="https://nshn.ir/"]').count(), 1);
-      assert.equal(await page.locator('#contact a.btn-brass[href="https://nshn.ir/157bvSaENxFTc8"]').isVisible(), true);
+      assert.equal(await page.locator('#contact a.btn-outline[href="https://nshn.ir/157bvSaENxFTc8"]').isVisible(), true);
       assert.equal(await page.locator('footer a[href*="google.com/preferences/favorites"]').count(), 1);
       assert.equal(await page.locator('a[href^="https://news.google.com/"]').count(), 0);
       const news = page.getByRole('link', { name: 'دنج نو در Google News', exact: true });
