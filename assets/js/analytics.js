@@ -30,4 +30,27 @@
   };
   if (document.readyState === 'complete') afterLoad();
   else window.addEventListener('load', afterLoad, { once: true });
+  const channelOf = (href) => {
+    if (href.includes('wa.me/')) return 'whatsapp';
+    if (href.startsWith('tel:')) return 'phone';
+    if (href.includes('t.me/')) return 'telegram';
+    if (href.includes('bale.ai/')) return 'bale';
+    if (href.startsWith('mailto:')) return 'email';
+    return null;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const channel = channelOf(a.getAttribute('href') || '');
+    if (!channel) return;
+    const context = (a.id === 'home-contact-wa' || decodeURIComponent(a.href).includes('برآوردگر'))
+      ? 'estimator_or_form' : 'link';
+    layer.push({ event: 'lead_click', lead_channel: channel, page_path: location.pathname, cta_context: context });
+    if (window.clarity) window.clarity('event', 'lead_click_' + channel);
+  }, true);
+  document.addEventListener('submit', (e) => {
+    if (e.target && e.target.tagName === 'FORM') {
+      layer.push({ event: 'lead_form_submit_attempt', page_path: location.pathname });
+    }
+  }, true);
 })();
